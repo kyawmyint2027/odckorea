@@ -50,7 +50,7 @@ html:not([lang=my]) body{line-height:1.65}html:not([lang=my]) h1,html:not([lang=
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--n)}
+header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--n);transition:transform .32s cubic-bezier(.3,.7,.3,1)}header.gone{transform:translateY(-102%)}header.gone~* .yrs{top:0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .bar>a img{width:180px;height:auto}.end{display:flex;align-items:center;gap:18px}.lang{display:flex;border:2px solid var(--n);border-radius:8px;overflow:hidden}.lang button{font:inherit;font-size:14px;font-weight:700;line-height:1.5;min-height:42px;min-width:44px;padding:4px 9px;border:0;background:transparent;color:var(--n);cursor:pointer;white-space:nowrap}.lang button+button{border-left:1px solid #0a2c4455}.lang button[aria-pressed=true]{background:var(--n);color:#fff}
 .menu{display:flex;align-items:center;gap:6px 18px;font-size:16px;font-weight:700}
@@ -262,7 +262,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 .evs .im{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--n)}.evs img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .35s}.evs a:hover img{transform:scale(1.04)}
 .evs small{position:absolute;right:8px;bottom:8px;background:#04131fd9;color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700}
 .evs time{display:block;margin-top:12px;font-weight:700;color:var(--r)}.evs p{font-size:15px;margin-top:2px}
-.yrs{position:sticky;top:78px;z-index:9;background:#fff;border-bottom:1px solid var(--line)}.yrs .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+.yrs{position:sticky;top:78px;transition:top .32s cubic-bezier(.3,.7,.3,1);z-index:9;background:#fff;border-bottom:1px solid var(--line)}.yrs .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
 .yrs button{flex:none;font:inherit;font-weight:700;min-height:46px;padding:5px 20px;border:2px solid var(--n);border-radius:8px;background:#fff;color:var(--n);cursor:pointer}.yrs button[aria-pressed=true]{background:var(--n);color:#fff}
 .yr{padding-block:clamp(32px,4vw,56px)}.yr h2{margin-bottom:18px}.yr+.yr{border-top:2px solid var(--n)}
 @media(max-width:900px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -448,6 +448,13 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 const views=$$('.view'),old={request_form:'join',congratulation:'events',gallery:'album',nug_recommendation:'milestones',certificate_honor:'certificate'};
 const menu=$('#menu'),mb=$('#mb');
+// အောက်ဆွဲလျှင် အပေါ်ဘားတန်း ပျောက်၊ အပေါ်ပြန်ဆွဲလျှင် ပြန်ပေါ်
+const bar=$('header');let lastY=0,run=0;
+const showBar=()=>{bar.classList.remove('gone');run=0};
+addEventListener('scroll',()=>{const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),d=y-lastY;lastY=y;if(!d)return;
+  run=Math.sign(d)===Math.sign(run)?run+d:d;
+  if(y<90||run<-8)showBar();else if(run>12&&!menu.classList.contains('on'))bar.classList.add('gone')},{passive:true});
+bar.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))showBar()});
 const close=()=>{menu.classList.remove('on');mb.setAttribute('aria-expanded','false')};
 let listY=0,albY=0,cur='';
 addEventListener('scroll',()=>{if(cur==='events')listY=scrollY;if(cur==='album')albY=scrollY},{passive:true});
