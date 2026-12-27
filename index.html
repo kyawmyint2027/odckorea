@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<title>ODC Korea | One Day Challenge</title>
+<meta name="claude:search" content="Website of One Day Challenge Korea in Burmese, English and Korean, with a language switch. Visitors see funds sent, open photos and stories of 160 events from 2021 to 2026, flip through a photo album by year, choose a monthly amount, open the member form, prepare a certificate request, copy the bank number, and call or message on Viber. Yellow, red and navy with event photographs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="တစ်လမှာ တစ်ရက်စာ ဝင်ငွေဖြင့် အမျိုးသားညီညွတ်ရေးအစိုးရ NUG သို့ လစဉ် ထောက်ပံ့သည့် ကိုရီးယားရောက် မြန်မာများ၏ One Day Challenge။">
+<meta property="og:title" content="ODC Korea | ငါ့နိုင်ငံအတွက် ငါ့တစ်ရက်">
+<meta property="og:description" content="၂၀၂၁ ခုနှစ်မှ စ၍ NUG သို့ ဒေါ်လာ ၄ သန်း ပေးပို့ပြီး။ သင်လည်း ပါဝင်နိုင်ပါသည်။">
+<meta property="og:image" content="https://odckorea.org/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fdf23e">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#fdf23e;--r:#b00020;--n:#0a2c44;--soft:#eef3f6;--line:#cfdae2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--n);font:17px/1.85 'Noto Sans Myanmar','Myanmar Text','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,5vw,64px);line-height:1.6;font-weight:800}
+h2{font-size:clamp(27px,3.3vw,42px);line-height:1.6;font-weight:800}
+h3{font-size:20px;line-height:1.75;font-weight:700}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-inline:20px}
+.band{padding-block:clamp(48px,6.5vw,96px)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:2px solid var(--r);border-radius:8px;background:var(--r);color:#fff;font:inherit;font-size:18px;font-weight:700;line-height:1.7;text-align:center;text-decoration:none;cursor:pointer}
+.b:hover{filter:brightness(1.12)}.b.o{background:transparent;border-color:currentColor;color:inherit}.b.o:hover{background:#0001}.b.y{background:var(--y);border-color:var(--y);color:var(--n)}.b.v{background:#665cac;border-color:#665cac}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.g{display:grid;gap:clamp(24px,3.5vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.navy{background:var(--n);color:#fff}.red{background:var(--r);color:#fff}.yel{background:var(--y)}
+html:not([lang=my]) body{line-height:1.65}html:not([lang=my]) h1,html:not([lang=my]) h2{line-height:1.22}html:not([lang=my]) h2+p,html:not([lang=my]) h2+.big{margin-top:10px}html:not([lang=my]) h3{line-height:1.45}html[lang=ko] body{word-break:keep-all}
+:focus-visible{outline:3px solid #1c6fe0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--n)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.bar>a img{width:180px;height:auto}.end{display:flex;align-items:center;gap:18px}.lang{display:flex;border:2px solid var(--n);border-radius:8px;overflow:hidden}.lang button{font:inherit;font-size:14px;font-weight:700;line-height:1.5;min-height:42px;min-width:44px;padding:4px 9px;border:0;background:transparent;color:var(--n);cursor:pointer;white-space:nowrap}.lang button+button{border-left:1px solid #0a2c4455}.lang button[aria-pressed=true]{background:var(--n);color:#fff}
+.menu{display:flex;align-items:center;gap:6px 18px;font-size:16px;font-weight:700}
+.menu a:not(.b){text-decoration:none;padding:9px 0 5px;border-bottom:3px solid transparent;white-space:nowrap}
+.menu a[aria-current]:not(.b){border-color:var(--r)}
+.menu .b{min-height:46px;padding:5px 20px;font-size:16px}
+#mb{display:none;min-height:46px;padding:4px 16px;font-size:16px}
+@media(max-width:1320px){#mb{display:inline-flex}.menu{display:none;position:absolute;inset:100% 0 auto;background:var(--y);border-bottom:2px solid var(--n);padding:4px 20px 20px;flex-direction:column;align-items:stretch;font-size:18px}.menu.on{display:flex}.menu a:not(.b){padding:11px 0;border-bottom:1px solid #0a2c4433}.menu .b{margin-top:10px;font-size:18px}}
+@media(max-width:560px){.bar{gap:8px}.end{gap:8px}.bar>a img{width:clamp(104px,34vw,170px)}.lang button{min-width:38px;padding:4px 5px;font-size:13px}#mb{padding:4px 11px}#mb span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
+</style>
+<header><div class="w bar">
+<a href="#home" aria-label="One Day Challenge ပင်မစာမျက်နှာ"><img src="img/logo.png" width="650" height="207" alt="One Day Challenge"></a>
+<nav class="menu" id="menu" aria-label="အဓိက menu"><a href="#home">ပင်မ</a><a href="#milestones">မှတ်တိုင်များ</a><a href="#events">ပွဲများ</a><a href="#album">ဓာတ်ပုံအယ်လ်ဘမ်</a><a href="#certificate">ဂုဏ်ပြုလွှာ</a><a href="#contact">ဆက်သွယ်ရန်</a><a class="b" href="#join">မင်ဘာဝင်ရန်</a></nav>
+<div class="end"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="my" lang="my">မြန်မာ</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ko" lang="ko">한국어</button></div>
+<button class="b o" id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button></div>
+</div></header>
+
+<main>
+<!-- ပင်မစာမျက်နှာ -->
+<div class="view" id="home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4.5vw,68px);align-items:center;padding-block:clamp(30px,4.5vw,68px) clamp(48px,6vw,88px)}
+.hero p{font-size:19px;margin:12px 0 28px;max-width:33em}
+.hero h1 span{display:inline-block}
+.pic{position:relative;padding:0 0 74px}
+.pic>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%;border-radius:12px}
+.cal{position:absolute;right:-6px;bottom:0;width:min(47%,250px);background:#fff;border-radius:12px;overflow:hidden;box-shadow:9px 9px 0 var(--n)}
+.cal b{display:block;background:var(--r);color:#fff;font-size:clamp(13px,1.3vw,16px);line-height:1.7;padding:6px 12px;text-align:center}
+.cal div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:10px}
+.cal i{font-style:normal;font-size:13px;line-height:1;font-weight:700;aspect-ratio:1;display:grid;place-items:center;border-radius:5px;background:var(--soft)}
+.cal .one{background:var(--r);animation:pop .7s .4s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes pop{from{transform:scale(.3)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .b{flex:1 1 230px}}
+</style>
+<section class="yel"><div class="w hero">
+<div><h1><span>ငါ့နိုင်ငံအတွက်</span> <span>ငါ့တစ်ရက်</span></h1>
+<p>တစ်လမှာ တစ်ရက်စာ ဝင်ငွေဖြင့် အမျိုးသားညီညွတ်ရေးအစိုးရ NUG သို့ လစဉ် ထောက်ပံ့နေသော ကိုရီးယားရောက် မြန်မာများ၏ လှုပ်ရှားမှု။</p>
+<div class="row"><a class="b" href="#join">မင်ဘာဝင်ရန်</a><a class="b o" href="#milestones">မှတ်တိုင်များ ကြည့်ရန်</a></div></div>
+<div class="pic"><img src="img/team.jpg" width="913" height="608" alt="One Day Challenge အဖွဲ့ဝင်များ လက်သုံးချောင်းထောင် အလေးပြုနေပုံ"><div class="cal" role="img" aria-label="ရက် ၃၀ တွင် တစ်ရက်ကို မှတ်ထားသော ပြက္ခဒိန်"><b>တစ်လမှာ တစ်ရက်စာ</b><div id="cal"></div></div></div>
+</div></section>
+
+<style>
+.sent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.big{font-size:clamp(46px,7.4vw,100px);line-height:1.15;font-weight:800;color:var(--y);letter-spacing:-.02em;white-space:nowrap}
+.stars{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.8vw,11px)}
+.stars svg{width:100%;height:auto;fill:var(--y)}
+.stars svg{animation:lit .5s backwards}@keyframes lit{from{opacity:.12;transform:scale(.6)}}
+.tri{margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid #ffffff40}
+.tri{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.tri strong{display:block;font-size:clamp(23px,2.7vw,34px);line-height:1.5}
+@media(max-width:820px){.sent{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="navy band"><div class="w">
+<div class="sent"><div><h2>NUG သို့ ပေးပို့ပြီး</h2><div class="big">$4,000,000</div><p>၂၀၂၆ ဒီဇင်ဘာ ၉ ရက်အထိ</p></div>
+<div><div class="stars" id="stars" role="img" aria-label="ကြယ် ၄၀၊ တစ်ပွင့်လျှင် ဒေါ်လာ တစ်သိန်း"></div><p style="margin-top:14px">ကြယ်တစ်ပွင့် = တစ်ကြိမ်ပေးပို့ငွေ ဒေါ်လာ ၁ သိန်း။ စုစုပေါင်း ၄၀ ကြိမ်။</p></div></div>
+<div class="g tri"><div><strong>₩6,070,650,605</strong>စုဆောင်းရရှိငွေ (၂၀၂၁ ဩဂုတ် – ၂၀၂၆ နိုဝင်ဘာ)</div><div><strong>₩66,730,770</strong>စစ်ဘေးရှောင်များအတွက် MoHADM သို့ ထောက်ပံ့ငွေ</div><div><strong>၈.၈ သောင်း</strong>Facebook စာမျက်နှာ စောင့်ကြည့်သူ</div></div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,4.5vw,60px)}
+.day{background:#fff;color:var(--r);border-radius:10px;text-align:center;padding:10px 24px;font-weight:700;line-height:1.5}.day b{display:block;font-size:56px;line-height:1.2;font-weight:800}
+@media(max-width:820px){.ev{grid-template-columns:auto minmax(0,1fr)}.ev .b{grid-column:1/-1}}
+@media(max-width:520px){.ev{grid-template-columns:minmax(0,1fr)}.day{justify-self:start}}
+</style>
+<section class="red" id="event"><div class="w ev">
+<div class="day">ဇန်နဝါရီ<b>3</b>2027</div>
+<div><h2 style="font-size:clamp(24px,2.6vw,32px)">မင်ဘာဝင်များ မိတ်ဆုံဂုဏ်ပြုပွဲ</h2><p>တနင်္ဂနွေနေ့ ညနေ ၄ နာရီမှ ၆ နာရီ၊ ဘူဖျောင်းမြို့၊ ကြီးမေလက်ရာ ပိတောက်ရိပ် စားသောက်ဆိုင်။ လက်ရှိနှင့် အဟောင်း မင်ဘာဝင်များ ကြွရောက်နိုင်ပါသည်။ ဝန်ကြီး ဦးတင်ထွန်းနိုင် တက်ရောက်ချီးမြှင့်ပါမည်။</p></div>
+<a class="b y" href="https://forms.gle/YVHNSmzSBLcxYugc9" target="_blank" rel="noopener">စာရင်းပေးရန်</a>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.split>img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.uses{list-style:none;margin:20px 0 0;padding:0}.uses li{padding:14px 0;border-top:1px solid var(--line)}.uses li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.news{display:grid;gap:0;margin-top:20px}.news a{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:18px 0;border-top:1px solid #0a2c4440;text-decoration:none}.news a:hover h3{text-decoration:underline}
+@media(max-width:700px){.news a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="w split">
+<img src="img/signup.jpg" width="777" height="582" alt="စားပွဲတွင် မင်ဘာဝင် form ဖြည့်ပေးနေပုံ" loading="lazy">
+<div><h2>ထောက်ပံ့ငွေကို ဘယ်မှာ သုံးလဲ</h2>
+<ul class="uses"><li>စစ်ဘေးရှောင်ပြည်သူများနှင့် CDM ပြည်သူ့ဝန်ထမ်းများအတွက် လစဉ် ထောက်ပံ့ကူညီငွေ</li><li>NUG ၏ ဒေသန္တရအုပ်ချုပ်ရေးနှင့် နယ်မြေစိုးမိုးရေး ကိစ္စရပ်များ</li><li>နည်းပညာနှင့် သုတေသနလုပ်ငန်းများ</li></ul>
+<p style="margin-top:16px;font-size:15px">၂၀၂၆ ဒီဇင်ဘာ ၁၃ ရက် ထုတ်ပြန်ချက်အရ။ အခြားထောက်ပို့မှုများ အပါအဝင်- <a href="https://www.facebook.com/share/p/1AG3NeYCqm/" target="_blank" rel="noopener">စာရင်းအပြည့်အစုံ (Facebook)</a></p></div>
+</div></section>
+
+<section class="band yel"><div class="w"><h2>နောက်ဆုံးရ သတင်း</h2><div class="news">
+<a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၁၉</span><h3>ရန်ပုံငွေ ဂီတဖျော်ဖြေပွဲ ကျင်းပခဲ့သည်</h3><span>Facebook</span></a>
+<a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၁၃</span><h3>၄၀ ကြိမ်မြောက် ဒေါ်လာ တစ်သိန်း ပေးပို့ပြီးစီးကြောင်း ထုတ်ပြန်</h3><span>Facebook</span></a>
+<a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၃</span><h3>G-1-99 ဗီဇာ အခြေအနေများ ဆွေးနွေးခန်း</h3><span>Facebook</span></a>
+</div></div></section>
+
+<section class="band"><div class="w"><div class="hd"><h2>မကြာသေးမီက ပွဲများ</h2><span><a href="#events">ပွဲအားလုံး ကြည့်ရန်</a> &nbsp; <a href="#album">ဓာတ်ပုံအယ်လ်ဘမ်</a></span></div><div class="evs" id="recent"></div></div></section>
+</div>
+
+<!-- မှတ်တိုင်များ -->
+<div class="view" id="milestones">
+<style>
+.top{padding-block:clamp(32px,4.5vw,64px)}.top p{font-size:19px;max-width:40em;margin-top:6px}.top h1{font-size:clamp(32px,4.4vw,54px)}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,340px);gap:10px 40px;padding:30px 0;border-top:2px solid var(--n);align-items:start}
+.tl b{font-size:26px;line-height:1.5;color:var(--r)}.tl img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+@media(max-width:900px){.tl li{grid-template-columns:150px minmax(0,1fr)}.tl img{grid-column:2}}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}.tl img{grid-column:1}}
+</style>
+<section class="yel"><div class="w top"><h1>၂၀၂၁ မှ ယနေ့အထိ</h1><p>One Day Challenge ၏ အဓိက မှတ်တိုင်များ။</p></div></section>
+<section class="band"><div class="w"><ol class="tl">
+<li><b>၂၀၂၆ ဒီဇင်ဘာ</b><div><h3>၄၀ ကြိမ်မြောက် ဒေါ်လာ တစ်သိန်း</h3><p>ဒီဇင်ဘာ ၉ ရက်တွင် ပေးပို့ပြီးစီးပြီး စုစုပေါင်း ဒေါ်လာ ၄ သန်း (₩5,382,853,793) ပြည့်ခဲ့သည်။ ယာယီသမ္မတ ဒူဝါလရှီးလထံမှ ၄၀ ကြိမ်မြောက် ဂုဏ်ပြုလွှာ ရရှိခဲ့သည်။</p></div></li>
+<li><b>၂၀၂၄ မေ</b><div><h3>NUG ပြည်ထောင်စုဝန်ကြီးများနှင့် လူထုတွေ့ဆုံပွဲ</h3><p>မေ ၁၉ ရက်တွင် အင်ချွန်း၊ ဘူဖျောင်းခရိုင် ခန်းမ၌ ဝန်ကြီး ဒေါ်ဇင်မာအောင်နှင့် ဝန်ကြီး ဦးတင်ထွန်းနိုင်တို့ တက်ရောက်ခဲ့သည်။</p></div><img src="img/townhall.jpg" alt="၂၀၂၄ လူထုတွေ့ဆုံပွဲ စုပေါင်းဓာတ်ပုံ" loading="lazy"></li>
+<li><b>၂၀၂၄ ဧပြီ</b><div><h3>တော်လှန်သင်္ကြန်မှ ₩17,985,611</h3><p>လူ ၂,၀၀၀ ကျော် လာရောက်ပြီး ရရှိငွေကို စစ်ဘေးရှောင်ပြည်သူများထံ ပေးပို့ခဲ့သည်။</p></div><img src="img/e/240414.jpg" alt="တော်လှန်သင်္ကြန် ယိမ်းအက" loading="lazy"></li>
+<li><b>၂၀၂၂ ဇူလိုင်</b><div><h3>၁၀ ကြိမ်မြောက် ဒေါ်လာ တစ်သိန်း</h3><p>NUG သမ္မတရုံးမှ ဇူလိုင် ၂၈ ရက်စွဲဖြင့် မှတ်တမ်းတင်ဂုဏ်ပြုလွှာ ပေးအပ်ခဲ့သည်။</p></div><img src="img/cert-100k.jpg" alt="ဒေါ်လာ တစ်သိန်း ၁၀ ကြိမ်မြောက် ဂုဏ်ပြုလွှာ" loading="lazy" style="object-fit:contain;background:#eef3f6"></li>
+<li><b>၂၀၂၂ ဧပြီ</b><div><h3>NUG တစ်နှစ်ပြည့် ထောက်ခံဆန္ဒပြပွဲ</h3><p>အမျိုးသားညီညွတ်ရေးအစိုးရ ဖွဲ့စည်းခြင်း တစ်နှစ်ပြည့် အခမ်းအနားတွင် မင်ဘာဝင်များ စုပေါင်းပါဝင်ခဲ့ကြသည်။</p></div><img src="img/nug-day.jpg" alt="NUG တစ်နှစ်ပြည့် လူထုစုဝေးပွဲ" loading="lazy"></li>
+<li><b>၂၀၂၁ အောက်တိုဘာ</b><div><h3>ပထမဆုံး ဒေါ်လာ တစ်သိန်း</h3><p>အောက်တိုဘာ ၆ ရက်တွင် NUG သို့ ပထမအကြိမ် ပေးပို့ခဲ့သည်။</p></div></li>
+<li><b>၂၀၂၁ ဇူလိုင်</b><div><h3>One Day Challenge စတင်</h3><p>ဇူလိုင် ၂၅ ရက်တွင် တစ်လလျှင် တစ်ရက်စာ ဝင်ငွေ ထောက်ပံ့ခြင်းကို စတင်ခဲ့သည်။</p></div><img src="img/booth.jpg" alt="One Day Challenge ပြခန်း" loading="lazy"></li>
+<li><b>၂၀၂၁ ဇူလိုင်</b><div><h3>NUG ဝန်ကြီးဌာန၏ အသိအမှတ်ပြုမှု</h3><p>စီမံကိန်း၊ ဘဏ္ဍာရေးနှင့် ရင်းနှီးမြှုပ်နှံမှု ဝန်ကြီးဌာနက ဇူလိုင် ၂၃ ရက်တွင် ကမ်ပိန်းကို အသိအမှတ်ပြု ဂုဏ်ပြုခဲ့သည်။</p></div></li>
+</ol><p class="row" style="padding-top:26px;border-top:2px solid var(--n)"><a class="b" href="#events">ပွဲမှတ်တမ်းအားလုံး ကြည့်ရန်</a><a class="b o" href="https://www.facebook.com/share/p/1AG3NeYCqm/" target="_blank" rel="noopener">ငွေစာရင်း ကိန်းဂဏန်းများ Facebook တွင် ကြည့်ရန်</a></p></div></section>
+</div>
+
+<!-- မင်ဘာဝင်ရန် -->
+<div class="view" id="join">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;margin-bottom:8px;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:block;padding:9px 20px;border:2px solid #ffffff70;border-radius:8px;font-weight:700;font-size:18px}.chips input:checked+span{background:var(--y);border-color:var(--y);color:var(--n)}.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.tot{background:#fff;color:var(--n);border-radius:14px;padding:26px 28px}.tot b{display:block;font-size:clamp(36px,4.4vw,56px);line-height:1.35;font-weight:800;color:var(--r)}
+.steps{counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));list-style:none;margin:28px 0 0;padding:0}.steps li::before{counter-increment:s;content:counter(s,myanmar);display:block;font-size:54px;line-height:1.35;font-weight:800;color:var(--r)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.tot .b{width:100%}}
+</style>
+<section class="yel"><div class="w top"><h1>မင်ဘာဝင်ရန်</h1><p>လစဉ် ထောက်ပံ့မည့် ပမာဏကို ရွေးပြီး form ဖြည့်ပါ။ ကျန်တာကို ဘဏ်မှ လစဉ် အလိုအလျောက် ဖြတ်ပေးပါမည်။</p></div></section>
+<section class="navy band"><div class="w calc"><form id="calc">
+<fieldset><legend>လစဉ် ထောက်ပံ့ငွေ</legend><div class="chips" id="amt"></div></fieldset>
+<fieldset style="margin:0"><legend>ကာလ</legend><div class="chips" id="mon"></div></fieldset></form>
+<div class="tot"><span>စုစုပေါင်း ထောက်ပံ့ငွေ</span><b id="sum" aria-live="polite">₩1,200,000</b><p id="how" style="margin-bottom:18px"></p><a class="b" href="https://form.jotformeu.com/212105374765050" target="_blank" rel="noopener">Form ဖြည့်ရန်</a></div>
+</div></section>
+<section class="band"><div class="w"><h2>ဝင်နည်း အဆင့် ၃ ဆင့်</h2><ol class="g steps">
+<li><h3>Form ဖြည့်ပါ</h3><p>အမည်၊ ဖုန်းနံပါတ်၊ လိပ်စာ၊ ဘဏ်အကောင့်နှင့် လက်မှတ် လိုအပ်ပါသည်။</p></li><li><h3>ငွေဖြတ်မည့်ရက် ရွေးပါ</h3><p>လစဉ် ၁၀ ရက်နေ့ သို့မဟုတ် ၂၀ ရက်နေ့ ရွေးနိုင်ပါသည်။</p></li><li><h3>လစဉ် ဖြတ်ယူပါမည်</h3><p>သင့်ဘဏ်စာရင်းတွင် ပေါ်မည့်အမည်- <span style="white-space:nowrap">미얀마 네트워크</span></p></li></ol></div></section>
+<section class="band" style="background:var(--soft)"><div class="w g">
+<div><h2 style="font-size:28px">အခြားအမည် သုံးလိုပါက</h2><p>ဂုဏ်ပြုလွှာတွင် အခြားအမည် ဖော်ပြလိုသူ၊ ကိုယ်ပိုင်ဘဏ်အကောင့် မရှိသူ၊ အဖွဲ့အစည်းကိုယ်စား ပါဝင်သူများအတွက် form အောက်ပိုင်းတွင် သီးသန့် ဖြည့်ရန် ပါရှိပါသည်။</p></div>
+<div><h2 style="font-size:28px">သင့်အချက်အလက်</h2><p>ဤ website က သင့်အချက်အလက်ကို မသိမ်းပါ။ မင်ဘာဝင် form ကို Jotform ဝန်ဆောင်မှုဖြင့် လက်ခံပါသည်။ မေးမြန်းရန်၊ ပြင်ရန်၊ ဖျက်ရန်- <a href="tel:+821051954773">010-5195-4773</a></p></div>
+</div></section>
+</div>
+
+<!-- ဂုဏ်ပြုလွှာ -->
+<div class="view" id="certificate">
+<style>
+.certs{align-items:end}.certs button{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:zoom-in;text-align:left}
+.certs img{width:100%;height:auto;max-height:430px;object-fit:contain;object-position:0 100%;margin-bottom:14px}
+.f{display:grid;gap:16px}.f label{font-weight:700;display:grid;gap:4px}.f input,.f textarea{font:inherit;font-size:17px;font-weight:400;width:100%;min-height:52px;padding:8px 14px;border:2px solid #8194a3;border-radius:8px;background:#fff;color:var(--n)}
+.f textarea{min-height:210px;line-height:1.85;resize:vertical}
+</style>
+<section class="yel"><div class="w top"><h1>ဂုဏ်ပြုလွှာ ရယူရန်</h1><p>အချက်အလက် ဖြည့်၊ စာကို ကူးယူပြီး Viber မှ ပို့ပါ။ တာဝန်ခံက တနင်္ဂနွေနေ့တိုင်း ပြန်ပို့ပေးပါသည်။</p></div></section>
+<section class="band"><div class="w split" style="align-items:start">
+<form class="f" id="req" autocomplete="off"><h2 style="font-size:28px">၁. အချက်အလက် ဖြည့်ပါ</h2>
+<label>အမည်<input id="qname"></label><label>မွေးနှစ်လရက်<input id="qborn" placeholder="1995-01-31" inputmode="numeric"></label><label>ဖုန်းနံပါတ်<input id="qphone" type="tel" placeholder="010-0000-0000"></label><label>မည်သည့်လအတွက် ရယူလိုပါသလဲ<input id="qmonth" placeholder="2026 ဇူလိုင် – ဒီဇင်ဘာ"></label>
+<p style="font-size:15px">ဤနေရာတွင် ဖြည့်သည်များကို မည်သူ့ထံမျှ အလိုအလျောက် မပို့ပါ။</p></form>
+<div class="f"><h2 style="font-size:28px">၂. ကူးယူပြီး Viber မှ ပို့ပါ</h2><textarea id="qmsg" readonly aria-label="ပို့ရန်စာ"></textarea>
+<div class="row"><button class="b" type="button" data-copy="#qmsg">စာကို ကူးယူရန်</button><a class="b v" href="viber://chat?number=%2B821051954773">Viber ဖွင့်ရန်</a></div>
+<p><b>Viber: <a href="tel:+821051954773">010-5195-4773</a></b><br>ပတ်စ်ပို့ သို့မဟုတ် ID ကတ် ရှေ့ခြမ်းပုံနှင့်အတူ ပို့ပါ။ ဓာတ်ပုံကို ဤနံပါတ်မှလွဲ၍ မည်သူ့ကိုမျှ မပို့ပါနှင့်။</p></div>
+</div></section>
+<section class="band" style="background:var(--soft)"><div class="w"><h2>ရရှိနိုင်သော ဂုဏ်ပြုလွှာများ</h2><div class="g certs" style="margin-top:26px">
+<button type="button" data-big="img/cert-tax.jpg"><img src="img/cert-tax.jpg" alt="NUG အခွန်ဂုဏ်ပြုလွှာ နမူနာ" loading="lazy"><h3>NUG အခွန်ဂုဏ်ပြုလွှာ</h3><span>၆ လ တစ်ကြိမ်</span></button>
+<button type="button" data-big="img/cert-president.jpg"><img src="img/cert-president.jpg" alt="ယာယီသမ္မတ၏ မှတ်တမ်းတင်ဂုဏ်ပြုလွှာ နမူနာ" loading="lazy"><h3>ယာယီသမ္မတ၏ ဂုဏ်ပြုလွှာ</h3>၁၂ လ တစ်ကြိမ်</button>
+<button type="button" data-big="img/badge.jpg"><img src="img/badge.jpg" alt="One Day Challenge ရင်ထိုးတံဆိပ်" loading="lazy"><h3>One Day Challenge တံဆိပ်</h3>လှုပ်ရှားမှု၏ အမှတ်တံဆိပ်</button>
+</div></div></section>
+<section class="red"><div class="w top"><h2>ကိုယ်တိုင် လာယူလိုပါက</h2><p>တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီးရှိ ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး။ မလာမီ ဖုန်းဆက်ပါ။</p></div></section>
+</div>
+
+<!-- ပွဲများ -->
+<div class="view" id="events">
+<style>
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:22px}.hd a{font-weight:700;padding:8px 0}
+.evs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.evs a{display:block;text-decoration:none}.evs a:hover h3{text-decoration:underline}
+.evs .im{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--n)}.evs img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .35s}.evs a:hover img{transform:scale(1.04)}
+.evs small{position:absolute;right:8px;bottom:8px;background:#04131fd9;color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700}
+.evs time{display:block;margin-top:12px;font-weight:700;color:var(--r)}.evs p{font-size:15px;margin-top:2px}
+.yrs{position:sticky;top:78px;z-index:9;background:#fff;border-bottom:1px solid var(--line)}.yrs .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+.yrs button{flex:none;font:inherit;font-weight:700;min-height:46px;padding:5px 20px;border:2px solid var(--n);border-radius:8px;background:#fff;color:var(--n);cursor:pointer}.yrs button[aria-pressed=true]{background:var(--n);color:#fff}
+.yr{padding-block:clamp(32px,4vw,56px)}.yr h2{margin-bottom:18px}.yr+.yr{border-top:2px solid var(--n)}
+@media(max-width:900px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.evs{grid-template-columns:minmax(0,1fr)}}
+.vid a{text-decoration:none}.vid div{position:relative;margin-bottom:12px}.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.vid svg{position:absolute;inset:0;margin:auto;width:84px}
+</style>
+<section class="yel"><div class="w top"><h1>ပွဲများနှင့် လှုပ်ရှားမှုများ</h1><p>၂၀၂၁ မှ ၂၀၂၆ အထိ။ ဓာတ်ပုံကို နှိပ်ပြီး ပွဲအကြောင်းကို ဖတ်ပါ။</p></div></section>
+<div class="yrs"><div class="w" id="yrs" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div></div>
+<div class="w" id="all"></div>
+<section class="navy band"><div class="w"><h2 style="margin-bottom:22px">ဗီဒီယိုများ</h2><div class="g vid">
+<a href="https://www.youtube.com/watch?v=HZoVj7xcWxo" target="_blank" rel="noopener"><div><img src="img/video-tax.jpg" alt="" loading="lazy"><svg viewBox="0 0 84 60" aria-hidden="true"><rect width="84" height="60" rx="14" fill="#e00"/><path d="M34 17v26l24-13z" fill="#fff"/></svg></div><h3>အခွန်ခံစားခွင့် အသိအမှတ်ပြုလက်မှတ်ကို ၆ လတစ်ကြိမ် ထုတ်ပေးမည်</h3><span>YouTube တွင် ကြည့်ရန်</span></a>
+<a href="https://www.youtube.com/watch?v=gXxiRwWmpWI" target="_blank" rel="noopener"><div><img src="img/video-interview.jpg" alt="" loading="lazy"><svg viewBox="0 0 84 60" aria-hidden="true"><rect width="84" height="60" rx="14" fill="#e00"/><path d="M34 17v26l24-13z" fill="#fff"/></svg></div><h3>One Day Challenge interview</h3><span>YouTube တွင် ကြည့်ရန်</span></a>
+</div></div></section>
+</div>
+
+<!-- ဓာတ်ပုံအယ်လ်ဘမ် -->
+<div class="view" id="album">
+<style>
+.cov{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-block:clamp(24px,3vw,40px)}
+.cov button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:var(--n);color:#fff;font:inherit;cursor:pointer;text-align:left}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.55;transition:opacity .25s}.cov button:hover img,.cov [aria-pressed=true] img{opacity:.85}
+.cov button::after{content:"";position:absolute;inset:0;border-radius:10px;border:5px solid transparent}.cov [aria-pressed=true]::after{border-color:var(--r)}
+.cov span{position:absolute;inset:auto 0 0;padding:34px 14px 10px;background:linear-gradient(#04131f00,#04131fe6);font-size:15px;line-height:1.5}.cov b{display:block;font-size:clamp(24px,2.7vw,36px);line-height:1.35;font-weight:800}
+.ah{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;border-top:2px solid var(--n);padding-top:24px}
+.mo{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 24px;padding-top:26px}.mo h3{color:var(--r);font-size:22px}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.th button{padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1.6;font-weight:700;text-align:left;cursor:zoom-in}.th img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:8px;background:var(--soft);margin-bottom:4px}.th button:hover{color:var(--r)}
+@media(max-width:820px){.cov{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cov button{aspect-ratio:1}.cov span{padding:26px 10px 6px;font-size:13px}.mo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.th{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}.th button{font-size:12px}.th img{aspect-ratio:1}.ah .b{width:100%}}
+</style>
+<section class="yel"><div class="w top"><h1>ဓာတ်ပုံအယ်လ်ဘမ်</h1><p>နှစ်ကို ရွေးပြီး ဓာတ်ပုံများကို နေ့ရက်အလိုက် တစ်ပုံချင်း လှန်ကြည့်ပါ။</p></div></section>
+<div class="w cov" id="cov" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div>
+<div class="w" id="alb" style="padding-bottom:clamp(48px,6vw,88px)"></div>
+</div>
+
+<!-- ပွဲတစ်ခုချင်း -->
+<div class="view" id="event-page">
+<style>
+.ep{padding-block:24px clamp(48px,6vw,88px)}.back{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;min-height:48px;border:0;background:none;color:inherit;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.ep h1{font-size:clamp(29px,3.7vw,48px);margin-top:8px}.ep>time{font-weight:700;color:var(--r);font-size:20px;display:block}
+.eg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(26px,4.5vw,68px);margin-top:26px;align-items:start}
+.shots{display:grid;gap:14px}.shots button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--soft);cursor:zoom-in}.shots img{width:100%;max-height:720px;object-fit:contain}
+.eg dl{margin:0}.eg dt{font-weight:700;color:var(--r);padding-top:14px;border-top:1px solid var(--line)}.eg dd{margin:0 0 16px;font-size:18px}
+.note{font-size:15px;background:var(--soft);border-radius:8px;padding:12px 16px;margin:4px 0 18px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:2px solid var(--n);margin-top:44px;padding-top:20px}.pn a{text-decoration:none;font-weight:700}.pn a:hover b{text-decoration:underline}.pn a:last-child{text-align:right;grid-column:2}.pn span{display:block;font-size:15px;font-weight:400}
+@media(max-width:820px){.eg{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#04131f;color:#fff;overflow:hidden}
+.vw{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.vt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px}.vt .b{min-height:46px;padding:4px 18px;font-size:16px}#dn{font-weight:700;font-size:18px}
+.vs{--p:clamp(0px,7vw - 28px,96px);position:relative;touch-action:pan-y pinch-zoom;user-select:none}.vs img{position:absolute;left:var(--p);top:0;width:calc(100% - 2*var(--p));height:100%;object-fit:contain}
+.vs .nv{position:absolute;top:50%;translate:0 -50%;width:56px;height:72px;border:0;border-radius:8px;background:#04131fb3;color:#fff;cursor:pointer;display:grid;place-items:center}.nv:hover:not(:disabled){background:var(--r)}.nv:disabled{opacity:.25;cursor:default}#pvb{left:10px}#nxb{right:10px}
+.vc{padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center;min-height:132px}.vc time{color:var(--y);font-weight:700}.vc b{display:block;font-size:clamp(17px,2vw,22px);line-height:1.7}.vc a{display:inline-block;padding:4px 0}
+dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-end}
+</style>
+<article class="w ep" id="ep"></article>
+</div>
+
+<!-- ဆက်သွယ်ရန် -->
+<div class="view" id="contact">
+<style>
+.con>div{border-top:3px solid var(--n);padding-top:18px}.con .num{display:block;font-size:clamp(26px,3vw,36px);line-height:1.6;font-weight:800;text-decoration:none;white-space:nowrap}.con .num.s{font-size:clamp(18px,2vw,23px)}.con .row{margin-top:14px}
+</style>
+<section class="yel"><div class="w top"><h1>ဆက်သွယ်ရန်</h1><p>နံပါတ်ကို နှိပ်လိုက်ရုံဖြင့် ခေါ်နိုင်၊ ကူးယူနိုင်ပါသည်။</p></div></section>
+<section class="band"><div class="w g con">
+<div><h3>ဖုန်းနှင့် Viber</h3><a class="num" href="tel:+821051954773">010-5195-4773</a><p>ဂုဏ်ပြုလွှာ တာဝန်ခံ</p><div class="row"><a class="b" href="tel:+821051954773">ဖုန်းခေါ်ရန်</a><a class="b v" href="viber://chat?number=%2B821051954773">Viber</a><button class="b o" type="button" data-copy="010-5195-4773">ကူးယူရန်</button></div></div>
+<div><h3>Website နှင့် Facebook</h3><a class="num s" href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a class="num s" href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">facebook.com/JDCKOR</a><div class="row"><a class="b" href="https://odckorea.org" target="_blank" rel="noopener">Website ဖွင့်ရန်</a><a class="b o" href="https://m.me/JDCKOR" target="_blank" rel="noopener">Messenger</a></div></div>
+</div></section>
+<section class="navy band" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
+<div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button></div></div></section>
+<section class="band"><div class="w split"><div><h2>ရုံးတည်နေရာ</h2><p>ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီး။ တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ။</p><div class="row" style="margin-top:20px"><a class="b o" href="https://www.google.com/maps/search/?api=1&query=Bupyeong+Station+Incheon" target="_blank" rel="noopener">ဘူဖျောင်းဘူတာ မြေပုံ</a></div></div><img src="img/jackets.jpg" alt="အဖွဲ့ဝင်များ လမ်းဘေးတွင် စုပေါင်းရပ်နေပုံ" loading="lazy"></div></section>
+</div>
+</main>
+
+<style>
+footer{border-top:6px solid var(--y)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px 60px;padding-block:44px}html[lang=ko] .kn{display:none}footer nav{display:grid;grid-template-columns:auto auto;gap:2px 34px}footer nav a{padding:7px 0;text-decoration:none}footer nav a:hover{text-decoration:underline}
+.dock{display:none}
+@media(max-width:700px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.dock{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1fr 1fr 1.5fr;background:#fff;border-top:2px solid var(--n)}.dock a{display:grid;place-items:center;min-height:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);touch-action:manipulation;text-decoration:none;font-weight:700;font-size:16px}.dock a+a{border-left:1px solid var(--line)}.dock a:last-child{background:var(--r);color:#fff}}
+#toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:40;background:var(--n);color:#fff;border:2px solid var(--y);border-radius:8px;padding:8px 22px;font-weight:700}#toast:empty{display:none}
+</style>
+<footer class="navy"><div class="w"><div><h3 style="font-size:23px">ODC Korea</h3><p>စစ်အာဏာသိမ်းမှု ဆန့်ကျင်ရေး ကော်မတီ (ကိုရီးယား)</p><p lang="ko" class="kn">미얀마군부독재타도위원회</p><p style="font-size:14px;margin-top:10px">© 2021 ODC Korea</p></div>
+<nav aria-label="အောက်ခြေ menu"><a href="#milestones">မှတ်တိုင်များ</a><a href="tel:+821051954773">010-5195-4773</a><a href="#certificate">ဂုဏ်ပြုလွှာ</a><a href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a href="#events">ပွဲများ</a><a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">Facebook</a><a href="#album">ဓာတ်ပုံအယ်လ်ဘမ်</a></nav></div></footer>
+<div class="dock"><a href="tel:+821051954773">ဖုန်းခေါ်</a><a href="viber://chat?number=%2B821051954773">Viber</a><a href="#join">မင်ဘာဝင်ရန်</a></div>
+<style>
+#cs{inset:0;margin:auto;width:min(400px,calc(100vw - 32px));height:fit-content;background:#fff;color:var(--n);border-top:6px solid var(--y);border-radius:12px;padding:22px;text-align:center}#cs::backdrop{background:rgba(4,19,31,.72)}#cs b{display:block;font-size:30px;line-height:1.7;white-space:nowrap;user-select:all}#cs p{margin:4px 0 18px}#cs .row{justify-content:center}
+</style>
+<dialog id="cs" aria-labelledby="cst"><h3 id="cst"></h3><b>010-5195-4773</b><p id="csp"></p><div class="row"><button class="b" type="button" id="csc">နံပါတ် ကူးယူရန်</button><button class="b o" type="button" id="csx">ပိတ်ရန်</button></div></dialog>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="ပုံကြီး"><div class="vw"><div class="vt"><span id="dn" aria-live="polite"></span><button class="b y" type="button" id="dx">ပြန်ထွက်ရန်</button></div>
+<div class="vs" id="vs"><img id="dimg" src="img/icon.png" alt="" draggable="false"><button class="nv" type="button" id="pvb" aria-label="ယခင်ပုံ"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4L4 18l14 14"/></svg></button><button class="nv" type="button" id="nxb" aria-label="နောက်ပုံ"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l14 14L4 32"/></svg></button></div>
+<div class="vc" id="vc"></div></div></dialog>
+
+<script src="events.js"></script>
+<script src="lang.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const my=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]);
+const star='<svg viewBox="0 0 24 24" STY><path d="M12 1.5l3.1 7 7.6.7-5.7 5 1.7 7.500L12 17.800l-6.700 3.900 1.700-7.500-5.700-5 7.600-.7z"/></svg>';
+$('#cal').innerHTML=Array.from({length:30},(_,i)=>i===9?'<i class="one">'+star.replace('STY','width="62%" fill="#fff"')+'</i>':'<i>'+(i+1)+'</i>').join('');
+$('#stars').innerHTML=Array.from({length:40},(_,i)=>star.replace('STY','style="animation-delay:'+i*35+'ms"')).join('');
+
+// စာမျက်နှာ ပြောင်းခြင်း (website အဟောင်းက လိပ်စာများလည်း ဆက်အလုပ်လုပ်သည်)
+let lang='my';try{lang=localStorage.odcLang||'my'}catch{}
+if(!['my','en','ko'].includes(lang))lang='my';
+const L=a=>a[['my','en','ko'].indexOf(lang)]||a[0];
+const t=k=>lang==='my'?k:(T[k]||[k,k])[lang==='en'?0:1];
+const M=['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const date=d=>{const [y,m,n]=d.split('-').map(Number);return lang==='my'?my(y)+' '+M[m-1]+' '+my(n)+' ရက်':lang==='ko'?`${y}년 ${m}월 ${n}일`:`${n} ${ME[m-1]} ${y}`};
+
+// ပွဲများ
+const card=e=>`<a href="#e${e.id}"><div class="im"><img src="img/e/${e.img[0]}.jpg" alt="" loading="lazy">${e.img.length>1?`<small>${t('ပုံ')} ${lang==='my'?my(e.img.length):e.img.length}</small>`:''}</div><time datetime="${e.d}">${date(e.d)}</time><h3>${L(e.t)}</h3><p>${L(e.p)}</p></a>`;
+let year=EVENTS[0].d.slice(0,4),ay=year;const num=n=>lang==='my'?my(n):String(n);
+const years=[...new Set(EVENTS.map(e=>e.d.slice(0,4)))];
+const drawEvents=()=>{
+  $('#recent').innerHTML=EVENTS.filter(e=>!e.a).slice(0,3).map(card).join('');
+  $('#yrs').innerHTML=[...years,'all'].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===year}">${y==='all'?t('အားလုံး'):lang==='my'?my(y):y}</button>`).join('');
+  $('#all').innerHTML=years.filter(y=>year==='all'||y===year).map(y=>`<section class="yr"><h2>${lang==='my'?my(y):y}</h2><div class="evs">${EVENTS.filter(e=>e.d.startsWith(y)).map(card).join('')}</div></section>`).join('');
+};
+$('#yrs').onclick=e=>{const b=e.target.closest('button');if(!b)return;year=b.dataset.y;drawEvents();$('#yrs').querySelector(`[data-y="${year}"]`).focus({preventScroll:true});const y=$('#all').getBoundingClientRect().top+scrollY-150;if(scrollY>y)scrollTo(0,y)};
+// ဓာတ်ပုံအယ်လ်ဘမ် (နှစ်တစ်နှစ်အတွင်း နေ့ရက် အစဉ်လိုက်)
+const pics=y=>EVENTS.filter(e=>e.d.startsWith(y)).reverse().flatMap(e=>e.img.map(x=>({src:`img/e/${x}.jpg`,e})));
+const covers={2021:'210613',2022:'220925',2023:'230129n',2024:'240801',2025:'251004',2026:'260809'};
+const drawAlbum=()=>{
+  $('#cov').innerHTML=[...years].reverse().map(y=>{const n=pics(y).length;return `<button type="button" data-ay="${y}" aria-pressed="${y===ay}"><img src="img/e/${covers[y]||pics(y)[0].e.img[0]}.jpg" alt=""><span><b>${num(y)}</b>${t('ပုံ')} ${num(n)}</span></button>`}).join('');
+  const P=pics(ay),by={};P.forEach((p,i)=>(by[+p.e.d.slice(5,7)]??=[]).push([p,i]));
+  const day=d=>{const [,m,n]=d.split('-').map(Number);return lang==='my'?M[m-1]+' '+my(n):lang==='ko'?m+'월 '+n+'일':n+' '+ME[m-1].slice(0,3)};
+  $('#alb').innerHTML=`<div class="ah"><h2>${num(ay)}</h2><button class="b" type="button" data-al="0">${t('အစမှ တစ်ပုံချင်း လှန်ကြည့်ရန်')}</button></div>`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`<section class="mo"><h3>${lang==='my'?M[m-1]:lang==='ko'?m+'월':ME[m-1]}</h3><div class="th">${by[m].map(([p,i])=>`<button type="button" data-al="${i}"><img src="${p.src}" alt="${L(p.e.t)}" loading="lazy">${day(p.e.d)}</button>`).join('')}</div></section>`).join('')};
+$('#cov').onclick=e=>{const b=e.target.closest('button');if(!b)return;ay=b.dataset.ay;drawAlbum();$(`[data-ay="${ay}"]`).focus({preventScroll:true});const y=$('#alb').getBoundingClientRect().top+scrollY-96;if(innerWidth<821||scrollY>y)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+let shown=null;
+const drawEvent=e=>{shown=e;const i=EVENTS.indexOf(e),nx=EVENTS[i-1],pv=EVENTS[i+1];
+  $('#ep').innerHTML=`<a class="back" href="#events">← ${t('ပွဲအားလုံးသို့ ပြန်သွားရန်')}</a><time datetime="${e.d}">${date(e.d)}</time><h1>${L(e.t)}</h1>
+<div class="eg"><div class="shots">${e.img.map(x=>`<button type="button" data-big="img/e/${x}.jpg" aria-label="${t('ပုံကြီး ကြည့်ရန်')}"><img src="img/e/${x}.jpg" alt="${L(e.t)}"></button>`).join('')}</div>
+<div><dl><dt>${t('ဘာအတွက် လုပ်ခဲ့တာလဲ')}</dt><dd>${L(e.w)}</dd><dt>${t('ဘာတွေ လုပ်ခဲ့လဲ')}</dt><dd>${L(e.b)}</dd><dt>${t('နေရာ')}</dt><dd>${L(e.p)}</dd>${e.c?`<dt>${t('ပါဝင်သူ')}</dt><dd>${L(e.c)}</dd>`:''}</dl>
+${e.a?`<p class="note">${t('ဤအချက်အလက်များကို ပွဲမတိုင်မီ ထုတ်ပြန်သော ဖိတ်စာမှ ယူထားပါသည်။')}</p>`:''}${e.fb?`<a class="b o" href="https://www.facebook.com/photo/?fbid=${e.fb}" target="_blank" rel="noopener">${t('Facebook မူရင်းပုံ ကြည့်ရန်')}</a>`:''}</div></div>
+<nav class="pn" aria-label="${t('ပွဲများ')}">${pv?`<a href="#e${pv.id}"><span>← ${t('ယခင်ပွဲ')}</span><b>${L(pv.t)}</b></a>`:''}${nx?`<a href="#e${nx.id}"><span>${t('နောက်ပွဲ')} →</span><b>${L(nx.t)}</b></a>`:''}</nav>`};
+
+// ဘာသာစကား ပြောင်းခြင်း (မြန်မာစာသားအတိုင်း lang.js တွင် ရှာသည်)
+const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode;if(/[\u1000-\u109f]/.test(n.data)&&!n.parentElement.closest('style,script,.lang,#cal,#recent,#yrs,#all,#cov,#alb,#ep,#vc,#amt,#mon'))nodes.push([n,n.data])}
+const attrs=[];$$('[aria-label],[placeholder],[alt]').forEach(e=>['aria-label','placeholder','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&/[\u1000-\u109f]/.test(v)&&!e.closest('#ep'))attrs.push([e,a,v])}));
+const setLang=l=>{lang=l;try{localStorage.odcLang=l}catch{}
+  document.documentElement.lang=l;
+  nodes.forEach(([n,o])=>{const k=o.trim();n.data=o.replace(k,()=>t(k))});
+  attrs.forEach(([e,a,o])=>e.setAttribute(a,t(o)));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  drawEvents();drawAlbum();if(shown)drawEvent(shown);drawChips();calc();msg()};
+$$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+const views=$$('.view'),old={request_form:'join',congratulation:'events',gallery:'album',nug_recommendation:'milestones',certificate_honor:'certificate'};
+const menu=$('#menu'),mb=$('#mb');
+const close=()=>{menu.classList.remove('on');mb.setAttribute('aria-expanded','false')};
+let listY=0,albY=0,cur='';
+addEventListener('scroll',()=>{if(cur==='events')listY=scrollY;if(cur==='album')albY=scrollY},{passive:true});
+const show=first=>{
+  const from=cur,keep=listY,ka=albY;if(dlg.open)dlg.close();
+  let id=location.hash.slice(1)||old[location.pathname.split('/').pop()]||'home';
+  id=old[id]||id;const ev=EVENTS.find(e=>'e'+e.id===id);if(ev)drawEvent(ev);
+  let t=document.getElementById(ev?'event-page':id),v=t&&t.closest('.view');
+  if(!v){v=$('#home');t=v}
+  views.forEach(x=>x.hidden=x!==v);
+  $$('#menu a').forEach(a=>a.getAttribute('href')==='#'+(ev?'events':v.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  close();
+  cur=v.id;
+  if(from==='event-page'&&cur==='events'){scrollTo(0,keep);return}if(from==='event-page'&&cur==='album'){scrollTo(0,ka);return}
+  if(t!==v)t.scrollIntoView();else if(!first)scrollTo(0,0);
+};
+addEventListener('hashchange',()=>show());
+mb.onclick=()=>mb.setAttribute('aria-expanded',String(menu.classList.toggle('on')));
+menu.addEventListener('click',e=>e.target.closest('a')&&close());
+if(new Date()>new Date(2027,0,3,18))$('#event').hidden=true;
+
+// ငွေတွက်ခြင်း
+const won=n=>'₩'+n.toLocaleString('en-US');
+const chips=(box,name,list,def,f)=>$(box).innerHTML=list.map(x=>`<label><input type="radio" id="${name}-${x}" name="${name}" value="${x}"${x===def?' checked':''}><span>${f(x)}</span></label>`).join('');
+chips('#amt','amt',[80000,100000,150000,200000,300000],100000,won);
+const drawChips=()=>{const v=($('[name=mon]:checked')||{value:12}).value;chips('#mon','mon',[6,12,18],+v,x=>(lang==='my'?my(x):x)+t(' လ'))};drawChips();
+const calc=()=>{const a=+$('[name=amt]:checked').value,m=+$('[name=mon]:checked').value;$('#sum').textContent=won(a*m);$('#how').textContent=t('လစဉ်')+' '+won(a)+' × '+(lang==='my'?my(m):m)+t(' လ')};
+$('#calc').addEventListener('change',calc);
+
+// ဂုဏ်ပြုလွှာ တောင်းခံစာ
+const msg=()=>{const v=i=>$(i).value.trim()||'........';$('#qmsg').value=`ODC ဂုဏ်ပြုလွှာ ထုတ်ပေးရန် တောင်းဆိုပါသည်\nအမည် - ${v('#qname')}\nမွေးနှစ်လရက် - ${v('#qborn')}\nဖုန်းနံပါတ် - ${v('#qphone')}\nရယူလိုသည့်လ - ${v('#qmonth')}`};
+$('#req').addEventListener('input',msg);$('#req').addEventListener('submit',e=>e.preventDefault());
+
+// ကူးယူခြင်း
+let tm;const toast=m=>{$('#toast').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('#toast').textContent='',2200)};
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{const c=b.dataset.copy,txt=c[0]==='#'?$(c).value:c;
+  try{await navigator.clipboard.writeText(txt);toast(t('ကူးယူပြီးပါပြီ'))}
+  catch{const x=document.createElement('textarea');x.value=txt;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();toast(t(ok?'ကူးယူပြီးပါပြီ':'ကူးမရပါ။ စာကို ဖိနှိပ်၍ ကူးပါ'))}});
+
+// ဖုန်း / Viber: app မပွင့်ပါက နံပါတ်ကို ပြပေးခြင်း
+{const cs=$('#cs');let w;const stop=()=>clearTimeout(w);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="viber:"]');if(!a)return;const vb=a.href.startsWith('viber');stop();
+  if(!vb&&self===top&&/iPhone|Android.*Mobile/.test(navigator.userAgent))return; // iPhone / Samsung တွင် ဖုန်း app တိုက်ရိုက်ပွင့်သည်
+
+  w=setTimeout(()=>{if(document.hidden||cs.open)return;$('#cst').textContent=vb?'Viber':t('ဖုန်းခေါ်ရန်');$('#csp').textContent=t(vb?'Viber မပွင့်ပါက နံပါတ်ကို ကူးယူပြီး Viber တွင် ရှာပါ။':'ဖုန်း မပွင့်ပါက နံပါတ်ကို ကူးယူပြီး ခေါ်ပါ။');cs.showModal()},vb?2500:1800)});
+addEventListener('blur',stop);addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(cs.open)cs.close()}});
+$('#csx').onclick=()=>cs.close();cs.onclick=e=>{if(e.target===cs)cs.close()};
+$('#csc').onclick=()=>{cs.close();$('[data-copy="010-5195-4773"]').click()}}
+
+// ပုံကြီး ကြည့်ခြင်း
+const dlg=$('#dlg');let set=[],at=0;
+const flip=i=>{if(i<0||i>=set.length)return;at=i;const p=set[i],im=$('#dimg');im.src=p.src;im.alt=p.alt||L(p.e.t);
+  $('#dn').textContent=num(i+1)+' / '+num(set.length);$('#pvb').disabled=!i;$('#nxb').disabled=i===set.length-1;
+  $('#vc').innerHTML=p.e?`<time datetime="${p.e.d}">${date(p.e.d)}</time><b>${L(p.e.t)}</b><a href="#e${p.e.id}">${t('ပွဲအကြောင်း ဖတ်ရန်')}</a>`:'';
+  [set[i+1],set[i-1]].forEach(q=>{if(q)new Image().src=q.src})};
+const view=(list,i)=>{set=list;dlg.classList.toggle('one',list.length<2);flip(i);if(!dlg.open)dlg.showModal();$('#dx').focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-al]'),b=e.target.closest('[data-big]');
+  if(a)view(pics(ay),+a.dataset.al);
+  else if(b){const s=b.dataset.big;if(b.closest('#ep'))view(shown.img.map(x=>({src:`img/e/${x}.jpg`,e:shown})),shown.img.findIndex(x=>s.endsWith('/'+x+'.jpg')));else view([{src:s,alt:b.querySelector('img').alt}],0)}});
+$('#dx').onclick=()=>dlg.close();$('#pvb').onclick=()=>flip(at-1);$('#nxb').onclick=()=>flip(at+1);
+$('#vc').onclick=e=>{if(e.target.closest('a'))dlg.close()};
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key==='ArrowRight')flip(at+1)});
+{let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
+setLang(lang);show(true);
+}
+</script>
+</body>
+</html>
