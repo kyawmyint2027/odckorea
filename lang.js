@@ -239,5 +239,6 @@ const T = {
 "PVC အကြောင်း ဖတ်ရန်":["Read about the PVC", "PVC 알아보기"],
 "PVC အတွက် လှူဒါန်းရန် အကောင့်များ":["Accounts for PVC donations", "PVC 후원 계좌"],
 "ငွေလွှဲပြီးပါက SS ကို ပို့ပေးပါ။ ODC အလှူငွေနှင့် သီးခြား စာရင်းထားပါသည်။":["After your transfer, please send the screenshot. PVC gifts are recorded separately from ODC gifts.", "송금 후 화면 캡처를 보내 주세요. PVC 후원금은 ODC 후원금과 따로 기록합니다."],
-"ဘယ်အတွက် လှူဒါန်းတာလဲ":["What is your donation for?", "어디에 후원하셨나요?"]
+"ဘယ်အတွက် လှူဒါန်းတာလဲ":["What is your donation for?", "어디에 후원하셨나요?"],
+"ဂင်မဲမြို့ PVC ပြခန်းရှေ့ ကော်မတီဝင်များ":["Committee members at the PVC booth in Gimhae", "김해 PVC 부스 앞의 위원회 회원들"]
 };
