@@ -1,2 +1,11 @@
-// Google Sheets နှင့် ချိတ်ရန်: Apps Script မှ ရသော Web app လိပ်စာ (…/exec) ကို "" ကြားတွင် ထည့်ပါ။
+// ဤဖိုင်တွင် "" ကြားထဲသာ ဖြည့်ပါ။
+
+// ၁. Google Sheets: Apps Script မှ ရသော Web app လိပ်စာ (…/exec)
 const SHEET_URL = "";
+
+// ၂. လှူဒါန်းရန် အခြားအကောင့်များ
+//    number ဗလာဖြစ်နေလျှင် "မကြာမီ ထည့်ပေးပါမည်" ဟု ပြပါမည်။ holder = အကောင့်အမည်
+const ACCOUNTS = [
+  { name: "NUGPay", number: "", holder: "" },
+  { name: "Spring Development Bank (SDB)", number: "", holder: "" },
+];

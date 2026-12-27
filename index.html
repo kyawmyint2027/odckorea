@@ -276,7 +276,7 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <!-- ဆက်သွယ်ရန် -->
 <div class="view" id="contact">
 <style>
-.con>div{border-top:3px solid var(--n);padding-top:18px}.con .num{display:block;font-size:clamp(26px,3vw,36px);line-height:1.6;font-weight:800;text-decoration:none;white-space:nowrap}.con .num.s{font-size:clamp(18px,2vw,23px)}.con .row{margin-top:14px}
+.con>div{border-top:3px solid var(--n);padding-top:18px}.con .num{display:block;font-size:clamp(26px,3vw,36px);line-height:1.6;font-weight:800;text-decoration:none;white-space:nowrap}.con .num.s{font-size:clamp(18px,2vw,23px)}.con .row{margin-top:14px}#acc{margin-top:clamp(20px,3vw,36px);gap:20px}#acc:empty{display:none}#acc .tot{align-self:stretch}#acc b{font-size:clamp(23px,2.6vw,32px);overflow-wrap:anywhere}#acc .wait{background:transparent;border:2px dashed #7f97a8;color:#fff}#acc .wait h3{color:#fff}
 </style>
 <section class="yel"><div class="w top"><h1>ဆက်သွယ်ရန်</h1><p>နံပါတ်ကို နှိပ်လိုက်ရုံဖြင့် ခေါ်နိုင်၊ ကူးယူနိုင်ပါသည်။</p></div></section>
 <section class="band"><div class="w g con">
@@ -284,7 +284,7 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div><h3>Website နှင့် Facebook</h3><a class="num s" href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a class="num s" href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">facebook.com/JDCKOR</a><div class="row"><a class="b" href="https://odckorea.org" target="_blank" rel="noopener">Website ဖွင့်ရန်</a><a class="b o" href="https://m.me/JDCKOR" target="_blank" rel="noopener">Messenger</a></div></div>
 </div></section>
 <section class="navy band" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
-<div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><div class="row"><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt">ငွေလွှဲ SS ပို့ရန်</a></div></div></div></section>
+<div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><div class="row"><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt">ငွေလွှဲ SS ပို့ရန်</a></div></div></div><div class="w g" id="acc"></div></section>
 <section class="band"><div class="w split"><div><h2>ရုံးတည်နေရာ</h2><p>ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီး။ တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ။</p><div class="row" style="margin-top:20px"><a class="b o" href="https://www.google.com/maps/search/?api=1&query=Bupyeong+Station+Incheon" target="_blank" rel="noopener">ဘူဖျောင်းဘူတာ မြေပုံ</a></div></div><img src="img/jackets.jpg" alt="အဖွဲ့ဝင်များ လမ်းဘေးတွင် စုပေါင်းရပ်နေပုံ" loading="lazy"></div></section>
 </div>
 
@@ -343,6 +343,10 @@ const my=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]);
 const star='<svg viewBox="0 0 24 24" STY><path d="M12 1.5l3.1 7 7.6.7-5.7 5 1.7 7.500L12 17.800l-6.700 3.900 1.700-7.500-5.700-5 7.600-.7z"/></svg>';
 $('#cal').innerHTML=Array.from({length:30},(_,i)=>i===9?'<i class="one">'+star.replace('STY','width="62%" fill="#fff"')+'</i>':'<i>'+(i+1)+'</i>').join('');
 $('#stars').innerHTML=Array.from({length:40},(_,i)=>star.replace('STY','style="animation-delay:'+i*35+'ms"')).join('');
+
+// လှူဒါန်းရန် အခြားအကောင့်များ (config.js)
+{const x=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+$('#acc').innerHTML=ACCOUNTS.map(a=>a.number?`<div class="tot"><span>${x(a.name)}</span><b>${x(a.number)}</b><p style="margin-bottom:16px">${x(a.holder)}</p><div class="row"><button class="b" type="button" data-copy="${x(a.number)}">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt">ငွေလွှဲ SS ပို့ရန်</a></div></div>`:`<div class="tot wait"><h3>${x(a.name)}</h3><p>အကောင့်နံပါတ် မကြာမီ ထည့်ပေးပါမည်။</p></div>`).join('')}
 
 // စာမျက်နှာ ပြောင်းခြင်း (website အဟောင်းက လိပ်စာများလည်း ဆက်အလုပ်လုပ်သည်)
 let lang='my';try{lang=localStorage.odcLang||'my'}catch{}
