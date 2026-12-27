@@ -34,6 +34,14 @@ a{color:inherit}
 .navy{background:var(--n);color:#fff}.red{background:var(--r);color:#fff}.yel{background:var(--y)}
 html:not([lang=my]) body{line-height:1.65}html:not([lang=my]) h1,html:not([lang=my]) h2{line-height:1.22}html:not([lang=my]) h2+p,html:not([lang=my]) h2+.big{margin-top:10px}html:not([lang=my]) h3{line-height:1.45}html[lang=ko] body{word-break:keep-all}
 :focus-visible{outline:3px solid #1c6fe0;outline-offset:3px}
+/* နောက်ခံပုံများ: ဆိုးလ် · အာဏာသိမ်းည · အရုဏ်ဦး */
+.sc{background-repeat:no-repeat;background-position:50% calc(100% + 2px);background-size:max(100%,1000px) auto}
+.seoul{background-image:url(img/bg-seoul.svg)}.night{background-image:url(img/bg-night.svg);padding-bottom:max(280px,27vw)}.dawn{background-image:url(img/bg-dawn.svg)}
+.band.dawn{padding-bottom:max(270px,25vw)}.sc>.top{padding-bottom:max(140px,13vw)}.sc>.hero{padding-bottom:max(265px,25vw)}
+.wave{background:var(--r) url(img/bg-flag.svg) 80% 50%/cover}
+.seoul.tp{background-image:url(img/bg-seoul-top.svg)}.dawn.tp{background-image:url(img/bg-dawn-top.svg)}
+@media(min-width:821px){.tp>.top p{max-width:min(40em,50vw)}}
+@media(max-width:820px){.tp>.top{padding-bottom:205px}.sc.tp{background-size:680px auto;background-position:84% calc(100% + 2px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -75,7 +83,7 @@ header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px so
 @keyframes pop{from{transform:scale(.3)}}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .b{flex:1 1 230px}}
 </style>
-<section class="yel"><div class="w hero">
+<section class="yel sc seoul"><div class="w hero">
 <div><h1><span>ငါ့နိုင်ငံအတွက်</span> <span>ငါ့တစ်ရက်</span></h1>
 <p>တစ်လမှာ တစ်ရက်စာ ဝင်ငွေဖြင့် အမျိုးသားညီညွတ်ရေးအစိုးရ NUG သို့ လစဉ် ထောက်ပံ့နေသော ကိုရီးယားရောက် မြန်မာများ၏ လှုပ်ရှားမှု။</p>
 <div class="row"><a class="b" href="#join">မင်ဘာဝင်ရန်</a><a class="b o" href="#milestones">မှတ်တိုင်များ ကြည့်ရန်</a></div></div>
@@ -92,7 +100,7 @@ header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px so
 .tri{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.tri strong{display:block;font-size:clamp(23px,2.7vw,34px);line-height:1.5}
 @media(max-width:820px){.sent{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="navy band"><div class="w">
+<section class="navy band sc night"><div class="w">
 <div class="sent"><div><h2>NUG သို့ ပေးပို့ပြီး</h2><div class="big">$4,000,000</div><p>၂၀၂၆ ဒီဇင်ဘာ ၉ ရက်အထိ</p></div>
 <div><div class="stars" id="stars" role="img" aria-label="ကြယ် ၄၀၊ တစ်ပွင့်လျှင် ဒေါ်လာ တစ်သိန်း"></div><p style="margin-top:14px">ကြယ်တစ်ပွင့် = တစ်ကြိမ်ပေးပို့ငွေ ဒေါ်လာ ၁ သိန်း။ စုစုပေါင်း ၄၀ ကြိမ်။</p></div></div>
 <div class="g tri"><div><strong>₩6,070,650,605</strong>စုဆောင်းရရှိငွေ (၂၀၂၁ ဩဂုတ် – ၂၀၂၆ နိုဝင်ဘာ)</div><div><strong>₩66,730,770</strong>စစ်ဘေးရှောင်များအတွက် MoHADM သို့ ထောက်ပံ့ငွေ</div><div><strong>၈.၈ သောင်း</strong>Facebook စာမျက်နှာ စောင့်ကြည့်သူ</div></div>
@@ -104,7 +112,7 @@ header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px so
 @media(max-width:820px){.ev{grid-template-columns:auto minmax(0,1fr)}.ev .b{grid-column:1/-1}}
 @media(max-width:520px){.ev{grid-template-columns:minmax(0,1fr)}.day{justify-self:start}}
 </style>
-<section class="red" id="event"><div class="w ev">
+<section class="red wave" id="event"><div class="w ev">
 <div class="day">ဇန်နဝါရီ<b>3</b>2027</div>
 <div><h2 style="font-size:clamp(24px,2.6vw,32px)">မင်ဘာဝင်များ မိတ်ဆုံဂုဏ်ပြုပွဲ</h2><p>တနင်္ဂနွေနေ့ ညနေ ၄ နာရီမှ ၆ နာရီ၊ ဘူဖျောင်းမြို့၊ ကြီးမေလက်ရာ ပိတောက်ရိပ် စားသောက်ဆိုင်။ လက်ရှိနှင့် အဟောင်း မင်ဘာဝင်များ ကြွရောက်နိုင်ပါသည်။ ဝန်ကြီး ဦးတင်ထွန်းနိုင် တက်ရောက်ချီးမြှင့်ပါမည်။</p></div>
 <a class="b y" href="https://forms.gle/YVHNSmzSBLcxYugc9" target="_blank" rel="noopener">စာရင်းပေးရန်</a>
@@ -125,7 +133,7 @@ header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px so
 <p style="margin-top:16px;font-size:15px">၂၀၂၆ ဒီဇင်ဘာ ၁၃ ရက် ထုတ်ပြန်ချက်အရ။ အခြားထောက်ပို့မှုများ အပါအဝင်- <a href="https://www.facebook.com/share/p/1AG3NeYCqm/" target="_blank" rel="noopener">စာရင်းအပြည့်အစုံ (Facebook)</a></p></div>
 </div></section>
 
-<section class="band yel"><div class="w"><h2>နောက်ဆုံးရ သတင်း</h2><div class="news">
+<section class="band yel sc dawn"><div class="w"><h2>နောက်ဆုံးရ သတင်း</h2><div class="news">
 <a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၁၉</span><h3>ရန်ပုံငွေ ဂီတဖျော်ဖြေပွဲ ကျင်းပခဲ့သည်</h3><span>Facebook</span></a>
 <a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၁၃</span><h3>၄၀ ကြိမ်မြောက် ဒေါ်လာ တစ်သိန်း ပေးပို့ပြီးစီးကြောင်း ထုတ်ပြန်</h3><span>Facebook</span></a>
 <a href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener"><span>၂၀၂၆ ဒီဇင်ဘာ ၃</span><h3>G-1-99 ဗီဇာ အခြေအနေများ ဆွေးနွေးခန်း</h3><span>Facebook</span></a>
@@ -143,7 +151,7 @@ header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px so
 @media(max-width:900px){.tl li{grid-template-columns:150px minmax(0,1fr)}.tl img{grid-column:2}}
 @media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}.tl img{grid-column:1}}
 </style>
-<section class="yel"><div class="w top"><h1>၂၀၂၁ မှ ယနေ့အထိ</h1><p>One Day Challenge ၏ အဓိက မှတ်တိုင်များ။</p></div></section>
+<section class="yel sc dawn tp"><div class="w top"><h1>၂၀၂၁ မှ ယနေ့အထိ</h1><p>One Day Challenge ၏ အဓိက မှတ်တိုင်များ။</p></div></section>
 <section class="band"><div class="w"><ol class="tl">
 <li><b>၂၀၂၆ ဒီဇင်ဘာ</b><div><h3>၄၀ ကြိမ်မြောက် ဒေါ်လာ တစ်သိန်း</h3><p>ဒီဇင်ဘာ ၉ ရက်တွင် ပေးပို့ပြီးစီးပြီး စုစုပေါင်း ဒေါ်လာ ၄ သန်း (₩5,382,853,793) ပြည့်ခဲ့သည်။ ယာယီသမ္မတ ဒူဝါလရှီးလထံမှ ၄၀ ကြိမ်မြောက် ဂုဏ်ပြုလွှာ ရရှိခဲ့သည်။</p></div></li>
 <li><b>၂၀၂၄ မေ</b><div><h3>NUG ပြည်ထောင်စုဝန်ကြီးများနှင့် လူထုတွေ့ဆုံပွဲ</h3><p>မေ ၁၉ ရက်တွင် အင်ချွန်း၊ ဘူဖျောင်းခရိုင် ခန်းမ၌ ဝန်ကြီး ဒေါ်ဇင်မာအောင်နှင့် ဝန်ကြီး ဦးတင်ထွန်းနိုင်တို့ တက်ရောက်ခဲ့သည်။</p></div><img src="img/townhall.jpg" alt="၂၀၂၄ လူထုတွေ့ဆုံပွဲ စုပေါင်းဓာတ်ပုံ" loading="lazy"></li>
@@ -167,7 +175,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 .steps{counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));list-style:none;margin:28px 0 0;padding:0}.steps li::before{counter-increment:s;content:counter(s,myanmar);display:block;font-size:54px;line-height:1.35;font-weight:800;color:var(--r)}
 @media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.tot .b{width:100%}}
 </style>
-<section class="yel"><div class="w top"><h1>မင်ဘာဝင်ရန်</h1><p>လစဉ် ထောက်ပံ့မည့် ပမာဏကို ရွေးပြီး form ဖြည့်ပါ။ ကျန်တာကို ဘဏ်မှ လစဉ် အလိုအလျောက် ဖြတ်ပေးပါမည်။</p></div></section>
+<section class="yel sc dawn tp"><div class="w top"><h1>မင်ဘာဝင်ရန်</h1><p>လစဉ် ထောက်ပံ့မည့် ပမာဏကို ရွေးပြီး form ဖြည့်ပါ။ ကျန်တာကို ဘဏ်မှ လစဉ် အလိုအလျောက် ဖြတ်ပေးပါမည်။</p></div></section>
 <section class="navy band"><div class="w calc"><form id="calc">
 <fieldset><legend>လစဉ် ထောက်ပံ့ငွေ</legend><div class="chips" id="amt"></div></fieldset>
 <fieldset style="margin:0"><legend>ကာလ</legend><div class="chips" id="mon"></div></fieldset></form>
@@ -189,7 +197,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 .f{display:grid;gap:16px}.f label{font-weight:700;display:grid;gap:4px}.f input,.f textarea{font:inherit;font-size:17px;font-weight:400;width:100%;min-height:52px;padding:8px 14px;border:2px solid #8194a3;border-radius:8px;background:#fff;color:var(--n)}
 .f textarea{min-height:210px;line-height:1.85;resize:vertical}
 </style>
-<section class="yel"><div class="w top"><h1>ဂုဏ်ပြုလွှာ ရယူရန်</h1><p>အချက်အလက် ဖြည့်၊ စာကို ကူးယူပြီး Viber မှ ပို့ပါ။ တာဝန်ခံက တနင်္ဂနွေနေ့တိုင်း ပြန်ပို့ပေးပါသည်။</p></div></section>
+<section class="yel sc dawn tp"><div class="w top"><h1>ဂုဏ်ပြုလွှာ ရယူရန်</h1><p>အချက်အလက် ဖြည့်၊ စာကို ကူးယူပြီး Viber မှ ပို့ပါ။ တာဝန်ခံက တနင်္ဂနွေနေ့တိုင်း ပြန်ပို့ပေးပါသည်။</p></div></section>
 <section class="band"><div class="w split" style="align-items:start">
 <form class="f" id="req" autocomplete="off"><h2 style="font-size:28px">၁. အချက်အလက် ဖြည့်ပါ</h2>
 <label>အမည်<input id="qname"></label><label>မွေးနှစ်လရက်<input id="qborn" placeholder="1995-01-31" inputmode="numeric"></label><label>ဖုန်းနံပါတ်<input id="qphone" type="tel" placeholder="010-0000-0000"></label><label>မည်သည့်လအတွက် ရယူလိုပါသလဲ<input id="qmonth" placeholder="2026 ဇူလိုင် – ဒီဇင်ဘာ"></label>
@@ -203,7 +211,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 <button type="button" data-big="img/cert-president.jpg"><img src="img/cert-president.jpg" alt="ယာယီသမ္မတ၏ မှတ်တမ်းတင်ဂုဏ်ပြုလွှာ နမူနာ" loading="lazy"><h3>ယာယီသမ္မတ၏ ဂုဏ်ပြုလွှာ</h3>၁၂ လ တစ်ကြိမ်</button>
 <button type="button" data-big="img/badge.jpg"><img src="img/badge.jpg" alt="One Day Challenge ရင်ထိုးတံဆိပ်" loading="lazy"><h3>One Day Challenge တံဆိပ်</h3>လှုပ်ရှားမှု၏ အမှတ်တံဆိပ်</button>
 </div></div></section>
-<section class="red"><div class="w top"><h2>ကိုယ်တိုင် လာယူလိုပါက</h2><p>တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီးရှိ ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး။ မလာမီ ဖုန်းဆက်ပါ။</p></div></section>
+<section class="red wave"><div class="w top"><h2>ကိုယ်တိုင် လာယူလိုပါက</h2><p>တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီးရှိ ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး။ မလာမီ ဖုန်းဆက်ပါ။</p></div></section>
 </div>
 
 <!-- ပွဲများ -->
@@ -222,7 +230,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 @media(max-width:540px){.evs{grid-template-columns:minmax(0,1fr)}}
 .vid a{text-decoration:none}.vid div{position:relative;margin-bottom:12px}.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.vid svg{position:absolute;inset:0;margin:auto;width:84px}
 </style>
-<section class="yel"><div class="w top"><h1>ပွဲများနှင့် လှုပ်ရှားမှုများ</h1><p>၂၀၂၁ မှ ၂၀၂၆ အထိ။ ဓာတ်ပုံကို နှိပ်ပြီး ပွဲအကြောင်းကို ဖတ်ပါ။</p></div></section>
+<section class="yel sc seoul tp"><div class="w top"><h1>ပွဲများနှင့် လှုပ်ရှားမှုများ</h1><p>၂၀၂၁ မှ ၂၀၂၆ အထိ။ ဓာတ်ပုံကို နှိပ်ပြီး ပွဲအကြောင်းကို ဖတ်ပါ။</p></div></section>
 <div class="yrs"><div class="w" id="yrs" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div></div>
 <div class="w" id="all"></div>
 <section class="navy band"><div class="w"><h2 style="margin-bottom:22px">ဗီဒီယိုများ</h2><div class="g vid">
@@ -246,7 +254,7 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 @media(max-width:820px){.cov{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cov button{aspect-ratio:1}.cov span{padding:26px 10px 6px;font-size:13px}.mo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.th{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}.th button{font-size:12px}.th img{aspect-ratio:1}.ah .b{width:100%}}
 </style>
-<section class="yel"><div class="w top"><h1>ဓာတ်ပုံအယ်လ်ဘမ်</h1><p>နှစ်ကို ရွေးပြီး ဓာတ်ပုံများကို နေ့ရက်အလိုက် တစ်ပုံချင်း လှန်ကြည့်ပါ။</p></div></section>
+<section class="yel sc seoul tp"><div class="w top"><h1>ဓာတ်ပုံအယ်လ်ဘမ်</h1><p>နှစ်ကို ရွေးပြီး ဓာတ်ပုံများကို နေ့ရက်အလိုက် တစ်ပုံချင်း လှန်ကြည့်ပါ။</p></div></section>
 <div class="w cov" id="cov" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div>
 <div class="w" id="alb" style="padding-bottom:clamp(48px,6vw,88px)"></div>
 </div>
@@ -278,12 +286,12 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <style>
 .con>div{border-top:3px solid var(--n);padding-top:18px}.con .num{display:block;font-size:clamp(26px,3vw,36px);line-height:1.6;font-weight:800;text-decoration:none;white-space:nowrap}.con .num.s{font-size:clamp(18px,2vw,23px)}.con .row{margin-top:14px}#acc{margin-top:clamp(20px,3vw,36px);gap:20px}#acc:empty{display:none}#acc .tot{align-self:stretch}#acc b{font-size:clamp(23px,2.6vw,32px);overflow-wrap:anywhere}#acc .wait{background:transparent;border:2px dashed #7f97a8;color:#fff}#acc .wait h3{color:#fff}
 </style>
-<section class="yel"><div class="w top"><h1>ဆက်သွယ်ရန်</h1><p>နံပါတ်ကို နှိပ်လိုက်ရုံဖြင့် ခေါ်နိုင်၊ ကူးယူနိုင်ပါသည်။</p></div></section>
+<section class="yel sc seoul tp"><div class="w top"><h1>ဆက်သွယ်ရန်</h1><p>နံပါတ်ကို နှိပ်လိုက်ရုံဖြင့် ခေါ်နိုင်၊ ကူးယူနိုင်ပါသည်။</p></div></section>
 <section class="band"><div class="w g con">
 <div><h3>ဖုန်းနှင့် Viber</h3><a class="num" href="tel:+821051954773">010-5195-4773</a><p>ဂုဏ်ပြုလွှာ တာဝန်ခံ</p><div class="row"><a class="b" href="tel:+821051954773">ဖုန်းခေါ်ရန်</a><a class="b v" href="viber://chat?number=%2B821051954773">Viber</a><button class="b o" type="button" data-copy="010-5195-4773">ကူးယူရန်</button></div></div>
 <div><h3>Website နှင့် Facebook</h3><a class="num s" href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a class="num s" href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">facebook.com/JDCKOR</a><div class="row"><a class="b" href="https://odckorea.org" target="_blank" rel="noopener">Website ဖွင့်ရန်</a><a class="b o" href="https://m.me/JDCKOR" target="_blank" rel="noopener">Messenger</a></div></div>
 </div></section>
-<section class="navy band" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
+<section class="navy band sc night" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
 <div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><div class="row"><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt">ငွေလွှဲ SS ပို့ရန်</a></div></div></div><div class="w g" id="acc"></div></section>
 <section class="band"><div class="w split"><div><h2>ရုံးတည်နေရာ</h2><p>ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီး။ တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ။</p><div class="row" style="margin-top:20px"><a class="b o" href="https://www.google.com/maps/search/?api=1&query=Bupyeong+Station+Incheon" target="_blank" rel="noopener">ဘူဖျောင်းဘူတာ မြေပုံ</a></div></div><img src="img/jackets.jpg" alt="အဖွဲ့ဝင်များ လမ်းဘေးတွင် စုပေါင်းရပ်နေပုံ" loading="lazy"></div></section>
 </div>
