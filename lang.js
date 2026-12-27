@@ -236,5 +236,8 @@ const T = {
 "ဂုဏ်ပြုလွှာ၊ မင်ဘာကတ်နှင့် ပရောဂျက်ပြီးတိုင်း ငွေစာရင်း အစီရင်ခံစာ။":["A certificate, a member card, and a financial report after every project.", "증서, 회원 카드, 그리고 프로젝트가 끝날 때마다 회계 보고서를 드립니다."],
 "PVC လှုပ်ရှားမှု မှတ်တမ်း":["PVC in action", "PVC 활동 기록"],
 "လစဉ် ₩30,000 မှစ၍ ပါဝင်နိုင်သော ODC ၏ လှုပ်ရှားမှုသစ်။ ပထမပရောဂျက်ဖြင့် ခြေတုလက်တု တပ်ဆင်ရေးအတွက် ₩10,916,933 ပေးပို့ပြီးပါပြီ။":["A new campaign you can join from ₩30,000 a month. The first project sent ₩10,916,933 for artificial limbs.", "매달 ₩30,000부터 참여할 수 있는 새로운 운동입니다. 첫 프로젝트로 의수·의족 지원에 ₩10,916,933을 전달했습니다."],
-"PVC အကြောင်း ဖတ်ရန်":["Read about the PVC", "PVC 알아보기"]
+"PVC အကြောင်း ဖတ်ရန်":["Read about the PVC", "PVC 알아보기"],
+"PVC အတွက် လှူဒါန်းရန် အကောင့်များ":["Accounts for PVC donations", "PVC 후원 계좌"],
+"ငွေလွှဲပြီးပါက SS ကို ပို့ပေးပါ။ ODC အလှူငွေနှင့် သီးခြား စာရင်းထားပါသည်။":["After your transfer, please send the screenshot. PVC gifts are recorded separately from ODC gifts.", "송금 후 화면 캡처를 보내 주세요. PVC 후원금은 ODC 후원금과 따로 기록합니다."],
+"ဘယ်အတွက် လှူဒါန်းတာလဲ":["What is your donation for?", "어디에 후원하셨나요?"]
 };
