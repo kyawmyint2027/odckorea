@@ -240,5 +240,16 @@ const T = {
 "PVC အတွက် လှူဒါန်းရန် အကောင့်များ":["Accounts for PVC donations", "PVC 후원 계좌"],
 "ငွေလွှဲပြီးပါက SS ကို ပို့ပေးပါ။ ODC အလှူငွေနှင့် သီးခြား စာရင်းထားပါသည်။":["After your transfer, please send the screenshot. PVC gifts are recorded separately from ODC gifts.", "송금 후 화면 캡처를 보내 주세요. PVC 후원금은 ODC 후원금과 따로 기록합니다."],
 "ဘယ်အတွက် လှူဒါန်းတာလဲ":["What is your donation for?", "어디에 후원하셨나요?"],
-"ဂင်မဲမြို့ PVC ပြခန်းရှေ့ ကော်မတီဝင်များ":["Committee members at the PVC booth in Gimhae", "김해 PVC 부스 앞의 위원회 회원들"]
+"ဂင်မဲမြို့ PVC ပြခန်းရှေ့ ကော်မတီဝင်များ":["Committee members at the PVC booth in Gimhae", "김해 PVC 부스 앞의 위원회 회원들"],
+"၂၀၂၆ ဧပြီ ၅ ရက်":["5 April 2026", "2026년 4월 5일"],
+"ပထမပရောဂျက် ကင်ပိန်း ဗီဒီယို":["First project campaign video", "첫 프로젝트 캠페인 영상"],
+"ခြေတုလက်တု တပ်ဆင်ရေးနှင့် PVC အကြောင်း ရှင်းပြချက်။ ၆ မိနစ်":["About the PVC and the artificial limbs project. 6 minutes", "PVC와 의수·의족 지원 프로젝트 소개. 6분"],
+"၂၀၂၆ အောက်တိုဘာ ၃ ရက်":["3 October 2026", "2026년 10월 3일"],
+"ဒုတိယပရောဂျက် ကင်ပိန်း ဗီဒီယို":["Second project campaign video", "두 번째 프로젝트 캠페인 영상"],
+"စစ်ကိုင်း စစ်ရှောင်ကလေးများ ပညာရေး ထောက်ပံ့ရန် ဖိတ်ခေါ်ချက်။ ၅ မိနစ်":["A call to support schooling for displaced children in Sagaing. 5 minutes", "사가잉 피란 어린이 교육을 돕자는 호소. 5분"],
+"၂၀၂၆ ဒီဇင်ဘာ ၈ ရက်":["8 December 2026", "2026년 12월 8일"],
+"ရန်ပုံငွေ ဂီတဖျော်ဖြေပွဲ ဖိတ်ခေါ်ချက်":["Fundraising concert invitation", "모금 음악회 초대 영상"],
+"ဒုတိယပရောဂျက်အတွက် ဒီဇင်ဘာ ၁၉ ဂီတပွဲ။ ၂ မိနစ်":["The 19 December concert for the second project. 2 minutes", "두 번째 프로젝트를 위한 12월 19일 음악회. 2분"],
+"Facebook တွင် ကြည့်ရန်":["Watch on Facebook", "Facebook에서 보기"],
+"လှုပ်ရှားမှု ဓာတ်ပုံများ":["Activity photos", "활동 사진"]
 };
