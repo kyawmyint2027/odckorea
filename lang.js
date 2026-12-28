@@ -251,5 +251,8 @@ const T = {
 "ရန်ပုံငွေ ဂီတဖျော်ဖြေပွဲ ဖိတ်ခေါ်ချက်":["Fundraising concert invitation", "모금 음악회 초대 영상"],
 "ဒုတိယပရောဂျက်အတွက် ဒီဇင်ဘာ ၁၉ ဂီတပွဲ။ ၂ မိနစ်":["The 19 December concert for the second project. 2 minutes", "두 번째 프로젝트를 위한 12월 19일 음악회. 2분"],
 "Facebook တွင် ကြည့်ရန်":["Watch on Facebook", "Facebook에서 보기"],
-"လှုပ်ရှားမှု ဓာတ်ပုံများ":["Activity photos", "활동 사진"]
+"လှုပ်ရှားမှု ဓာတ်ပုံများ":["Activity photos", "활동 사진"],
+"၂၀၂၂":["2022", "2022년"],
+"One Day Challenge သီချင်း (MV)":["One Day Challenge song (MV)", "One Day Challenge 노래 (뮤직비디오)"],
+"“ငါ့နိုင်ငံအတွက် ငါ့တစ်ရက်” တေးဂီတ ဗီဒီယို။ ၄ မိနစ်":["Music video for “My day for my country”. 4 minutes", "“내 나라를 위한 나의 하루” 뮤직비디오. 4분"]
 };
