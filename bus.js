@@ -43,8 +43,12 @@ const busOpen=b=>{if(b===1||free(b)<trip.seats)return true;for(let x=1;x<b;x++)i
 const busSvg='<svg viewBox="0 0 64 44" width="58" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path class="bd" d="M5 6h47q6 0 7 7l2 12v11H3V10q0-4 2-4z"/><path d="M8 12h10v9H8zM22 12h10v9H22zM36 12h10v9H36zM50 12h4l2 9h-6z" fill="#fff"/><circle cx="16" cy="36" r="5" fill="#fff"/><circle cx="48" cy="36" r="5" fill="#fff"/></svg>';
 // Google Sheet တွင် "ရောင်းမည်" ဖွင့်ထားမှ ဆက်သွယ်ရန် စာမျက်နှာရှိ ခလုတ် ပေါ်သည်
 const sale=on=>{$('#tgo').hidden=!on;save('odcSale',on)};
+// Google Sheet တွင် ဖျက်လိုက်သော လက်မှတ်ကို ဤဖုန်းထဲမှပါ ဖယ်ရှားသည်။ ရှိကြောင်း သေချာမှ ပြသည် (အင်တာနက် မရလျှင် ဖယ်မပစ်ပါ)
+const seen=new Set();let checked=0;
+const forget=id=>{seen.delete(id);save('odcTickets',load('odcTickets',[]).filter(b=>b.id!==id))};
+const checkMine=async()=>{checked=Date.now();await Promise.all(load('odcTickets',[]).slice(-8).map(async b=>{let gone=false;try{gone=(await api('ticket',{id:b.id,key:b.key})).error==='none'}catch{}gone?forget(b.id):seen.add(b.id)}));if(cur==='trip')drawTrip()};
 const drawTrip=()=>{
-  $('#mine').innerHTML=load('odcTickets',[]).slice(-5).reverse().map(b=>`<a href="#ticket-${e(b.id)}-${e(b.key)}"><span>${t('သင့်လက်မှတ်')} – ${list(b.seats)}</span><span aria-hidden="true">→</span></a>`).join('');
+  $('#mine').innerHTML=load('odcTickets',[]).filter(b=>seen.has(b.id)).slice(-5).reverse().map(b=>`<a href="#ticket-${e(b.id)}-${e(b.key)}"><span>${t('သင့်လက်မှတ်')} – ${list(b.seats)}</span><span aria-hidden="true">→</span></a>`).join('');
   if(!trip)return;
   $('#tfacts').innerHTML=[t(trip.title),e(trip.when),e(trip.place)].filter(Boolean).map((v,i)=>`<span>${i?v:'<strong>'+(TEST?v:e(trip.title))+'</strong>'}</span>`).join('')+(trip.price?`<span>${t('ခုံတစ်ခု')} <b>${won(trip.price)}</b></span>`:'');
   $('#coachbox').hidden=$('#coachwrap').hidden=!trip.open;$('#tfacts').hidden=!trip.open;
@@ -103,7 +107,7 @@ const savePic=async n=>{if(!pics[n])return;const name=`ODC-ticket-bus${busOf(n)}
   if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast(t('လက်မှတ်ပုံကို သိမ်းနေပါသည်'))};
 const getTicket=async()=>{if(busy)return;busy=true;const me=tid,[id,key]=me.split('-');next=Date.now()+(tk&&tk.status==='s'?30000:TEST?3000:15000);
-  try{const a=await api('ticket',{id,key});if(me===tid){const same=JSON.stringify([a.status,a.seats,a.error])===JSON.stringify(tk&&[tk.status,tk.seats,tk.error]);tk=a.ok||a.error==='none'?a:tk||{error:'net'};if(!same)drawTicket()}}catch{if(!tk&&me===tid){tk={error:'net'};drawTicket()}}
+  try{const a=await api('ticket',{id,key});if(me===tid){const same=JSON.stringify([a.status,a.seats,a.error])===JSON.stringify(tk&&[tk.status,tk.seats,tk.error]);tk=a.ok||a.error==='none'?a:tk||{error:'net'};if(a.error==='none'){pics={};if(load('odcTickets',[]).some(b=>b.id===id)){forget(id);toast(t('ဤလက်မှတ် မရှိတော့ပါ။'));busy=false;tk=null;tid='';drawTicket();location.replace('#trip');return}}if(!same)drawTicket()}}catch{if(!tk&&me===tid){tk={error:'net'};drawTicket()}}
   busy=false;if(me!==tid)getTicket()};
 $('#tbox').onclick=async ev=>{const sv=ev.target.closest('[data-save]');if(sv){savePic(sv.dataset.save);return}if(ev.target.id!=='tcopy')return;try{await navigator.clipboard.writeText(location.href);toast(t('ကူးယူပြီးပါပြီ'))}catch{toast(t('ကူးမရပါ။ စာကို ဖိနှိပ်၍ ကူးပါ'))}};
 setInterval(()=>{if(document.hidden)return;if(cur==='ticket'&&tid&&Date.now()>next&&!(tk&&(tk.error==='none'||tk.status==='x')))getTicket()},500);
@@ -144,10 +148,10 @@ $('#scan').onclick=startCam;$('#camoff').onclick=()=>{stopCam();$('#scan').focus
 $('#shot').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.src=u;let c='';try{await engine();await i.decode();c=read(i,i.naturalWidth,i.naturalHeight,1400)||read(i,i.naturalWidth,i.naturalHeight,700)}catch{}URL.revokeObjectURL(u);if(c)verify(c);else{wait=true;shownRes={result:'none'};drawRes();$('#res').scrollIntoView({block:'center'})}};
 
 // ---- စာမျက်နှာ ပြောင်းခြင်း / ဘာသာစကား ----
-const enter=()=>{if(cur!=='staff')stopCam();if(cur==='trip'){drawTrip();getSeats()}if(cur==='contact'){$('#tgo').hidden=!load('odcSale',false);getSeats()}if(cur==='staff'){drawStaff();getList()}
+const enter=()=>{if(cur!=='staff')stopCam();if(cur==='trip'){drawTrip();getSeats();checkMine()}if(cur==='contact'){$('#tgo').hidden=!load('odcSale',false);getSeats()}if(cur==='staff'){drawStaff();getList()}
   if(cur==='ticket'){const id=location.hash.slice(8);if(id!==tid){tid=id;tk=null;drawTicket()}getTicket()}};
 window.busDraw=()=>{drawTrip();if(cur==='ticket')drawTicket();drawStaff();drawRes()};
-addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip'||cur==='contact')getSeats();if(cur==='staff'&&!ask)getList()},TEST?5000:30000);
+addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip'||cur==='contact')getSeats();if(cur==='trip'&&Date.now()-checked>(TEST?4000:60000))checkMine();if(cur==='staff'&&!ask)getList()},TEST?5000:30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(cur==='ticket')getTicket();if(stream&&stream.getTracks().some(x=>x.readyState==='ended'))startCam()});
 enter();
 }

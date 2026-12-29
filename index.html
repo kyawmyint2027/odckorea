@@ -460,8 +460,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="vc" id="vc"></div></div></dialog>
 
 <script src="events.js"></script>
-<script src="lang.js?8"></script>
-<script src="config.js?8"></script>
+<script src="lang.js?9"></script>
+<script src="config.js?9"></script>
 <script src="qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -625,6 +625,6 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key===
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
 </script>
-<script src="bus.js?8"></script>
+<script src="bus.js?9"></script>
 </body>
 </html>
