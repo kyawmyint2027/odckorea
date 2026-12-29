@@ -114,25 +114,26 @@ $('#stl').onclick=async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disa
 const engine=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='jsqr.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
 const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
 const read=(src,w,h,max)=>{const k=Math.min(1,max/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);cx.drawImage(src,0,0,cv.width,cv.height);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r&&r.data};
-let camRun=0;const stopCam=()=>{camRun++;$('#scan').hidden=false;if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;$('#cam').hidden=true};
+// ကင်မရာသည် တာဝန်ခံ ပိတ်မှသာ ပိတ်သည်။ ရလဒ်ပြနေစဉ် ဖတ်ခြင်းကို ခဏရပ်ထားသည်
+let camRun=0,wait=false,lastText='',lastSeen=0;const stopCam=()=>{camRun++;$('#scan').hidden=false;if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;$('#cam').hidden=true};
 let audio;const beep=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?120:[120,80,120,80,240]);const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=ok?1150:240;g.gain.value=.2;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+(ok?.18:.6))}catch{}};
 const RES={ok:['အတည်ပြုပြီးပါပြီ','ဤ QR code လက်မှတ် မှန်ကန်ပါသည်။'],used:['အသုံးပြုပြီးသား လက်မှတ်','ဤလက်မှတ်ဖြင့် ကားပေါ်တက်ပြီးသား ဖြစ်ပါသည်။'],unpaid:['ငွေ လက်မခံရသေးပါ','ဤလက်မှတ်ကို အတည်မပြုရသေးပါ။'],trip:['အခြားခရီးစဉ်၏ လက်မှတ်','ဤခရီးစဉ်အတွက် မဟုတ်ပါ။'],fake:['လက်မှတ် မမှန်ကန်ပါ','ဤ QR code သည် ODC မှ ထုတ်ပေးထားခြင်း မဟုတ်ပါ။'],none:['QR မတွေ့ပါ','QR ကို ရှင်းလင်းစွာ ပြန်ရိုက်ပါ။'],net:['မစစ်ရသေးပါ',NET]};
 let shownRes=null;
 const drawRes=()=>{const r=shownRes,box=$('#res');box.hidden=!r;if(!r)return;const m=RES[r.result]||RES.net;box.className=r.result==='none'||r.result==='net'?'wait':r.result;
   box.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r.result==='ok'?'M4 13l5 5L20 6':'M6 6l12 12M18 6L6 18'}"/></svg><h2>${t(m[0])}</h2><p>${t(m[1])}</p>${r.seat?`<p class="no">${t('ခုံ')} ${r.seat}</p><p>${e(r.name||'')}</p>`:''}${r.at?`<p>${time(r.at)} · ${e(r.by||'')}</p>`:''}<div class="row" style="margin-top:18px"><button class="b y" type="button" id="again">${t('နောက်တစ်စောင် စစ်ရန်')}</button></div>`};
-const verify=async text=>{stopCam();shownRes=null;let r;try{r=await sapi('check',{text});if(!r.result)throw 0}catch{if(!staff)return;r={result:'net'}}shownRes=r;drawRes();beep(r.result==='ok');$('#res').scrollIntoView({block:'center'});$('#res').focus({preventScroll:true});if(r.result==='ok')getList()};
-const startCam=async()=>{shownRes=null;drawRes();stopCam();const run=camRun;try{audio=audio||new(window.AudioContext||webkitAudioContext)();audio.resume()}catch{}
+const verify=async text=>{wait=true;lastText=text;shownRes=null;let r;try{r=await sapi('check',{text});if(!r.result)throw 0}catch{if(!staff)return;r={result:'net'};lastText=''}shownRes=r;drawRes();beep(r.result==='ok');$('#res').scrollIntoView({block:'center'});$('#res').focus({preventScroll:true});if(r.result==='ok')getList()};
+const startCam=async()=>{shownRes=null;drawRes();stopCam();wait=false;lastText='';const run=camRun;try{audio=audio||new(window.AudioContext||webkitAudioContext)();audio.resume()}catch{}
   try{await engine();const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});if(cur!=='staff'||!staff||run!==camRun){st.getTracks().forEach(x=>x.stop());return}stream=st;$('#scan').hidden=true;const v=$('#vid');v.srcObject=st;$('#cam').hidden=false;await v.play();$('#cam').scrollIntoView({block:'center'});
-    const loop=()=>{if(stream!==st)return;const c=v.readyState>1&&v.videoWidth&&read(v,v.videoWidth,v.videoHeight,800);if(c)verify(c);else setTimeout(loop,120)};loop()}
+    const loop=()=>{if(stream!==st)return;if(wait){setTimeout(loop,200);return}const c=v.readyState>1&&v.videoWidth&&read(v,v.videoWidth,v.videoHeight,800);const now=Date.now();if(c&&c===lastText)lastSeen=now;else if(c)verify(c);else if(now-lastSeen>1500)lastText='';setTimeout(loop,120)};loop()}
   catch{if(run!==camRun)return;stopCam();toast(t('ကင်မရာ မပွင့်ပါ။ Chrome / Safari တွင် ဖွင့်ပြီး ကင်မရာကို ခွင့်ပြုပါ။'))}};
-$('#scan').onclick=startCam;$('#camoff').onclick=()=>{stopCam();$('#scan').focus()};$('#shot').onclick=stopCam;$('#res').onclick=ev=>{if(ev.target.id==='again')startCam()};
-$('#shot').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.src=u;let c='';try{await engine();await i.decode();c=read(i,i.naturalWidth,i.naturalHeight,1400)||read(i,i.naturalWidth,i.naturalHeight,700)}catch{}URL.revokeObjectURL(u);if(c)verify(c);else{shownRes={result:'none'};drawRes()}};
+$('#scan').onclick=startCam;$('#camoff').onclick=()=>{stopCam();$('#scan').focus()};$('#res').onclick=ev=>{if(ev.target.id!=='again')return;shownRes=null;drawRes();wait=false;lastSeen=Date.now();(stream?$('#cam'):$('#desk')).scrollIntoView({block:'center'})};
+$('#shot').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.src=u;let c='';try{await engine();await i.decode();c=read(i,i.naturalWidth,i.naturalHeight,1400)||read(i,i.naturalWidth,i.naturalHeight,700)}catch{}URL.revokeObjectURL(u);if(c)verify(c);else{wait=true;shownRes={result:'none'};drawRes();$('#res').scrollIntoView({block:'center'})}};
 
 // ---- စာမျက်နှာ ပြောင်းခြင်း / ဘာသာစကား ----
 const enter=()=>{if(cur!=='staff')stopCam();if(cur==='trip'){drawTrip();getSeats()}if(cur==='staff'){drawStaff();getList()}
   if(cur==='ticket'){const id=location.hash.slice(8);if(id!==tid){tid=id;tk=null;drawTicket()}getTicket()}};
 window.busDraw=()=>{drawTrip();if(cur==='ticket')drawTicket();drawStaff();drawRes()};
-addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip')getSeats();if(cur==='staff'&&!stream&&!ask)getList()},TEST?5000:30000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();else if(cur==='ticket')getTicket()});
+addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip')getSeats();if(cur==='staff'&&!ask)getList()},TEST?5000:30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(cur==='ticket')getTicket();if(stream&&stream.getTracks().some(x=>x.readyState==='ended'))startCam()});
 enter();
 }
