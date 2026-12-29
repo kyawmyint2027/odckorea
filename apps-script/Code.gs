@@ -160,7 +160,7 @@ function summary_() {
   s.clear(); s.clearConditionalFormatRules();
   for (let b = 1; b <= t.buses; b++) for (let i = 1; i <= t.seats; i++) {
     const r = rows.length + 2;
-    rows.push([b, i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$L,' + T + '$C$2:$C=$A' + r + '*100+$B' + r + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10,11,12),"လွတ်")']);
+    rows.push([b, i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$L,' + T + '$C$2:$C=$A' + r + '*100+$B' + r + ',' + T + "$N$2:$N=IF('" + TRIP_TAB + "'!$B$2="+'""'+",\"T1\",'" + TRIP_TAB + "'!$B$2), + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10,11,12),"လွတ်")']);
   }
   const head = ['ကား', 'ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု', 'စစ်ဆေးသည့် အချိန်', 'စစ်ဆေးသူ'], end = n + 1, f = n + 3;
   s.getRange(1, 1, 1, 9).setValues([head]).setFontWeight('bold').setBackground('#fdf23e');
