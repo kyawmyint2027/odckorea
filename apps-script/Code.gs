@@ -93,10 +93,11 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
 const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မိနစ် (ကိုရီးယားအချိန်)
 const FULL = 'ငွေလက်ခံ + QR စစ်', SCAN = 'QR စစ်ရန်သာ';   // ဖုန်း ခွင့်ပြုချက် ၂ မျိုး
-const MAX_PHONES = 900, MAX_SEATS = 6;
+const MAX_PHONES = 900, MAX_SEATS = 20;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ကား-ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
-const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ် = website တွင် ခလုတ်ပေါ်၊ ဖြုတ် = ပျောက်)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/'], ['ကား အရေအတွက် (တစ်စီးပြည့်မှ နောက်တစ်စီး ပွင့်သည်)', 5]];
+const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ် = website တွင် ခလုတ်ပေါ်၊ ဖြုတ် = ပျောက်)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/'], ['ကား အရေအတွက် (၁ မှ ၉)', 5]];
+const BUS_ROW = 13;   // ၁၃ = အလိုအလျောက်၊ ၁၄ မှစ၍ ကား ၁၊ ၂၊ ၃ …
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('တာဝန်ခံ ဖုန်းထည့်ရန် ကုဒ်ထုတ်ရန်', 'newPhone').addToUi();
@@ -146,6 +147,7 @@ function setupTrip() {
   s.getRange(2, 5, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([SCAN, FULL], true).setAllowInvalid(false).build());
   s.getRange(2, 2, 999, 1).setNumberFormat(TIME);
   secret_();
+  busRows_();
   summary_();
   if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'onApprove'))
     ScriptApp.newTrigger('onApprove').forSpreadsheet(book).onEdit().create();
@@ -188,7 +190,7 @@ function summary_() {
 // Sheet ထဲ "အခြေအနေ" ပြောင်းလိုက်လျှင် အလိုအလျောက် အလုပ်လုပ်သည်
 function onApprove(e) {
   const r = e.range, s = r.getSheet();
-  if (s.getName() === TRIP_TAB && [7, 12].some(n => r.getRow() <= n && r.getLastRow() >= n)) return summary_();   // ခုံအရေအတွက် ပြောင်းလျှင်
+  if (s.getName() === TRIP_TAB && [7, 12].some(n => r.getRow() <= n && r.getLastRow() >= n)) { busRows_(); return summary_(); }   // ခုံအရေအတွက် ပြောင်းလျှင်
   if (s.getName() !== TICKET_TAB || r.getColumn() > 9 || r.getLastColumn() < 9) return;
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
@@ -230,9 +232,12 @@ function trip_(d) {
 
 function info_() {
   const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRIP_TAB);
-  const v = s.getRange(2, 2, TRIP_ROWS.length, 1).getDisplayValues().map(r => String(r[0]).trim());
+  const all = s.getRange(2, 2, BUS_ROW + 8, 2).getDisplayValues(), v = all.map(r => String(r[0]).trim());
   const o = { id: v[0] || 'T1', title: v[1], when: v[2], place: v[3], price: Number(v[4].replace(/[^\d]/g, '')) || 0, seats: Math.min(60, Number(v[5]) || 45), buses: Math.max(1, Math.min(9, Number(v[10]) || 1)), acc: v[6], holder: v[7], max: MAX_SEATS };
-  o.open = /^true$/i.test(v[8]) && o.price > 0; o.site = v[9];
+  const yes = x => /^true$/i.test(x);
+  o.auto = yes(v[BUS_ROW - 2]); o.on = []; for (let b = 1; b <= o.buses; b++) o.on.push(yes(v[BUS_ROW - 2 + b]));
+  o.plates = o.on.map((x, i) => String(all[BUS_ROW - 1 + i][1]).trim().slice(0, 30));
+  o.open = yes(v[8]) && o.price > 0 && o.on.some(x => x); o.site = v[9];
   return o;
 }
 function tab_() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TICKET_TAB); }
@@ -243,13 +248,31 @@ function rows_() {
 }
 function live_(trip) { return rows_().filter(r => r.trip === trip && r.status !== NO); }
 function taken_(trip) { const o = {}; live_(trip).forEach(r => { o[r.seat] = r.status === PAID ? 's' : 'p'; }); return o; }
+function plate_(t, seat) { return t.plates[Math.floor(seat / 100) - 1] || ''; }
 function lab_(list) { return 'ကား ' + Math.floor(list[0] / 100) + ' ၊ ခုံ ' + list.map(n => n % 100).join(', '); }
-// ရှေ့ကားများ ပြည့်မှ (သို့) ထိုကားကို စရောင်းပြီးမှသာ ရွေးနိုင်သည်
-function busOpen_(b, t, tk) {
-  const count = x => Object.keys(tk).filter(n => Math.floor(n / 100) === x).length;
-  if (b === 1 || count(b)) return true;
-  for (let x = 1; x < b; x++) if (count(x) < t.seats) return false;
-  return true;
+// ဖွင့်ထားသော ကားအားလုံး ပြည့်သွားလျှင် နောက်ကား၏ အမှန်ခြစ်ကို အလိုအလျောက် ခြစ်ပေးသည် ("အလိုအလျောက်" ခြစ်ထားမှသာ)
+function nextBus_(t) {
+  if (!t.auto) return;
+  const tk = Object.keys(taken_(t.id)), left = b => t.seats - tk.filter(n => Math.floor(n / 100) === b).length;
+  for (let b = 1; b <= t.buses; b++) if (t.on[b - 1] && left(b) > 0) return;
+  for (let b = 1; b <= t.buses; b++) if (!t.on[b - 1] && left(b) > 0) { SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRIP_TAB).getRange(BUS_ROW + b, 2).setValue(true); return; }
+}
+// "ခရီးစဉ်" tab တွင် ကားတစ်စီးချင်း အမှန်ခြစ်အကွက်များ ပြင်ဆင်သည်။ ရှိပြီးသား အမှန်ခြစ်ကို မပြောင်းပါ
+function busRows_() {
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRIP_TAB), n = info_().buses;
+  const want = [['အလိုအလျောက် (ဖွင့်ထားသောကား ပြည့်လျှင် နောက်ကား ဖွင့်ပေးမည်)', true]];
+  for (let b = 1; b <= 9; b++) want.push(b <= n ? ['ကား ' + b + ' ဖွင့်မည်', b === 1] : null);
+  const have = s.getRange(BUS_ROW, 1, 10, 1).getValues();
+  s.getRange(BUS_ROW, 3).setValue('ကားနံပါတ် (ကိုယ်တိုင် ရေးပါ၊ ပြင်နိုင် ဖျက်နိုင်သည်)').setFontWeight('bold').setBackground('#fdf23e');
+  s.setColumnWidth(3, 330);
+  want.forEach((w, i) => {
+    const r = s.getRange(BUS_ROW + i, 1, 1, 2);
+    if (!w) { if (have[i][0]) s.getRange(BUS_ROW + i, 1, 1, 3).clear().clearDataValidations(); return; }
+    if (have[i][0] === w[0]) return;
+    s.getRange(BUS_ROW + i, 2).setNumberFormat('General').insertCheckboxes();
+    r.setValues([w]).setBackground('#fff5cc');
+    if (i) s.getRange(BUS_ROW + i, 3).setNumberFormat('@').setBackground('#fff5cc');
+  });
 }
 function seats_() { const i = info_(); delete i.site; return { ok: true, trip: i, taken: taken_(i.id), now: Date.now() }; }
 
@@ -268,7 +291,7 @@ function book_(d) {
     if (!t.open) return { ok: false, error: 'closed' };
     if (!seats.length || seats.length > MAX_SEATS || seats.some(n => !Number.isInteger(n) || n % 100 < 1 || n % 100 > t.seats || Math.floor(n / 100) < 1 || Math.floor(n / 100) > t.buses || Math.floor(n / 100) !== Math.floor(seats[0] / 100))) return { ok: false, error: 'seats' };
     const tk = taken_(t.id);
-    if (!busOpen_(Math.floor(seats[0] / 100), t, tk)) return { ok: false, error: 'bus', taken: tk };
+    if (!t.on[Math.floor(seats[0] / 100) - 1]) return { ok: false, error: 'bus', taken: tk };
     const gone = seats.filter(n => tk[n]);
     if (gone.length) return { ok: false, error: 'taken', gone: gone, taken: tk };
     const f = folder_().createFile(Utilities.newBlob(Utilities.base64Decode(image), 'image/jpeg', 'ticket-' + id + '.jpg'));
@@ -277,6 +300,7 @@ function book_(d) {
     s.getRange(first, 3, seats.length, 1).setNumberFormat('0"-"00');
     s.getRange(first, 1, seats.length, T_HEAD.length).setValues(seats.map(n => [now, text_(id), n, text_(name), text_(phone), text_(email), t.price, f.getUrl(), WAIT, '', '', '', '', text_(t.id), text_(key)]));
     SpreadsheetApp.flush();
+    nextBus_(t);
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -286,7 +310,7 @@ function ticket_(d) {
   const mine = rows_().filter(r => r.id === String(d.id) && r.key === String(d.key));
   if (!mine.length) return { ok: false, error: 'none' };
   const i = info_(), st = mine[0].status;
-  return { ok: true, now: Date.now(), name: mine[0].name, status: st === PAID ? 's' : st === NO ? 'x' : 'p', trip: i.id === mine[0].trip ? { title: i.title, when: i.when, place: i.place } : { title: mine[0].trip, when: '', place: '' }, seats: mine.map(r => ({ n: r.seat, used: r.used, k: r.status === PAID ? seatKey_(r) : '' })) };
+  return { ok: true, now: Date.now(), name: mine[0].name, status: st === PAID ? 's' : st === NO ? 'x' : 'p', trip: i.id === mine[0].trip ? { title: i.title, when: i.when, place: i.place, plate: plate_(i, mine[0].seat) } : { title: mine[0].trip, when: '', place: '', plate: '' }, seats: mine.map(r => ({ n: r.seat, used: r.used, k: r.status === PAID ? seatKey_(r) : '' })) };
 }
 
 // status ပြောင်း၊ လက်မှတ်ပို့။ တစ်ခါဝယ်ထားသော ခုံအားလုံးကို တစ်ပြိုင်နက် ပြောင်းသည်
@@ -300,7 +324,7 @@ function setStatus_(id, status) {
     const i = info_(), link = i.site.split('#')[0] + '#ticket-' + id + '-' + mine[0].key;
     try {
       MailApp.sendEmail({ to: mine[0].email, name: 'ODC Korea', subject: 'ODC Korea ခရီးသွား လက်မှတ် – ' + lab_(mine.map(m => m.seat)),
-        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\n' + lab_(mine.map(m => m.seat)) + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nလက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံနှင့် link ကို အခြားသူအား မပေးပါနှင့်။' });
+        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\n' + lab_(mine.map(m => m.seat)) + (plate_(i, mine[0].seat) ? '\nကားနံပါတ် - ' + plate_(i, mine[0].seat) : '') + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nလက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံနှင့် link ကို အခြားသူအား မပေးပါနှင့်။' });
       mine.forEach(m => s.getRange(m.row, 13).setValue(new Date()));
     } catch (err) { console.error(err); }
   }
@@ -341,9 +365,9 @@ function check_(d, p) {
   try {
     const r = rows_().find(x => x.id === m[1] && x.seat === Number(m[2]));
     if (!r || hmac_('ticket.' + m[1] + '.' + m[2], seatKey_(r)).slice(0, 16) !== m[3]) return { result: 'fake' };
-    const out = { seat: r.seat, name: r.name };
+    const now = info_(), out = { seat: r.seat, name: r.name, plate: r.trip === now.id ? plate_(now, r.seat) : '' };
     if (r.status !== PAID) return Object.assign(out, { result: 'unpaid' });
-    if (r.trip !== info_().id) return Object.assign(out, { result: 'trip' });
+    if (r.trip !== now.id) return Object.assign(out, { result: 'trip' });
     if (r.used) return Object.assign(out, { result: 'used', at: r.used, by: r.by });
     mark_(r, p, 'စစ်ပြီး – မှန်ကန်ပါသည်'); return Object.assign(out, { result: 'ok' });
   } finally { lock.releaseLock(); }
