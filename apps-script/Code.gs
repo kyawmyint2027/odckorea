@@ -87,9 +87,10 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 /* ===================== ခရီးသွား လက်မှတ် =====================
  * "ခရီးစဉ်" tab     : ခေါင်းစဉ်၊ ရက်၊ ဈေး၊ အကောင့် ပြင်ရန်
  * "ခရီး လက်မှတ်" tab : ဝယ်သူစာရင်း။ "အခြေအနေ" ကို "လက်ခံပြီး" ရွေးလိုက်လျှင် လက်မှတ် အလိုအလျောက် ထွက်သည်
+ * "ခုံနှင့် ရောင်းရငွေ" tab : ခုံ အစဉ်လိုက်နှင့် စုစုပေါင်း (အလိုအလျောက် ဖြည့်သည်၊ ပြင်ရန် မလို)
  * "စစ်ဆေးသူ ဖုန်း" tab : QR စစ်ခွင့်ရှိသော ဖုန်းများ (အများဆုံး MAX_PHONES)
  */
-const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း';
+const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
 const MAX_PHONES = 3, MAX_SEATS = 6, SLOT_MS = 30000;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
@@ -126,13 +127,38 @@ function setupTrip() {
     s.hideColumns(4);
   }
   secret_();
+  summary_();
   if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'onApprove'))
     ScriptApp.newTrigger('onApprove').forSpreadsheet(book).onEdit().create();
+}
+
+// ခုံ အစဉ်လိုက်ဇယားနှင့် အောက်ဆုံးတွင် ရောင်းရငွေ စုစုပေါင်း။ ဖော်မြူလာဖြင့် အမြဲ အလိုအလျောက် တွက်သည်
+function summary_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet(), n = info_().seats;
+  const s = book.getSheetByName(SUM_TAB) || book.insertSheet(SUM_TAB, 3);
+  const T = "'" + TICKET_TAB + "'!", rows = [['ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု']];
+  s.clear(); s.clearConditionalFormatRules();
+  for (let i = 1; i <= n; i++) rows.push([i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$J,' + T + '$C$2:$C=$A' + (i + 1) + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10),"လွတ်")', '', '', '', '']);
+  s.getRange(1, 1, rows.length, 2).setValues(rows.map(r => r.slice(0, 2)));
+  s.getRange(1, 3, 1, 4).setValues([rows[0].slice(2)]);
+  const b = '$B$2:$B$' + (n + 1), m = '$E$2:$E$' + (n + 1), f = n + 3;
+  const line = (name, st) => [name, '=COUNTIF(' + b + ',"' + st + '")&" ခုံ"', '', '', st === 'လွတ်' ? '' : '=SUMIF(' + b + ',"' + st + '",' + m + ')'];
+  s.getRange(f, 1, 4, 5).setValues([line('ရောင်းရငွေ စုစုပေါင်း', PAID), line('ငွေစစ်ဆေးဆဲ', WAIT), line('ခုံလွတ်', 'လွတ်'), ['ကားပေါ်တက်ပြီး', '=COUNTIF($F$2:$F$' + (n + 1) + ',"?*")&" ခုံ"', '', '', '']]);
+  s.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#fdf23e');
+  s.getRange(f, 1, 4, 6).setFontWeight('bold').setBackground('#eef3f6');
+  s.getRange(f, 1, 1, 6).setFontSize(14).setBackground('#b7e1c5');
+  s.getRange(2, 5, n + 5, 1).setNumberFormat('#,##0');
+  s.getRange(1, 1, n + 6, 2).setHorizontalAlignment('left');
+  const rule = (text, color) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(color).setRanges([s.getRange(2, 2, n, 1)]).build();
+  s.setConditionalFormatRules([rule(PAID, '#b7e1c5'), rule(WAIT, '#ffe06b')]);
+  s.setFrozenRows(1);
+  [210, 130, 170, 140, 130, 220].forEach((w, i) => s.setColumnWidth(i + 1, w));
 }
 
 // Sheet ထဲ "အခြေအနေ" ပြောင်းလိုက်လျှင် အလိုအလျောက် အလုပ်လုပ်သည်
 function onApprove(e) {
   const r = e.range, s = r.getSheet();
+  if (s.getName() === TRIP_TAB && r.getRow() <= 7 && r.getLastRow() >= 7) return summary_();   // ခုံအရေအတွက် ပြောင်းလျှင်
   if (s.getName() !== TICKET_TAB || r.getColumn() > 9 || r.getLastColumn() < 9) return;
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
