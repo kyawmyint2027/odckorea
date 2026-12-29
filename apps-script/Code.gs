@@ -91,6 +91,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
  * "စစ်ဆေးသူ ဖုန်း" tab : QR စစ်ခွင့်ရှိသော ဖုန်းများ (အများဆုံး MAX_PHONES)
  */
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
+const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မိနစ် (ကိုရီးယားအချိန်)
 const MAX_PHONES = 3, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
@@ -120,6 +121,7 @@ function setupTrip() {
     s.getRange(2, 9, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([WAIT, PAID, NO], true).setAllowInvalid(false).build());
     s.hideColumns(15); s.setColumnWidth(10, 230);
   }
+  [1, 11, 13].forEach(c => { s.getRange(2, c, 999, 1).setNumberFormat(TIME); s.setColumnWidth(c, 150); });
   s = book.getSheetByName(PHONE_TAB);
   if (!s) {
     s = book.insertSheet(PHONE_TAB);
@@ -136,23 +138,24 @@ function setupTrip() {
 function summary_() {
   const book = SpreadsheetApp.getActiveSpreadsheet(), n = info_().seats;
   const s = book.getSheetByName(SUM_TAB) || book.insertSheet(SUM_TAB, 3);
-  const T = "'" + TICKET_TAB + "'!", rows = [['ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု']];
+  const T = "'" + TICKET_TAB + "'!", rows = [['ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု', 'စစ်ဆေးသည့် အချိန်', 'စစ်ဆေးသူ']];
   s.clear(); s.clearConditionalFormatRules();
-  for (let i = 1; i <= n; i++) rows.push([i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$J,' + T + '$C$2:$C=$A' + (i + 1) + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10),"လွတ်")', '', '', '', '']);
+  for (let i = 1; i <= n; i++) rows.push([i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$L,' + T + '$C$2:$C=$A' + (i + 1) + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10,11,12),"လွတ်")']);
   s.getRange(1, 1, rows.length, 2).setValues(rows.map(r => r.slice(0, 2)));
-  s.getRange(1, 3, 1, 4).setValues([rows[0].slice(2)]);
+  s.getRange(1, 3, 1, 6).setValues([rows[0].slice(2)]);
   const b = '$B$2:$B$' + (n + 1), m = '$E$2:$E$' + (n + 1), f = n + 3;
   const line = (name, st) => [name, '=COUNTIF(' + b + ',"' + st + '")&" ခုံ"', '', '', st === 'လွတ်' ? '' : '=SUMIF(' + b + ',"' + st + '",' + m + ')'];
   s.getRange(f, 1, 4, 5).setValues([line('ရောင်းရငွေ စုစုပေါင်း', PAID), line('ငွေစစ်ဆေးဆဲ', WAIT), line('ခုံလွတ်', 'လွတ်'), ['ကားပေါ်တက်ပြီး', '=COUNTIF($F$2:$F$' + (n + 1) + ',"?*")&" ခုံ"', '', '', '']]);
-  s.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#fdf23e');
-  s.getRange(f, 1, 4, 6).setFontWeight('bold').setBackground('#eef3f6');
-  s.getRange(f, 1, 1, 6).setFontSize(14).setBackground('#b7e1c5');
+  s.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#fdf23e');
+  s.getRange(f, 1, 4, 8).setFontWeight('bold').setBackground('#eef3f6');
+  s.getRange(f, 1, 1, 8).setFontSize(14).setBackground('#b7e1c5');
   s.getRange(2, 5, n + 5, 1).setNumberFormat('#,##0');
+  s.getRange(2, 7, n, 1).setNumberFormat(TIME).setHorizontalAlignment('left');
   s.getRange(1, 1, n + 6, 2).setHorizontalAlignment('left');
   const rule = (text, color) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(color).setRanges([s.getRange(2, 2, n, 1)]).build();
   s.setConditionalFormatRules([rule(PAID, '#b7e1c5'), rule(WAIT, '#ffe06b')]);
   s.setFrozenRows(1);
-  [210, 130, 170, 140, 130, 220].forEach((w, i) => s.setColumnWidth(i + 1, w));
+  [210, 130, 170, 140, 130, 220, 160, 150].forEach((w, i) => s.setColumnWidth(i + 1, w));
 }
 
 // Sheet ထဲ "အခြေအနေ" ပြောင်းလိုက်လျှင် အလိုအလျောက် အလုပ်လုပ်သည်
@@ -212,6 +215,7 @@ function taken_(trip) { const o = {}; live_(trip).forEach(r => { o[r.seat] = r.s
 function seats_() { const i = info_(); delete i.site; return { ok: true, trip: i, taken: taken_(i.id), now: Date.now() }; }
 
 function book_(d) {
+  const now = new Date();   // ဝယ်သူ ခလုတ်နှိပ်၍ စလစ် ရောက်လာသည့် အချိန်
   if (d.website) return { ok: true };
   const id = String(d.id || ''), key = String(d.key || ''), name = clean_(d.name, 100), phone = clean_(d.phone, 30), email = clean_(d.email, 120), image = String(d.image || '');
   const seats = Array.isArray(d.seats) ? d.seats.map(Number).filter((n, i, a) => a.indexOf(n) === i) : [];
@@ -227,8 +231,9 @@ function book_(d) {
     const tk = taken_(t.id), gone = seats.filter(n => tk[n]);
     if (gone.length) return { ok: false, error: 'taken', gone: gone, taken: tk };
     const f = folder_().createFile(Utilities.newBlob(Utilities.base64Decode(image), 'image/jpeg', 'ticket-' + id + '.jpg'));
-    const s = tab_(), now = new Date();
-    s.getRange(s.getLastRow() + 1, 1, seats.length, T_HEAD.length).setValues(seats.map(n => [now, text_(id), n, text_(name), text_(phone), text_(email), t.price, f.getUrl(), WAIT, '', '', '', '', text_(t.id), text_(key)]));
+    const s = tab_(), first = s.getLastRow() + 1;
+    s.getRange(first, 1, seats.length, 1).setNumberFormat(TIME);
+    s.getRange(first, 1, seats.length, T_HEAD.length).setValues(seats.map(n => [now, text_(id), n, text_(name), text_(phone), text_(email), t.price, f.getUrl(), WAIT, '', '', '', '', text_(t.id), text_(key)]));
     SpreadsheetApp.flush();
     return { ok: true };
   } finally { lock.releaseLock(); }
@@ -306,7 +311,7 @@ function board_(d, p) {   // ဖုန်းအားကုန်သူမျာ
   } finally { lock.releaseLock(); }
 }
 // Sheet ထဲသို့ အလိုအလျောက် ဖြည့်ပေးသည်
-function mark_(r, p, text) { tab_().getRange(r.row, 10, 1, 3).setValues([[text, new Date(), text_(p.name)]]).setBackground('#b7e1c5'); SpreadsheetApp.flush(); }
+function mark_(r, p, text) { tab_().getRange(r.row, 11).setNumberFormat(TIME); tab_().getRange(r.row, 10, 1, 3).setValues([[text, new Date(), text_(p.name)]]).setBackground('#b7e1c5'); SpreadsheetApp.flush(); }
 
 function phones_() {
   const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PHONE_TAB), n = s.getLastRow() - 1;
