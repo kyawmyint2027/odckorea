@@ -91,7 +91,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
  * "စစ်ဆေးသူ ဖုန်း" tab : QR စစ်ခွင့်ရှိသော ဖုန်းများ (အများဆုံး MAX_PHONES)
  */
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
-const MAX_PHONES = 3, MAX_SEATS = 6, SLOT_MS = 30000;
+const MAX_PHONES = 3, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
 const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
@@ -253,7 +253,7 @@ function setStatus_(id, status) {
     const i = info_(), link = i.site.split('#')[0] + '#ticket-' + id + '-' + mine[0].key;
     try {
       MailApp.sendEmail({ to: mine[0].email, name: 'ODC Korea', subject: 'ODC Korea ခရီးသွား လက်မှတ် – ခုံ ' + mine.map(m => m.seat).join(', '),
-        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\nခုံနံပါတ် - ' + mine.map(m => m.seat).join(', ') + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nကားပေါ်တက်ချိန်တွင် ဤစာမျက်နှာကို ဖုန်းဖြင့် ဖွင့်ပြပါ။ Link ကို အခြားသူအား မပေးပါနှင့်။' });
+        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\nခုံနံပါတ် - ' + mine.map(m => m.seat).join(', ') + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nလက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံနှင့် link ကို အခြားသူအား မပေးပါနှင့်။' });
       mine.forEach(m => s.getRange(m.row, 13).setValue(new Date()));
     } catch (err) { console.error(err); }
   }
@@ -282,19 +282,18 @@ function slip_(d) {
   return m ? { image: Utilities.base64Encode(DriveApp.getFileById(m[0]).getBlob().getBytes()) } : { ok: false, error: 'none' };
 }
 
-// QR စစ်ခြင်း: ODC1.<လက်မှတ်>.<ခုံ>.<အချိန်>.<လက်မှတ်ထိုး>
+// QR စစ်ခြင်း: ODC2.<လက်မှတ်>.<ခုံ>.<လက်မှတ်ထိုး>။ ပုံအဖြစ် သိမ်းထားနိုင်ပြီး တစ်ကြိမ်သာ ရသည်
 function check_(d, p) {
-  const m = String(d.text || '').match(/^ODC1\.([a-z0-9]{10,24})\.(\d{1,2})\.([a-z0-9]{1,9})\.([\w-]{16})$/);
+  const m = String(d.text || '').match(/^ODC2\.([a-z0-9]{10,24})\.(\d{1,2})\.([\w-]{16})$/);
   if (!m) return { result: 'fake' };
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
     const r = rows_().find(x => x.id === m[1] && x.seat === Number(m[2]));
-    if (!r || hmac_(m[1] + '.' + m[2] + '.' + m[3], seatKey_(r)).slice(0, 16) !== m[4]) return { result: 'fake' };
+    if (!r || hmac_('ticket.' + m[1] + '.' + m[2], seatKey_(r)).slice(0, 16) !== m[3]) return { result: 'fake' };
     const out = { seat: r.seat, name: r.name };
     if (r.status !== PAID) return Object.assign(out, { result: 'unpaid' });
     if (r.trip !== info_().id) return Object.assign(out, { result: 'trip' });
     if (r.used) return Object.assign(out, { result: 'used', at: r.used, by: r.by });
-    if (Math.abs(Math.floor(Date.now() / SLOT_MS) - parseInt(m[3], 36)) > 1) return Object.assign(out, { result: 'old' });
     mark_(r, p, 'စစ်ပြီး – မှန်ကန်ပါသည်'); return Object.assign(out, { result: 'ok' });
   } finally { lock.releaseLock(); }
 }

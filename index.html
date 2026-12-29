@@ -410,9 +410,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="view" id="ticket">
 <style>
 .tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px;margin-top:24px}
-.tk{position:relative;background:#fff;border:2px solid var(--n);border-radius:18px;overflow:hidden;text-align:center;max-width:420px}.tk header{all:unset;display:block;background:var(--n);color:#fff;padding:14px 18px;font-weight:700}.tk .no{display:block;letter-spacing:0;font-size:64px;line-height:1.15;font-weight:800;color:var(--r);margin-top:12px}
-.tk .cut{border-top:3px dashed var(--line);margin:14px 18px}.tk .qr{display:block;width:min(270px,84%);margin:0 auto}.tk p{padding:0 18px;margin:4px 0}.tk .bar2{height:8px;margin:10px 32px 6px;border-radius:4px;background:var(--line);overflow:hidden}.tk .bar2 i{display:block;height:100%;background:var(--r)}.tk small{display:block;padding:0 18px 18px;font-size:15px;line-height:1.7}
-.tk.used .qr{display:none}.tk .done{font-size:23px;font-weight:800;color:#0b6b3a;padding:34px 18px}
+.tk{position:relative;background:#fff;border:2px solid var(--n);border-radius:18px;overflow:hidden;text-align:center;max-width:420px}.tk header{all:unset;display:block;background:var(--n);color:#fff;padding:14px 18px;font-weight:700}
+.tkp{display:grid;gap:12px;max-width:420px}.tkp img{width:100%;height:auto;border:2px solid var(--n);border-radius:18px;background:var(--soft)}.tkp small{font-size:15px;line-height:1.7;text-align:center}.tk .done{font-size:23px;font-weight:800;color:#0b6b3a;padding:34px 18px}
 .st{border-left:8px solid var(--y);background:var(--soft);padding:18px 22px;border-radius:0 12px 12px 0}.st.s{border-color:#0b6b3a}.st.x{border-color:var(--r)}
 </style>
 <div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
@@ -423,7 +422,7 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="view" id="staff">
 <style>
 .pan{max-width:680px}.cam{position:relative;background:#04131f;border-radius:16px;overflow:hidden;aspect-ratio:1;max-width:460px;margin-top:18px}.cam video{width:100%;height:100%;object-fit:cover}.cam:after{content:"";position:absolute;inset:17%;border:5px solid var(--y);border-radius:18px;pointer-events:none}
-#res{padding:26px;border-radius:16px;color:#fff;margin-top:18px;max-width:460px;background:var(--r)}#res h2{font-size:28px;color:#fff;margin:6px 0}#res p{color:#fff}#res .no{font-size:62px;font-weight:800;line-height:1.2}#res svg{width:74px;height:74px}#res.ok{background:#0b6b3a}#res.used,#res.old,#res.wait{background:#8a4b00}
+#res{padding:26px;border-radius:16px;color:#fff;margin-top:18px;max-width:460px;background:var(--r)}#res h2{font-size:28px;color:#fff;margin:6px 0}#res p{color:#fff}#res .no{font-size:62px;font-weight:800;line-height:1.2}#res svg{width:74px;height:74px}#res.ok{background:#0b6b3a}#res.used,#res.wait{background:#8a4b00}
 #stl{display:grid;gap:14px;margin-top:20px}.bk{border:2px solid var(--line);border-left:8px solid var(--y);border-radius:12px;padding:16px 20px;display:grid;gap:10px}.bk.s{border-left-color:#0b6b3a}.bk h3{margin:0}.bk p{margin:0}.bk .b{min-height:46px;padding:4px 18px;font-size:16px}.bk img{max-width:min(100%,340px);border-radius:8px}.cnt{display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:700;margin-top:34px}.b.gr{background:#0b6b3a;border-color:#0b6b3a}
 #emsg{font-weight:700;color:var(--r)}#emsg:empty{display:none}
 </style>
@@ -459,8 +458,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="vc" id="vc"></div></div></dialog>
 
 <script src="events.js"></script>
-<script src="lang.js"></script>
-<script src="config.js"></script>
+<script src="lang.js?2"></script>
+<script src="config.js?2"></script>
 <script src="qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -624,6 +623,6 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key===
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
 </script>
-<script src="bus.js"></script>
+<script src="bus.js?2"></script>
 </body>
 </html>
