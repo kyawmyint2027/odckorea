@@ -99,7 +99,7 @@ const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်�
 const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('QR စစ်သူ ဖုန်းထည့်ရန် (QR စစ်ရန်သာ)', 'newScanPhone').addItem('ငွေလက်ခံသူ ဖုန်းထည့်ရန် (ငွေလက်ခံ + QR စစ်)', 'newFullPhone').addToUi();
+  SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('တာဝန်ခံ ဖုန်းထည့်ရန် ကုဒ်ထုတ်ရန်', 'newPhone').addToUi();
 }
 
 // တစ်ကြိမ်သာ Run ရန် (setup ပြီးမှ)
@@ -184,15 +184,14 @@ function onApprove(e) {
 }
 
 // Menu မှ နှိပ်တိုင်း မိနစ် ၃၀ သာ သုံးနိုင်သော တစ်ခါသုံးကုဒ် တစ်ခု ထုတ်ပေးသည် (တစ်ယောက် တစ်ကုဒ်)
-function newScanPhone() { newPhone_(SCAN); }
-function newFullPhone() { newPhone_(FULL); }
-function newPhone_(role) {
+// ဖုန်းအသစ်တိုင်း "QR စစ်ရန်သာ" ဖြင့် စသည်။ ငွေလက်ခံခွင့်ကို "စစ်ဆေးသူ ဖုန်း" tab တွင် ရွေးပေးပါ
+function newPhone() {
   const ui = SpreadsheetApp.getUi();
   if (phones_().filter(p => p.on).length >= MAX_PHONES) return ui.alert('ဖုန်း ' + MAX_PHONES + ' လုံး ပြည့်နေပါပြီ။ "' + PHONE_TAB + '" တွင် တစ်လုံးကို အမှန်ခြစ် ဖြုတ်ပါ။');
   const code = hash_(Utilities.getUuid() + Utilities.getUuid()).replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
-  if (code.length < 8) return newPhone_(role);
-  CacheService.getScriptCache().put('enroll:' + code, role, 1800);
-  ui.alert('ဖုန်းထည့်ရန် ကုဒ် – ' + role, code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။', ui.ButtonSet.OK);
+  if (code.length < 8) return newPhone();
+  CacheService.getScriptCache().put('enroll:' + code, SCAN, 1800);
+  ui.alert('ဖုန်းထည့်ရန် ကုဒ်', code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။\n\nဖုန်းဝင်ပြီးလျှင် "' + PHONE_TAB + '" tab ၏ "ခွင့်ပြုချက်" တွင် ရွေးပါ။ မရွေးလျှင် "' + SCAN + '" ဖြစ်သည်။', ui.ButtonSet.OK);
 }
 
 function trip_(d) {
