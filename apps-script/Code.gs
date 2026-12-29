@@ -95,8 +95,8 @@ const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မ�
 const FULL = 'ငွေလက်ခံ + QR စစ်', SCAN = 'QR စစ်ရန်သာ';   // ဖုန်း ခွင့်ပြုချက် ၂ မျိုး
 const MAX_PHONES = 900, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
-const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
-const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
+const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ကား-ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
+const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ် = website တွင် ခလုတ်ပေါ်၊ ဖြုတ် = ပျောက်)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/'], ['ကား အရေအတွက် (တစ်စီးပြည့်မှ နောက်တစ်စီး ပွင့်သည်)', 5]];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('တာဝန်ခံ ဖုန်းထည့်ရန် ကုဒ်ထုတ်ရန်', 'newPhone').addToUi();
@@ -114,6 +114,10 @@ function setupTrip() {
     s.getRange(10, 2).setNumberFormat('General').insertCheckboxes();
     s.setColumnWidth(1, 300); s.setColumnWidth(2, 420);
   }
+  const have = Math.max(0, s.getLastRow() - 1);   // နောက်ထပ် အချက်အလက်အသစ်များ ဖြည့်သည်၊ ရှိပြီးသားကို မပြောင်းပါ
+  if (have < TRIP_ROWS.length) s.getRange(have + 2, 1, TRIP_ROWS.length - have, 2).setValues(TRIP_ROWS.slice(have));
+  s.getRange(2, 1, TRIP_ROWS.length, 1).setValues(TRIP_ROWS.map(r => [r[0]]));
+  s.setColumnWidth(1, 400);
   s = book.getSheetByName(TICKET_TAB);
   if (!s) {
     s = book.insertSheet(TICKET_TAB);
@@ -122,6 +126,10 @@ function setupTrip() {
     s.getRange(2, 9, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([WAIT, PAID, NO], true).setAllowInvalid(false).build());
     s.hideColumns(15); s.setColumnWidth(10, 230);
   }
+  // ခုံကို ကား*100+ခုံ အဖြစ် သိမ်းသည်။ 205 ကို "2-05" ဟု ပြသည်
+  s.getRange(1, 3).setValue(T_HEAD[2]);
+  s.getRange(2, 3, 999, 1).setNumberFormat('0"-"00');
+  rows_().filter(r => r.seat > 0 && r.seat < 100).forEach(r => s.getRange(r.row, 3).setValue(100 + r.seat));
   [1, 11, 13].forEach(c => { s.getRange(2, c, 999, 1).setNumberFormat(TIME); s.setColumnWidth(c, 150); });
   s = book.getSheetByName(PHONE_TAB);
   if (!s) {
@@ -143,34 +151,44 @@ function setupTrip() {
     ScriptApp.newTrigger('onApprove').forSpreadsheet(book).onEdit().create();
 }
 
-// ခုံ အစဉ်လိုက်ဇယားနှင့် အောက်ဆုံးတွင် ရောင်းရငွေ စုစုပေါင်း။ ဖော်မြူလာဖြင့် အမြဲ အလိုအလျောက် တွက်သည်
+// ကား/ခုံ အစဉ်လိုက်ဇယား၊ အောက်ဆုံးတွင် စုစုပေါင်း၊ ညာဘက်တွင် ကားတစ်စီးချင်း။ ဖော်မြူလာဖြင့် အမြဲ အလိုအလျောက် တွက်သည်
 function summary_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet(), n = info_().seats;
-  const s = book.getSheetByName(SUM_TAB) || book.insertSheet(SUM_TAB, 3);
-  const T = "'" + TICKET_TAB + "'!", rows = [['ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု', 'စစ်ဆေးသည့် အချိန်', 'စစ်ဆေးသူ']];
+  const book = SpreadsheetApp.getActiveSpreadsheet(), t = info_(), n = t.seats * t.buses, T = "'" + TICKET_TAB + "'!";
+  const s = book.getSheetByName(SUM_TAB) || book.insertSheet(SUM_TAB, 3), rows = [];
   s.clear(); s.clearConditionalFormatRules();
-  for (let i = 1; i <= n; i++) rows.push([i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$L,' + T + '$C$2:$C=$A' + (i + 1) + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10,11,12),"လွတ်")']);
-  s.getRange(1, 1, rows.length, 2).setValues(rows.map(r => r.slice(0, 2)));
-  s.getRange(1, 3, 1, 6).setValues([rows[0].slice(2)]);
-  const b = '$B$2:$B$' + (n + 1), m = '$E$2:$E$' + (n + 1), f = n + 3;
-  const line = (name, st) => [name, '=COUNTIF(' + b + ',"' + st + '")&" ခုံ"', '', '', st === 'လွတ်' ? '' : '=SUMIF(' + b + ',"' + st + '",' + m + ')'];
-  s.getRange(f, 1, 4, 5).setValues([line('ရောင်းရငွေ စုစုပေါင်း', PAID), line('ငွေစစ်ဆေးဆဲ', WAIT), line('ခုံလွတ်', 'လွတ်'), ['ကားပေါ်တက်ပြီး', '=COUNTIF($F$2:$F$' + (n + 1) + ',"?*")&" ခုံ"', '', '', '']]);
-  s.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#fdf23e');
-  s.getRange(f, 1, 4, 8).setFontWeight('bold').setBackground('#eef3f6');
-  s.getRange(f, 1, 1, 8).setFontSize(14).setBackground('#b7e1c5');
-  s.getRange(2, 5, n + 5, 1).setNumberFormat('#,##0');
-  s.getRange(2, 7, n, 1).setNumberFormat(TIME).setHorizontalAlignment('left');
-  s.getRange(1, 1, n + 6, 2).setHorizontalAlignment('left');
-  const rule = (text, color) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(color).setRanges([s.getRange(2, 2, n, 1)]).build();
+  for (let b = 1; b <= t.buses; b++) for (let i = 1; i <= t.seats; i++) {
+    const r = rows.length + 2;
+    rows.push([b, i, '=IFERROR(CHOOSECOLS(CHOOSEROWS(FILTER(' + T + '$A$2:$L,' + T + '$C$2:$C=$A' + r + '*100+$B' + r + ',' + T + "$N$2:$N='" + TRIP_TAB + "'!$B$2," + T + '$I$2:$I<>"' + NO + '"),1),9,4,5,7,10,11,12),"လွတ်")']);
+  }
+  const head = ['ကား', 'ခုံ', 'အခြေအနေ', 'အမည်', 'ဖုန်းနံပါတ်', 'ငွေ (₩)', 'QR စစ်ဆေးမှု', 'စစ်ဆေးသည့် အချိန်', 'စစ်ဆေးသူ'], end = n + 1, f = n + 3;
+  s.getRange(1, 1, 1, 9).setValues([head]).setFontWeight('bold').setBackground('#fdf23e');
+  s.getRange(2, 1, n, 3).setValues(rows);
+  const A = '$A$2:$A$' + end, C = '$C$2:$C$' + end, W = '$F$2:$F$' + end;
+  const line = (name, st) => [name, '', '=COUNTIF(' + C + ',"' + st + '")&" ခုံ"', '', '', st === 'လွတ်' ? '' : '=SUMIF(' + C + ',"' + st + '",' + W + ')'];
+  s.getRange(f, 1, 4, 6).setValues([line('ရောင်းရငွေ စုစုပေါင်း', PAID), line('ငွေစစ်ဆေးဆဲ', WAIT), line('ခုံလွတ်', 'လွတ်'), ['ကားပေါ်တက်ပြီး', '', '=COUNTIF($G$2:$G$' + end + ',"?*")&" ခုံ"', '', '', '']]);
+  s.getRange(f, 1, 4, 9).setFontWeight('bold').setBackground('#eef3f6');
+  s.getRange(f, 1, 1, 9).setFontSize(14).setBackground('#b7e1c5');
+  // ကားတစ်စီးချင်း အကျဉ်းချုပ် (K1)
+  const side = [['ကား', 'ရောင်းပြီး', 'ငွေစစ်ဆေးဆဲ', 'လွတ်', 'ရောင်းရငွေ (₩)']], k = t.buses + 2;
+  for (let b = 1; b <= t.buses; b++) side.push(['ကား ' + b].concat([PAID, WAIT, 'လွတ်'].map(x => '=COUNTIFS(' + A + ',' + b + ',' + C + ',"' + x + '")'), '=SUMIFS(' + W + ',' + A + ',' + b + ',' + C + ',"' + PAID + '")'));
+  side.push(['စုစုပေါင်း'].concat(['L', 'M', 'N', 'O'].map(c => '=SUM(' + c + '2:' + c + (k - 1) + ')')));
+  s.getRange(1, 11, side.length, 5).setValues(side);
+  s.getRange(1, 11, 1, 5).setFontWeight('bold').setBackground('#fdf23e');
+  s.getRange(k, 11, 1, 5).setFontWeight('bold').setBackground('#b7e1c5');
+  s.getRange(2, 15, k - 1, 1).setNumberFormat('#,##0');
+  s.getRange(2, 6, n + 5, 1).setNumberFormat('#,##0');
+  s.getRange(2, 8, n, 1).setNumberFormat(TIME).setHorizontalAlignment('left');
+  s.getRange(1, 1, n + 6, 3).setHorizontalAlignment('left');
+  const rule = (text, color) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(color).setRanges([s.getRange(2, 3, n, 1)]).build();
   s.setConditionalFormatRules([rule(PAID, '#b7e1c5'), rule(WAIT, '#ffe06b')]);
   s.setFrozenRows(1);
-  [210, 130, 170, 140, 130, 220, 160, 150].forEach((w, i) => s.setColumnWidth(i + 1, w));
+  [110, 110, 130, 170, 140, 130, 220, 160, 150, 40, 110, 100, 110, 80, 140].forEach((w, i) => s.setColumnWidth(i + 1, w));
 }
 
 // Sheet ထဲ "အခြေအနေ" ပြောင်းလိုက်လျှင် အလိုအလျောက် အလုပ်လုပ်သည်
 function onApprove(e) {
   const r = e.range, s = r.getSheet();
-  if (s.getName() === TRIP_TAB && r.getRow() <= 7 && r.getLastRow() >= 7) return summary_();   // ခုံအရေအတွက် ပြောင်းလျှင်
+  if (s.getName() === TRIP_TAB && [7, 12].some(n => r.getRow() <= n && r.getLastRow() >= n)) return summary_();   // ခုံအရေအတွက် ပြောင်းလျှင်
   if (s.getName() !== TICKET_TAB || r.getColumn() > 9 || r.getLastColumn() < 9) return;
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
@@ -213,8 +231,8 @@ function trip_(d) {
 function info_() {
   const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TRIP_TAB);
   const v = s.getRange(2, 2, TRIP_ROWS.length, 1).getDisplayValues().map(r => String(r[0]).trim());
-  const o = { id: v[0] || 'T1', title: v[1], when: v[2], place: v[3], price: Number(v[4].replace(/[^\d]/g, '')) || 0, seats: Math.min(60, Number(v[5]) || 45), acc: v[6], holder: v[7], max: MAX_SEATS };
-  o.open = /^true$/i.test(v[8]) && o.price > 0 && !!o.acc; o.site = v[9];
+  const o = { id: v[0] || 'T1', title: v[1], when: v[2], place: v[3], price: Number(v[4].replace(/[^\d]/g, '')) || 0, seats: Math.min(60, Number(v[5]) || 45), buses: Math.max(1, Math.min(9, Number(v[10]) || 1)), acc: v[6], holder: v[7], max: MAX_SEATS };
+  o.open = /^true$/i.test(v[8]) && o.price > 0; o.site = v[9];
   return o;
 }
 function tab_() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TICKET_TAB); }
@@ -225,6 +243,14 @@ function rows_() {
 }
 function live_(trip) { return rows_().filter(r => r.trip === trip && r.status !== NO); }
 function taken_(trip) { const o = {}; live_(trip).forEach(r => { o[r.seat] = r.status === PAID ? 's' : 'p'; }); return o; }
+function lab_(list) { return 'ကား ' + Math.floor(list[0] / 100) + ' ၊ ခုံ ' + list.map(n => n % 100).join(', '); }
+// ရှေ့ကားများ ပြည့်မှ (သို့) ထိုကားကို စရောင်းပြီးမှသာ ရွေးနိုင်သည်
+function busOpen_(b, t, tk) {
+  const count = x => Object.keys(tk).filter(n => Math.floor(n / 100) === x).length;
+  if (b === 1 || count(b)) return true;
+  for (let x = 1; x < b; x++) if (count(x) < t.seats) return false;
+  return true;
+}
 function seats_() { const i = info_(); delete i.site; return { ok: true, trip: i, taken: taken_(i.id), now: Date.now() }; }
 
 function book_(d) {
@@ -240,12 +266,15 @@ function book_(d) {
     const t = info_(), same = rows_().filter(r => r.id === id);
     if (same.length) return { ok: same[0].key === key, error: 'id' };   // လိုင်းမကောင်း၍ ထပ်ပို့မိခြင်း
     if (!t.open) return { ok: false, error: 'closed' };
-    if (!seats.length || seats.length > MAX_SEATS || seats.some(n => !Number.isInteger(n) || n < 1 || n > t.seats)) return { ok: false, error: 'seats' };
-    const tk = taken_(t.id), gone = seats.filter(n => tk[n]);
+    if (!seats.length || seats.length > MAX_SEATS || seats.some(n => !Number.isInteger(n) || n % 100 < 1 || n % 100 > t.seats || Math.floor(n / 100) < 1 || Math.floor(n / 100) > t.buses || Math.floor(n / 100) !== Math.floor(seats[0] / 100))) return { ok: false, error: 'seats' };
+    const tk = taken_(t.id);
+    if (!busOpen_(Math.floor(seats[0] / 100), t, tk)) return { ok: false, error: 'bus', taken: tk };
+    const gone = seats.filter(n => tk[n]);
     if (gone.length) return { ok: false, error: 'taken', gone: gone, taken: tk };
     const f = folder_().createFile(Utilities.newBlob(Utilities.base64Decode(image), 'image/jpeg', 'ticket-' + id + '.jpg'));
     const s = tab_(), first = s.getLastRow() + 1;
     s.getRange(first, 1, seats.length, 1).setNumberFormat(TIME);
+    s.getRange(first, 3, seats.length, 1).setNumberFormat('0"-"00');
     s.getRange(first, 1, seats.length, T_HEAD.length).setValues(seats.map(n => [now, text_(id), n, text_(name), text_(phone), text_(email), t.price, f.getUrl(), WAIT, '', '', '', '', text_(t.id), text_(key)]));
     SpreadsheetApp.flush();
     return { ok: true };
@@ -270,8 +299,8 @@ function setStatus_(id, status) {
   if (status === PAID && mine[0].email && !mine[0].sent) {
     const i = info_(), link = i.site.split('#')[0] + '#ticket-' + id + '-' + mine[0].key;
     try {
-      MailApp.sendEmail({ to: mine[0].email, name: 'ODC Korea', subject: 'ODC Korea ခရီးသွား လက်မှတ် – ခုံ ' + mine.map(m => m.seat).join(', '),
-        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\nခုံနံပါတ် - ' + mine.map(m => m.seat).join(', ') + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nလက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံနှင့် link ကို အခြားသူအား မပေးပါနှင့်။' });
+      MailApp.sendEmail({ to: mine[0].email, name: 'ODC Korea', subject: 'ODC Korea ခရီးသွား လက်မှတ် – ' + lab_(mine.map(m => m.seat)),
+        body: mine[0].name + ' ခင်ဗျာ၊\n\nငွေလွှဲခြင်းကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။\n\n' + i.title + '\n' + i.when + '\n' + i.place + '\n' + lab_(mine.map(m => m.seat)) + '\n\nသင့်လက်မှတ် (QR) ကို ဤနေရာတွင် ဖွင့်ပါ-\n' + link + '\n\nလက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံနှင့် link ကို အခြားသူအား မပေးပါနှင့်။' });
       mine.forEach(m => s.getRange(m.row, 13).setValue(new Date()));
     } catch (err) { console.error(err); }
   }
@@ -306,7 +335,7 @@ function slip_(d) {
 
 // QR စစ်ခြင်း: ODC2.<လက်မှတ်>.<ခုံ>.<လက်မှတ်ထိုး>။ ပုံအဖြစ် သိမ်းထားနိုင်ပြီး တစ်ကြိမ်သာ ရသည်
 function check_(d, p) {
-  const m = String(d.text || '').match(/^ODC2\.([a-z0-9]{10,24})\.(\d{1,2})\.([\w-]{16})$/);
+  const m = String(d.text || '').match(/^ODC2\.([a-z0-9]{10,24})\.(\d{3})\.([\w-]{16})$/);
   if (!m) return { result: 'fake' };
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
