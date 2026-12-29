@@ -429,9 +429,9 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
 <section class="yel"><div class="w top"><h1>လက်မှတ် စစ်ဆေးရန်</h1><p>ခွင့်ပြုထားသော တာဝန်ခံဖုန်းများဖြင့်သာ စစ်နိုင်ပါသည်။</p></div></section>
 <section class="band"><div class="w">
-<form class="f pan" id="enr" novalidate hidden><h2>ဤဖုန်းကို ခွင့်မပြုရသေးပါ</h2><p>Google Sheets ရှိ “ODC လက်မှတ်” menu မှ ထုတ်ပေးသော တစ်ခါသုံးကုဒ်ကို ထည့်ပါ။</p><p data-test hidden>စမ်းသပ်ရန် ကုဒ်- <b>1234</b></p>
+<form class="f pan" id="enr" novalidate hidden><h2>ဤဖုန်းကို ခွင့်မပြုရသေးပါ</h2><p>ခရီးစဉ် တာဝန်ရှိသူ ပေးထားသော တစ်ခါသုံးကုဒ်ကို ထည့်ပါ။</p><p data-test hidden>စမ်းသပ်ရန် ကုဒ်- <b>1234</b></p>
 <label>စစ်ဆေးသူ အမည်<input id="ename" maxlength="40" autocomplete="name"></label><label>ကုဒ်<input id="ecode" maxlength="20" autocomplete="off" autocapitalize="characters"></label><p id="emsg" role="alert"></p><div class="row"><button class="b">ဤဖုန်းကို ဖွင့်ရန်</button></div></form>
-<div id="desk" hidden><p>စစ်ဆေးသူ- <b id="who"></b></p>
+<div id="desk" hidden><p>စစ်ဆေးသူ- <b id="who"></b> · <span id="role"></span></p>
 <div class="row"><button class="b" type="button" id="scan">QR စစ်ရန်</button><label class="b o" for="shot" style="position:relative">QR ပုံဖြင့် စစ်ရန်<input id="shot" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
 <div class="cam" id="cam" hidden><video id="vid" playsinline muted></video></div><div id="res" role="alert" tabindex="-1" hidden></div>
 <div class="cnt" id="cnt"></div><div id="stl"></div></div>
@@ -458,8 +458,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="vc" id="vc"></div></div></dialog>
 
 <script src="events.js"></script>
-<script src="lang.js?4"></script>
-<script src="config.js?4"></script>
+<script src="lang.js?5"></script>
+<script src="config.js?5"></script>
 <script src="qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -623,6 +623,6 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key===
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
 </script>
-<script src="bus.js?4"></script>
+<script src="bus.js?5"></script>
 </body>
 </html>

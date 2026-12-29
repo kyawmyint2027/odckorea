@@ -17,9 +17,9 @@ const demo=async(type,d)=>{const L=load('odcDemo',[]),live=L.filter(b=>b.st!=='x
   if(type==='seats')return{ok:true,trip:DEMO,taken,now:Date.now()};
   if(type==='book'){const gone=d.seats.filter(n=>taken[n]);if(gone.length)return{ok:false,error:'taken',gone,taken};L.push({id:d.id,key:d.key,seats:d.seats,name:d.name,phone:d.phone,img:d.small,st:'p',used:{},at:Date.now()});put();return{ok:true}}
   if(type==='ticket'){if(!f||f.key!==d.key)return{ok:false,error:'none'};return{ok:true,now:Date.now(),name:f.name,status:f.st,trip:DEMO,seats:await Promise.all(f.seats.map(async n=>({n,used:f.used[n]||0,k:f.st==='s'?await dk(f.id,n):''})))}}
-  if(type==='enroll')return d.code.trim()==='1234'&&d.name?{ok:true,token:'demo',who:d.name}:{ok:false,error:'code'};
+  if(type==='enroll')return d.code.trim()==='1234'&&d.name?{ok:true,token:'demo',who:d.name,full:true}:{ok:false,error:'code'};
   if(d.token!=='demo')return{ok:false,error:'phone'};
-  if(type==='list')return{ok:true,total:45,list:live.map(b=>({...b,status:b.st,won:b.seats.length*DEMO.price,seats:b.seats.map(n=>({n,used:b.used[n]||0}))}))};
+  if(type==='list')return{ok:true,full:true,total:45,list:live.map(b=>({...b,status:b.st,won:b.seats.length*DEMO.price,seats:b.seats.map(n=>({n,used:b.used[n]||0}))}))};
   if(type==='approve'){f.st=d.yes?'s':'x';put();return{ok:true}}
   if(type==='slip')return{ok:true,image:f.img.split(',')[1]};
   if(type==='board'){f.used[d.seat]=Date.now();put();return{ok:true}}
@@ -96,8 +96,9 @@ setInterval(()=>{if(document.hidden)return;if(cur==='ticket'&&tid&&Date.now()>ne
 
 // ---- တာဝန်ခံ: ခွင့်ပြုထားသော ဖုန်းသာ ----
 let staff=load('odcStaff',null),bk=null,slips={},stream=null,ask='';
-const sapi=async(type,d={})=>{const a=await api(type,{token:staff.token,...d});if(a.error==='phone'){stopCam();staff=null;save('odcStaff',null);drawStaff();toast(t('ဤဖုန်းကို ခွင့်မပြုတော့ပါ။'));throw 0}return a};
-const drawStaff=()=>{$('#enr').hidden=!!staff;$('#desk').hidden=!staff;if(!staff)return;$('#who').textContent=staff.who;if(!bk)return;
+const sapi=async(type,d={})=>{const a=await api(type,{token:staff.token,...d});if(a.error==='phone'){stopCam();staff=null;save('odcStaff',null);drawStaff();toast(t('ဤဖုန်းကို ခွင့်မပြုတော့ပါ။'));throw 0}if('full'in a&&a.full!==staff.full){staff.full=a.full;save('odcStaff',staff);if(!a.full)slips={}}return a};
+const drawStaff=()=>{$('#enr').hidden=!!staff;$('#desk').hidden=!staff;if(!staff)return;$('#who').textContent=staff.who;$('#role').textContent=t(staff.full?'ငွေလက်ခံ + QR စစ်':'QR စစ်ရန်သာ');if(!bk)return;
+  if(!bk.list){const c=bk.counts;$('#cnt').innerHTML=`<span>${t('ရောင်းပြီး')} ${num(c.sold)}</span><span>${t('ကားပေါ်တက်ပြီး')} ${num(c.used)}</span>`;$('#stl').innerHTML='';return}
   const sold=bk.list.filter(b=>b.status==='s').flatMap(b=>b.seats),wait=bk.list.filter(b=>b.status==='p');
   $('#cnt').innerHTML=`<span>${t('ရောင်းပြီး')} ${num(sold.length)}</span><span>${t('ငွေစစ်ဆေးဆဲ')} ${num(wait.flatMap(b=>b.seats).length)}</span><span>${t('ကားပေါ်တက်ပြီး')} ${num(sold.filter(s=>s.used).length)}</span>`;
   $('#stl').innerHTML=[...wait,...bk.list.filter(b=>b.status==='s')].map(b=>`<div class="bk ${b.status}"><h3>${t('ခုံ')} ${list(b.seats.map(s=>s.n))} · ${e(b.name)}</h3><p><a href="tel:${e(b.phone.replace(/[^\d+]/g,''))}">${e(b.phone)}</a> · ${won(b.won)}</p>`+
@@ -105,7 +106,7 @@ const drawStaff=()=>{$('#enr').hidden=!!staff;$('#desk').hidden=!staff;if(!staff
     :`<div class="row">${b.seats.map(s=>s.used?`<span>${t('ခုံ')} ${num(s.n)} – ${t('ကားပေါ်တက်ပြီး')} ${time(s.used)}</span>`:`<button class="b o" data-a="board" data-id="${e(b.id)}" data-s="${s.n}">${ask==='board'+b.id+s.n?t('သေချာပါသည်'):`${t('ခုံ')} ${num(s.n)} ${t('တက်ပြီး မှတ်မည်')}`}</button>`).join('')}</div>`)+'</div>').join('')||`<p>${t('ဝယ်ယူသူ မရှိသေးပါ။')}</p>`};
 const getList=async()=>{if(!staff)return;try{const a=await sapi('list');if(!a.ok)throw 0;bk=a;drawStaff()}catch{if(!bk&&staff)$('#stl').innerHTML=err(NET)}};
 $('#enr').addEventListener('submit',async ev=>{ev.preventDefault();const b=$('#enr button');if(b.disabled)return;b.disabled=true;$('#emsg').textContent='';
-  try{const a=await api('enroll',{code:$('#ecode').value,name:$('#ename').value.trim()});if(a.ok){staff={token:a.token,who:a.who};save('odcStaff',staff);ev.target.reset();drawStaff();getList()}else $('#emsg').textContent=t(a.error==='full'?'ဖုန်းအရေအတွက် ပြည့်နေပါပြီ။':'အမည်နှင့် ကုဒ်ကို ပြန်စစ်ပါ။')}catch{$('#emsg').textContent=t(NET)}b.disabled=false});
+  try{const a=await api('enroll',{code:$('#ecode').value,name:$('#ename').value.trim()});if(a.ok){staff={token:a.token,who:a.who,full:a.full};save('odcStaff',staff);ev.target.reset();drawStaff();getList()}else $('#emsg').textContent=t(a.error==='full'?'ဖုန်းအရေအတွက် ပြည့်နေပါပြီ။':'အမည်နှင့် ကုဒ်ကို ပြန်စစ်ပါ။')}catch{$('#emsg').textContent=t(NET)}b.disabled=false});
 $('#stl').onclick=async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const{a,id,s}=b.dataset;
   if(a!=='slip'&&ask!==a+id+(s||'')){ask=a+id+(s||'');drawStaff();return}
   b.disabled=true;ask='';try{const r=await sapi(a==='slip'?'slip':a==='board'?'board':'approve',{id,seat:+s,yes:a==='yes'});if(a==='slip'){if(r.ok)slips[id]=r.image;else toast(t(NET));drawStaff()}else{if(r.ok)toast(t('ပြီးပါပြီ'));await getList()}}catch{toast(t(NET));drawStaff()}};

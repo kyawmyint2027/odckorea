@@ -92,13 +92,14 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
  */
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
 const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မိနစ် (ကိုရီးယားအချိန်)
+const FULL = 'ငွေလက်ခံ + QR စစ်', SCAN = 'QR စစ်ရန်သာ';   // ဖုန်း ခွင့်ပြုချက် ၂ မျိုး
 const MAX_PHONES = 10, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
 const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('စစ်ဆေးသူ ဖုန်းအသစ် ထည့်ရန်', 'newPhone').addToUi();
+  SpreadsheetApp.getUi().createMenu('ODC လက်မှတ်').addItem('QR စစ်သူ ဖုန်းထည့်ရန် (QR စစ်ရန်သာ)', 'newScanPhone').addItem('ငွေလက်ခံသူ ဖုန်းထည့်ရန် (ငွေလက်ခံ + QR စစ်)', 'newFullPhone').addToUi();
 }
 
 // တစ်ကြိမ်သာ Run ရန် (setup ပြီးမှ)
@@ -127,6 +128,13 @@ function setupTrip() {
     s = book.insertSheet(PHONE_TAB);
     s.getRange(1, 1, 1, 4).setValues([['စစ်ဆေးသူ', 'ထည့်သည့်ရက်', 'ခွင့်ပြု', 'ဖုန်းကုဒ်']]).setFontWeight('bold').setBackground('#fdf23e');
     s.hideColumns(4);
+  }
+  if (s.getRange(1, 5).getValues()[0][0] !== 'ခွင့်ပြုချက်') {
+    const had = s.getLastRow() - 1;   // အရင်ထည့်ထားသော ဖုန်းများသည် အရင်အတိုင်း အကုန်လုပ်နိုင်သည်
+    s.getRange(1, 5).setValues([['ခွင့်ပြုချက်']]).setFontWeight('bold').setBackground('#fdf23e');
+    s.getRange(2, 5, 99, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([SCAN, FULL], true).setAllowInvalid(false).build());
+    for (let i = 0; i < had; i++) s.getRange(i + 2, 5).setValue(FULL);
+    s.setColumnWidth(1, 180); s.setColumnWidth(5, 190); s.getRange(2, 2, 99, 1).setNumberFormat(TIME); s.setColumnWidth(2, 150);
   }
   secret_();
   summary_();
@@ -176,24 +184,29 @@ function onApprove(e) {
 }
 
 // Menu မှ နှိပ်တိုင်း မိနစ် ၃၀ သာ သုံးနိုင်သော တစ်ခါသုံးကုဒ် တစ်ခု ထုတ်ပေးသည် (တစ်ယောက် တစ်ကုဒ်)
-function newPhone() {
+function newScanPhone() { newPhone_(SCAN); }
+function newFullPhone() { newPhone_(FULL); }
+function newPhone_(role) {
   const ui = SpreadsheetApp.getUi();
   if (phones_().filter(p => p.on).length >= MAX_PHONES) return ui.alert('ဖုန်း ' + MAX_PHONES + ' လုံး ပြည့်နေပါပြီ။ "' + PHONE_TAB + '" တွင် တစ်လုံးကို အမှန်ခြစ် ဖြုတ်ပါ။');
   const code = hash_(Utilities.getUuid() + Utilities.getUuid()).replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
-  if (code.length < 8) return newPhone();
-  CacheService.getScriptCache().put('enroll:' + code, '1', 1800);
-  ui.alert('ဖုန်းထည့်ရန် ကုဒ်', code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။', ui.ButtonSet.OK);
+  if (code.length < 8) return newPhone_(role);
+  CacheService.getScriptCache().put('enroll:' + code, role, 1800);
+  ui.alert('ဖုန်းထည့်ရန် ကုဒ် – ' + role, code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။', ui.ButtonSet.OK);
 }
 
 function trip_(d) {
   const open = { seats: seats_, book: book_, ticket: ticket_, enroll: enroll_ };
-  const staff = { me: () => ({}), list: list_, approve: approve_, slip: slip_, check: check_, board: board_ };
+  const scan = { me: () => ({}), list: counts_, check: check_ };   // QR စစ်ရန်သာ: ဝယ်သူစာရင်း၊ ဖုန်း၊ စလစ် မမြင်ရ
+  const full = { me: () => ({}), list: list_, approve: approve_, slip: slip_, check: check_, board: board_ };
   try {
     if (Object.prototype.hasOwnProperty.call(open, d.type)) return json_(open[d.type](d));
-    if (!Object.prototype.hasOwnProperty.call(staff, d.type)) return json_({ ok: false, error: 'type' });
+    if (!Object.prototype.hasOwnProperty.call(full, d.type)) return json_({ ok: false, error: 'type' });
     const h = hash_(String(d.token || '')), p = phones_().find(x => x.on && x.hash === h);
     if (!p) return json_({ ok: false, error: 'phone' });   // ခွင့်ပြုမထားသော ဖုန်း
-    return json_(Object.assign({ ok: true, who: p.name }, staff[d.type](d, p)));
+    const can = p.full ? full : scan;
+    if (!can[d.type]) return json_({ ok: false, error: 'role' });
+    return json_(Object.assign({ ok: true, who: p.name, full: p.full }, can[d.type](d, p)));
   } catch (err) { console.error(err); return json_({ ok: false, error: 'server' }); }
 }
 
@@ -274,6 +287,10 @@ function list_() {
   });
   return { list: order.map(k => o[k]), total: i.seats };
 }
+function counts_() {
+  const r = live_(info_().id), paid = r.filter(x => x.status === PAID);
+  return { counts: { sold: paid.length, wait: r.length - paid.length, used: paid.filter(x => x.used).length } };
+}
 function approve_(d) {
   const lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
@@ -315,20 +332,21 @@ function mark_(r, p, text) { tab_().getRange(r.row, 11).setNumberFormat(TIME); t
 
 function phones_() {
   const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PHONE_TAB), n = s.getLastRow() - 1;
-  return n < 1 ? [] : s.getRange(2, 1, n, 4).getValues().map(r => ({ name: String(r[0]), on: r[2] === true && !!r[3], hash: String(r[3]) }));
+  return n < 1 ? [] : s.getRange(2, 1, n, 5).getValues().map(r => ({ name: String(r[0]), on: r[2] === true && !!r[3], hash: String(r[3]), full: r[4] === FULL }));
 }
 function enroll_(d) {
   const c = CacheService.getScriptCache(), lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
+    let role;
     const code = clean_(d.code, 20).toUpperCase(), tries = Number(c.get('tries') || 0), name = clean_(d.name, 40);
-    if (!name || tries >= 30 || !/^[A-Z2-9]{8}$/.test(code) || !c.get('enroll:' + code)) { c.put('tries', String(tries + 1), 900); return { ok: false, error: 'code' }; }
+    if (!name || tries >= 30 || !/^[A-Z2-9]{8}$/.test(code) || !(role = c.get('enroll:' + code))) { c.put('tries', String(tries + 1), 900); return { ok: false, error: 'code' }; }
     if (phones_().filter(p => p.on).length >= MAX_PHONES) return { ok: false, error: 'full' };
     c.remove('enroll:' + code);
     const token = hash_(Utilities.getUuid() + Utilities.getUuid() + secret_());
     const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PHONE_TAB), row = s.getLastRow() + 1;
     s.getRange(row, 3).insertCheckboxes();
-    s.getRange(row, 1, 1, 4).setValues([[text_(name), new Date(), true, text_(hash_(token))]]);
-    return { ok: true, token: token, who: name };
+    s.getRange(row, 1, 1, 5).setValues([[text_(name), new Date(), true, text_(hash_(token)), role]]);
+    return { ok: true, token: token, who: name, full: role === FULL };
   } finally { lock.releaseLock(); }
 }
 

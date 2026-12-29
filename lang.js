@@ -343,5 +343,8 @@ const T = {
 "လက်မှတ်ပုံကို သိမ်းနေပါသည်":["Saving the ticket picture", "승차권 이미지를 저장하고 있습니다"],
 "ဒီခုံလေးတစ်ခုံက တော်လှန်ရေးအတွက် ခွန်အားတစ်ခုပါ။":["Your seat gives strength to the revolution.", "당신의 한 자리가 혁명의 힘이 됩니다."],
 "ပြည်သူတွေ မမေ့ပါဘူး။":["The people will not forget.", "국민은 잊지 않을 것입니다."],
-"တော်လှန်ရေးခရီးမှာ အတူရှိနေပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။":["Thank you for being with us on the road of the revolution.", "혁명의 길에 함께해 주셔서 감사합니다."]
+"တော်လှန်ရေးခရီးမှာ အတူရှိနေပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။":["Thank you for being with us on the road of the revolution.", "혁명의 길에 함께해 주셔서 감사합니다."],
+"ငွေလက်ခံ + QR စစ်":["Accept payments + scan QR", "입금 승인 + QR 확인"],
+"QR စစ်ရန်သာ":["Scan QR only", "QR 확인만"],
+"ခရီးစဉ် တာဝန်ရှိသူ ပေးထားသော တစ်ခါသုံးကုဒ်ကို ထည့်ပါ။":["Enter the one-time code given to you by the trip organiser.", "여행 책임자가 준 일회용 코드를 입력하세요."]
 };
