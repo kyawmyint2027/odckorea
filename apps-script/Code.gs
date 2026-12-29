@@ -88,12 +88,12 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
  * "ခရီးစဉ်" tab     : ခေါင်းစဉ်၊ ရက်၊ ဈေး၊ အကောင့် ပြင်ရန်
  * "ခရီး လက်မှတ်" tab : ဝယ်သူစာရင်း။ "အခြေအနေ" ကို "လက်ခံပြီး" ရွေးလိုက်လျှင် လက်မှတ် အလိုအလျောက် ထွက်သည်
  * "ခုံနှင့် ရောင်းရငွေ" tab : ခုံ အစဉ်လိုက်နှင့် စုစုပေါင်း (အလိုအလျောက် ဖြည့်သည်၊ ပြင်ရန် မလို)
- * "စစ်ဆေးသူ ဖုန်း" tab : QR စစ်ခွင့်ရှိသော ဖုန်းများ (အများဆုံး MAX_PHONES)
+ * "စစ်ဆေးသူ ဖုန်း" tab : QR စစ်ခွင့်ရှိသော ဖုန်းများ (အရေအတွက် အကန့်အသတ်မရှိ)
  */
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
 const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မိနစ် (ကိုရီးယားအချိန်)
 const FULL = 'ငွေလက်ခံ + QR စစ်', SCAN = 'QR စစ်ရန်သာ';   // ဖုန်း ခွင့်ပြုချက် ၂ မျိုး
-const MAX_PHONES = 10, MAX_SEATS = 6;
+const MAX_PHONES = 900, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
 const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
@@ -132,10 +132,11 @@ function setupTrip() {
   if (s.getRange(1, 5).getValues()[0][0] !== 'ခွင့်ပြုချက်') {
     const had = s.getLastRow() - 1;   // အရင်ထည့်ထားသော ဖုန်းများသည် အရင်အတိုင်း အကုန်လုပ်နိုင်သည်
     s.getRange(1, 5).setValues([['ခွင့်ပြုချက်']]).setFontWeight('bold').setBackground('#fdf23e');
-    s.getRange(2, 5, 99, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([SCAN, FULL], true).setAllowInvalid(false).build());
     for (let i = 0; i < had; i++) s.getRange(i + 2, 5).setValue(FULL);
-    s.setColumnWidth(1, 180); s.setColumnWidth(5, 190); s.getRange(2, 2, 99, 1).setNumberFormat(TIME); s.setColumnWidth(2, 150);
+    s.setColumnWidth(1, 180); s.setColumnWidth(5, 190); s.setColumnWidth(2, 150);
   }
+  s.getRange(2, 5, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([SCAN, FULL], true).setAllowInvalid(false).build());
+  s.getRange(2, 2, 999, 1).setNumberFormat(TIME);
   secret_();
   summary_();
   if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'onApprove'))
