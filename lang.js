@@ -254,5 +254,7 @@ const T = {
 "လှုပ်ရှားမှု ဓာတ်ပုံများ":["Activity photos", "활동 사진"],
 "၂၀၂၂":["2022", "2022년"],
 "One Day Challenge သီချင်း (MV)":["One Day Challenge song (MV)", "One Day Challenge 노래 (뮤직비디오)"],
-"“ငါ့နိုင်ငံအတွက် ငါ့တစ်ရက်” တေးဂီတ ဗီဒီယို။ ၄ မိနစ်":["Music video for “My day for my country”. 4 minutes", "“내 나라를 위한 나의 하루” 뮤직비디오. 4분"]
+"“ငါ့နိုင်ငံအတွက် ငါ့တစ်ရက်” တေးဂီတ ဗီဒီယို။ ၄ မိနစ်":["Music video for “My day for my country”. 4 minutes", "“내 나라를 위한 나의 하루” 뮤직비디오. 4분"],
+"VOA မြန်မာ – ကိုရီးယားရောက် မြန်မာများအကြောင်း":["VOA Burmese – about the Myanmar community in Korea", "VOA 버마어 방송 – 한국의 미얀마인 이야기"],
+"ဗီဒီယို ကြည့်ရန် (၁၁ မိနစ်)":["Watch the video (11 minutes)", "영상 보기 (11분)"]
 };
