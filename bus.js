@@ -69,6 +69,7 @@ const getSeats=async()=>{try{const a=await api('seats');if(!a.ok)throw 0;trip=a.
 const say=k=>$('#bmsg').textContent=k?t(k):'';
 const noPic=()=>{pic='';$('#bimg').hidden=true;$('#bimg').removeAttribute('src');$('#blab').hidden=false};
 $('#bfile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;say('');const p=job=shrinkPic(f).then(d=>{if(job!==p)return;pic=d;$('#bimg').src=d;$('#bimg').hidden=false;$('#blab').hidden=true},()=>{if(job===p){noPic();ev.target.value='';say('ဤပုံကို ဖွင့်၍မရပါ။ အခြားပုံ (JPG, PNG) ရွေးပါ။')}})};
+$('#bcancel').onclick=()=>{pick=[];bid='';noPic();$('#bfile').value='';say('');drawTrip();$('#coachbox').scrollIntoView({block:'start'})};
 $('#bform').addEventListener('input',ev=>ev.target.removeAttribute('aria-invalid'));
 $('#bform').addEventListener('submit',async ev=>{ev.preventDefault();const btn=$('#bsend');if(btn.disabled)return;btn.disabled=true;await job;const v=i=>$(i).value.trim();
   const bad=[['#bfile',!pic,'ငွေလွှဲ စလစ် ရွေးပါ။'],['#bname',!v('#bname'),'အမည် ဖြည့်ပါ။'],['#bphone',v('#bphone').replace(/\D/g,'').length<7,'ဖုန်းနံပါတ် မှန်အောင် ဖြည့်ပါ။'],['#bmail',v('#bmail')&&!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v('#bmail')),'Email မှန်အောင် ဖြည့်ပါ။'],['#bok',!$('#bok').checked,'သဘောတူကြောင်း အမှန်ခြစ်ပါ။']].find(x=>x[1]);
