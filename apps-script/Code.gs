@@ -92,7 +92,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
  */
 const TRIP_TAB = 'ခရီးစဉ်', TICKET_TAB = 'ခရီး လက်မှတ်', PHONE_TAB = 'စစ်ဆေးသူ ဖုန်း', SUM_TAB = 'ခုံနှင့် ရောင်းရငွေ';
 const TIME = 'yyyy-mm-dd hh:mm';   // ရက်စွဲ၊ နာရီ၊ မိနစ် (ကိုရီးယားအချိန်)
-const MAX_PHONES = 3, MAX_SEATS = 6;
+const MAX_PHONES = 10, MAX_SEATS = 6;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
 const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ်ပါ)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/']];
@@ -175,14 +175,14 @@ function onApprove(e) {
   } finally { lock.releaseLock(); }
 }
 
-// Menu မှ နှိပ်လျှင် ၁၅ မိနစ်သာ သုံးနိုင်သော တစ်ခါသုံးကုဒ် ထုတ်ပေးသည်
+// Menu မှ နှိပ်တိုင်း မိနစ် ၃၀ သာ သုံးနိုင်သော တစ်ခါသုံးကုဒ် တစ်ခု ထုတ်ပေးသည် (တစ်ယောက် တစ်ကုဒ်)
 function newPhone() {
   const ui = SpreadsheetApp.getUi();
   if (phones_().filter(p => p.on).length >= MAX_PHONES) return ui.alert('ဖုန်း ' + MAX_PHONES + ' လုံး ပြည့်နေပါပြီ။ "' + PHONE_TAB + '" တွင် တစ်လုံးကို အမှန်ခြစ် ဖြုတ်ပါ။');
   const code = hash_(Utilities.getUuid() + Utilities.getUuid()).replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
   if (code.length < 8) return newPhone();
-  const c = CacheService.getScriptCache(); c.put('enroll', code, 900); c.remove('tries');
-  ui.alert('ဖုန်းထည့်ရန် ကုဒ်', code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\n၁၅ မိနစ်အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။', ui.ButtonSet.OK);
+  CacheService.getScriptCache().put('enroll:' + code, '1', 1800);
+  ui.alert('ဖုန်းထည့်ရန် ကုဒ်', code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။', ui.ButtonSet.OK);
 }
 
 function trip_(d) {
@@ -320,11 +320,10 @@ function phones_() {
 function enroll_(d) {
   const c = CacheService.getScriptCache(), lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
-    const code = c.get('enroll'), tries = Number(c.get('tries') || 0), name = clean_(d.name, 40);
-    if (!code || !name) return { ok: false, error: 'code' };
-    if (clean_(d.code, 20).toUpperCase() !== code) { if (tries >= 4) c.remove('enroll'); c.put('tries', String(tries + 1), 900); return { ok: false, error: 'code' }; }
+    const code = clean_(d.code, 20).toUpperCase(), tries = Number(c.get('tries') || 0), name = clean_(d.name, 40);
+    if (!name || tries >= 30 || !/^[A-Z2-9]{8}$/.test(code) || !c.get('enroll:' + code)) { c.put('tries', String(tries + 1), 900); return { ok: false, error: 'code' }; }
     if (phones_().filter(p => p.on).length >= MAX_PHONES) return { ok: false, error: 'full' };
-    c.remove('enroll');
+    c.remove('enroll:' + code);
     const token = hash_(Utilities.getUuid() + Utilities.getUuid() + secret_());
     const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PHONE_TAB), row = s.getLastRow() + 1;
     s.getRange(row, 3).insertCheckboxes();
