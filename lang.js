@@ -347,5 +347,12 @@ const T = {
 "ငွေလက်ခံ + QR စစ်":["Accept payments + scan QR", "입금 승인 + QR 확인"],
 "QR စစ်ရန်သာ":["Scan QR only", "QR 확인만"],
 "ခရီးစဉ် တာဝန်ရှိသူ ပေးထားသော တစ်ခါသုံးကုဒ်ကို ထည့်ပါ။":["Enter the one-time code given to you by the trip organiser.", "여행 책임자가 준 일회용 코드를 입력하세요."],
-"ကင်မရာ ပိတ်ရန်":["Close camera", "카메라 끄기"]
+"ကင်မရာ ပိတ်ရန်":["Close camera", "카메라 끄기"],
+"ကား":["Bus", "버스"],
+"ခုံလွတ်":["free", "석 남음"],
+"ပြည့်ပြီ":["Full", "만석"],
+"မဖွင့်သေး":["Not open yet", "오픈 전"],
+"ကားတစ်စီး ပြည့်မှ နောက်တစ်စီးကို ရွေးနိုင်ပါသည်။":["The next bus opens when the one before it is full.", "앞 버스가 만석이 되면 다음 버스를 선택할 수 있습니다."],
+"ဤကား မဖွင့်သေးပါ။ ရှေ့ကား ပြည့်မှ ရွေးနိုင်ပါသည်။":["This bus is not open yet. It opens when the one before it is full.", "아직 열리지 않은 버스입니다. 앞 버스가 만석이 되면 선택할 수 있습니다."],
+"ငွေလွှဲရန် အကောင့်ကို 010-7553-6807 သို့ ဆက်သွယ် မေးမြန်းပါ။":["Please contact 010-7553-6807 for the account to transfer to.", "입금 계좌는 010-7553-6807로 문의해 주세요."]
 };

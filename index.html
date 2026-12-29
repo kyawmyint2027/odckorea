@@ -334,7 +334,7 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div><h3>ဖုန်းနှင့် Viber</h3><a class="num" href="tel:+821075536807">010-7553-6807</a><p>ဂုဏ်ပြုလွှာ တာဝန်ခံ</p><div class="row"><a class="b" href="tel:+821075536807">ဖုန်းခေါ်ရန်</a><a class="b v" href="viber://chat?number=%2B821075536807">Viber</a><button class="b o" type="button" data-copy="010-7553-6807">ကူးယူရန်</button></div></div>
 <div><h3>Website နှင့် Facebook</h3><a class="num s" href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a class="num s" href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">facebook.com/JDCKOR</a><div class="row"><a class="b" href="https://odckorea.org" target="_blank" rel="noopener">Website ဖွင့်ရန်</a><a class="b o" href="https://m.me/JDCKOR" target="_blank" rel="noopener">Messenger</a></div></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="w"><a class="tgo" href="#trip"><svg viewBox="0 0 64 44" width="92" height="63" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h47q6 0 7 7l2 12v11H3V10q0-4 2-4z" fill="#ffe06b"/><path d="M8 12h10v9H8zM22 12h10v9H22zM36 12h10v9H36zM50 12h4l2 9h-6z" fill="#fff"/><circle cx="16" cy="36" r="5" fill="#fff"/><circle cx="48" cy="36" r="5" fill="#fff"/></svg><span><b>ခရီးသွား ရန်ပုံငွေ</b>ဘတ်စ်ကား ခုံရွေးပြီး လက်မှတ် ဝယ်ယူရန်</span></a></div></section>
+<section class="band" style="padding-top:0" id="tgo" hidden><div class="w"><a class="tgo" href="#trip"><svg viewBox="0 0 64 44" width="92" height="63" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h47q6 0 7 7l2 12v11H3V10q0-4 2-4z" fill="#ffe06b"/><path d="M8 12h10v9H8zM22 12h10v9H22zM36 12h10v9H36zM50 12h4l2 9h-6z" fill="#fff"/><circle cx="16" cy="36" r="5" fill="#fff"/><circle cx="48" cy="36" r="5" fill="#fff"/></svg><span><b>ခရီးသွား ရန်ပုံငွေ</b>ဘတ်စ်ကား ခုံရွေးပြီး လက်မှတ် ဝယ်ယူရန်</span></a></div></section>
 <section class="navy band sc night" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
 <div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><div class="row"><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt" data-for="ODC">ငွေလွှဲ SS ပို့ရန်</a></div></div></div><div class="w g acc" id="acc"></div></section>
 <section class="band"><div class="w split"><div><h2>ရုံးတည်နေရာ</h2><p>ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီး။ တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ။</p><div class="row" style="margin-top:20px"><a class="b o" href="https://www.google.com/maps/search/?api=1&query=Bupyeong+Station+Incheon" target="_blank" rel="noopener">ဘူဖျောင်းဘူတာ မြေပုံ</a></div></div><img src="img/jackets.jpg" alt="အဖွဲ့ဝင်များ လမ်းဘေးတွင် စုပေါင်းရပ်နေပုံ" loading="lazy"></div></section>
@@ -370,8 +370,9 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <!-- ခရီးသွား ရန်ပုံငွေ: ခုံရွေး၊ လက်မှတ်၊ တာဝန်ခံ -->
 <div class="view" id="trip">
 <style>
-#trip .top p{max-width:400px}.tbar{background:var(--r);color:#fff;font-weight:700;padding:12px 0}.tbar p{margin:0;color:#fff}
+#trip .top p{max-width:400px}@media(max-width:700px){#trip .top p{margin-bottom:84px}}.tbar{background:var(--r);color:#fff;font-weight:700;padding:12px 0}.tbar p{margin:0;color:#fff}
 .tfacts{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:28px;padding:16px 22px;background:var(--yb);border-left:8px solid var(--y);border-radius:0 12px 12px 0;font-size:19px}.tfacts:empty{display:none}.tfacts b{color:var(--r)}
+#buses{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;max-width:760px}#buses button{display:grid;justify-items:center;gap:2px;padding:12px 6px;border:2px solid var(--n);border-radius:12px;background:#fff;color:var(--n);font:inherit;font-size:15px;line-height:1.6;cursor:pointer}#buses b{font-size:18px}#buses .bd{fill:var(--y)}#buses [aria-pressed=true]{background:var(--n);color:#fff}#buses [aria-pressed=true] svg{color:var(--n);background:#fff;border-radius:8px;padding:3px}#buses .full .bd{fill:#b9c5cd}#buses .lock{border-style:dashed;border-color:#8194a3;color:#5b7081;background:transparent;cursor:not-allowed}#buses .lock .bd{fill:#e4eaee}#busnote{margin:12px 0 26px}
 .tg{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .coach{position:relative;margin:0 14px;padding:0 16px 20px;background:#fff;border:3px solid var(--n);border-radius:54px 54px 22px 22px;box-shadow:0 10px 26px #0a2c4426}
 .coach:before,.coach:after{content:"";position:absolute;top:44px;width:12px;height:42px;background:var(--n);border-radius:5px}.coach:before{left:-15px}.coach:after{right:-15px}
@@ -389,8 +390,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 </style>
 <div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
 <section class="yel sc seoul"><div class="w top"><h1>ခရီးသွား ရန်ပုံငွေ</h1><p>ခုံကို နှိပ်၍ ရွေးပါ။ လက်မှတ်ရောင်းရငွေကို တော်လှန်ရေး ရန်ပုံငွေအဖြစ် လှူဒါန်းပါမည်။</p></div></section>
-<section class="band"><div class="w"><div class="tfacts" id="tfacts"></div><div class="mine" id="mine"></div><div class="tg">
-<div><div class="coach"><div class="glass">ကားရှေ့</div><div class="cab"><span class="dr">ယာဉ်မောင်း</span><span>တက်ရန် တံခါး →</span></div><div id="seats"></div></div>
+<section class="band"><div class="w"><div class="tfacts" id="tfacts"></div><div class="mine" id="mine"></div><div id="coachbox"><div id="buses"></div><p id="busnote">ကားတစ်စီး ပြည့်မှ နောက်တစ်စီးကို ရွေးနိုင်ပါသည်။</p></div><div class="tg">
+<div id="coachwrap"><div class="coach"><div class="glass">ကားရှေ့</div><div class="cab"><span class="dr">ယာဉ်မောင်း</span><span>တက်ရန် တံခါး →</span></div><div id="seats"></div></div>
 <div class="key"><span><i></i>လွတ်</span><span><i class="m"></i>သင်ရွေးထားသည်</span><span><i class="p"></i>ငွေစစ်ဆေးဆဲ</span><span><i class="s"></i>ရောင်းပြီး</span></div></div>
 <div><div class="picked" aria-live="polite" id="picked"></div>
 <form class="f" id="bform" novalidate hidden>
@@ -459,8 +460,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="vc" id="vc"></div></div></dialog>
 
 <script src="events.js"></script>
-<script src="lang.js?7"></script>
-<script src="config.js?7"></script>
+<script src="lang.js?8"></script>
+<script src="config.js?8"></script>
 <script src="qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -624,6 +625,6 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key===
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
 </script>
-<script src="bus.js?7"></script>
+<script src="bus.js?8"></script>
 </body>
 </html>
