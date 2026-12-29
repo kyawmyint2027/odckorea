@@ -294,10 +294,10 @@ const T = {
 "လက်မှတ် မရောင်းသေးပါ။ မကြာမီ ကြေညာပါမည်။":["Tickets are not on sale yet. We will announce it soon.", "아직 판매하지 않습니다. 곧 안내하겠습니다."],
 "သင်ရွေးထားသော ခုံ":["Your seats", "선택한 좌석"],
 "ပေးရန် စုစုပေါင်း":["Total to pay", "총 금액"],
-"ဘတ်စ်ကားပုံထဲမှ လွတ်သောခုံကို နှိပ်ပါ။ တစ်ကြိမ်လျှင် ၆ ခုံအထိ ရွေးနိုင်ပါသည်။":["Tap a free seat on the bus. You can choose up to 6 seats at a time.", "버스 그림에서 빈 좌석을 누르세요. 한 번에 6석까지 선택할 수 있습니다."],
+"ဘတ်စ်ကားပုံထဲမှ လွတ်သောခုံကို နှိပ်ပါ။ တစ်ကြိမ်လျှင် ၂၀ ခုံအထိ ရွေးနိုင်ပါသည်။":["Tap a free seat on the bus. You can choose up to 20 seats at a time.", "버스 그림에서 빈 좌석을 누르세요. 한 번에 20석까지 선택할 수 있습니다."],
 "ဤအကောင့်သို့ ငွေလွှဲပြီး စလစ်ကို ပို့ပါ":["Transfer to this account, then send the slip", "이 계좌로 송금한 뒤 확인증을 보내세요"],
 "စမ်းသပ်ဆဲဖြစ်၍ အကောင့်နံပါတ် မပြသေးပါ။ မည်သည့်ပုံကိုမဆို စလစ်အဖြစ် ထည့်စမ်းနိုင်ပါသည်။":["No account number is shown during the test. You can use any picture as the slip.", "테스트 중이라 계좌번호를 표시하지 않습니다. 아무 사진이나 확인증으로 넣어 보세요."],
-"တစ်ကြိမ်လျှင် ၆ ခုံအထိသာ ရွေးနိုင်ပါသည်။":["You can choose up to 6 seats at a time.", "한 번에 6석까지만 선택할 수 있습니다."],
+"တစ်ကြိမ်လျှင် ၂၀ ခုံအထိသာ ရွေးနိုင်ပါသည်။":["You can choose up to 20 seats at a time.", "한 번에 20석까지만 선택할 수 있습니다."],
 "ငွေလွှဲ စလစ် ရွေးပါ။":["Choose your transfer slip.", "송금 확인증을 선택하세요."],
 "ရွေးထားသော ခုံကို အခြားသူ ယူသွားပါပြီ။ အခြားခုံ ရွေးပါ။":["Someone else has just taken that seat. Please choose another.", "다른 분이 먼저 선택한 좌석입니다. 다른 좌석을 선택하세요."],
 "မပို့နိုင်ပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်ပို့ပါ။ ဖြည့်ထားသည်များ မပျောက်ပါ။":["Could not send. Check your internet and send again. Nothing you entered is lost.", "보내지 못했습니다. 인터넷을 확인하고 다시 보내세요. 입력한 내용은 그대로 있습니다."],
@@ -357,5 +357,10 @@ const T = {
 "ငွေလွှဲရန် အကောင့်ကို 010-7553-6807 သို့ ဆက်သွယ် မေးမြန်းပါ။":["Please contact 010-7553-6807 for the account to transfer to.", "입금 계좌는 010-7553-6807로 문의해 주세요."],
 "ဤလက်မှတ် မရှိတော့ပါ။":["This ticket no longer exists.", "더 이상 없는 승차권입니다."],
 "မဝယ်တော့ပါ":["Cancel", "취소"],
-"ကားခုံ ရွေးသည့်နေရာသို့":["Back to seat map", "좌석 선택으로"]
+"ကားခုံ ရွေးသည့်နေရာသို့":["Back to seat map", "좌석 선택으로"],
+"ဤကားကို ပိတ်ထားပါသည်။ အခြားကား ရွေးပါ။":["This bus is closed. Please choose another.", "닫힌 버스입니다. 다른 버스를 선택하세요."],
+"ပိတ်ထားသည်":["Closed", "닫힘"],
+"ကားနံပါတ်":["Bus plate", "차량 번호"],
+"လက်မှတ်ပုံ အားလုံး သိမ်းရန်":["Save all ticket pictures", "승차권 이미지 모두 저장"],
+"လက်မှတ်ပုံများ ပြင်ဆင်နေပါသည်။ ခဏစောင့်ပါ။":["Preparing the ticket pictures. Please wait.", "승차권 이미지를 준비 중입니다. 잠시만 기다려 주세요."]
 };
