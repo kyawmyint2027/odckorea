@@ -1,0 +1,123 @@
+// ခရီးသွား လက်မှတ်: ခုံရွေး → စလစ်ပို့ → လက်ခံ → QR → ဖုန်းဖြင့် စစ်
+// config.js ၏ SHEET_URL ဗလာဖြစ်နေလျှင် "စမ်းသပ်" စနစ် (ဤ browser ထဲတွင်သာ သိမ်းသည်)
+{
+const TEST=!SHEET_URL,SLOT=30000,e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={},load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return mem[k]??d}},save=(k,v)=>{mem[k]=v;try{localStorage[k]=JSON.stringify(v)}catch{}};
+const rnd=(n,abc='abcdefghijkmnpqrstuvwxyz23456789')=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>abc[b%32]).join('');
+const hmac=async(text,key)=>{const u=s=>new TextEncoder().encode(s),k=await crypto.subtle.importKey('raw',u(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',k,u(text))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const time=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Seoul'});
+$$('[data-test]').forEach(x=>x.hidden=!TEST);
+
+// ---- စမ်းသပ်စနစ် (Google Sheets မချိတ်မီ) ----
+const DEMO={id:'T0',title:'နမူနာ ခရီးစဉ်',when:'2027-02-14 07:00',place:'안산역 (Ansan)',price:50000,seats:45,acc:'',holder:'',max:6,open:true};
+const demo=async(type,d)=>{const L=load('odcDemo',[]),live=L.filter(b=>b.st!=='x'),taken={3:'s',4:'s',11:'s',18:'p',26:'s',27:'s',41:'s'};
+  live.forEach(b=>b.seats.forEach(n=>taken[n]=b.st));const f=L.find(b=>b.id===d.id),dk=(id,n)=>hmac('T0|'+id+'|'+n,'demo'),put=()=>save('odcDemo',L);
+  await new Promise(r=>setTimeout(r,250));
+  if(type==='seats')return{ok:true,trip:DEMO,taken,now:Date.now()};
+  if(type==='book'){const gone=d.seats.filter(n=>taken[n]);if(gone.length)return{ok:false,error:'taken',gone,taken};L.push({id:d.id,key:d.key,seats:d.seats,name:d.name,phone:d.phone,img:d.small,st:'p',used:{},at:Date.now()});put();return{ok:true}}
+  if(type==='ticket'){if(!f||f.key!==d.key)return{ok:false,error:'none'};return{ok:true,now:Date.now(),name:f.name,status:f.st,trip:DEMO,seats:await Promise.all(f.seats.map(async n=>({n,used:f.used[n]||0,k:f.st==='s'?await dk(f.id,n):''})))}}
+  if(type==='enroll')return d.code.trim()==='1234'&&d.name?{ok:true,token:'demo',who:d.name}:{ok:false,error:'code'};
+  if(d.token!=='demo')return{ok:false,error:'phone'};
+  if(type==='list')return{ok:true,total:45,list:live.map(b=>({...b,status:b.st,won:b.seats.length*DEMO.price,seats:b.seats.map(n=>({n,used:b.used[n]||0}))}))};
+  if(type==='approve'){f.st=d.yes?'s':'x';put();return{ok:true}}
+  if(type==='slip')return{ok:true,image:f.img.split(',')[1]};
+  if(type==='board'){f.used[d.seat]=Date.now();put();return{ok:true}}
+  if(type==='check'){const m=d.text.match(/^ODC0\.([a-z0-9]{10,24})\.(\d{1,2})\.([a-z0-9]{1,9})\.([\w-]{16})$/);
+    if(!m||(await hmac(m.slice(1,4).join('.'),await dk(m[1],m[2]))).slice(0,16)!==m[4])return{ok:true,result:'fake'};
+    const b=L.find(x=>x.id===m[1]),S=load('odcSeen',{}),k=m[1]+m[2],out={ok:true,seat:+m[2],name:b?b.name:''},at=b?b.used[m[2]]:S[k];
+    if(at)return{...out,result:'used',at,by:load('odcStaff',{}).who||''};if(Math.abs(Math.floor(Date.now()/SLOT)-parseInt(m[3],36))>1)return{...out,result:'old'};
+    if(b){b.used[m[2]]=Date.now();put()}else{S[k]=Date.now();save('odcSeen',S)}return{...out,result:'ok'}}};
+const api=async(type,d={})=>{if(TEST)return demo(type,d);const c=new AbortController(),tm=setTimeout(()=>c.abort(),60000);
+  try{const{small,...body}=d;return await(await fetch(SHEET_URL,{method:'POST',signal:c.signal,body:JSON.stringify({type,...body})})).json()}finally{clearTimeout(tm)}};
+const err=k=>`<div class="st x"><p>${t(k)}</p></div>`,NET='မချိတ်ဆက်နိုင်ပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်ကြိုးစားပါ။';
+
+// ---- ခုံရွေးခြင်း ----
+let trip=null,taken={},pick=[],pic='',job=null,bid='',bkey='';
+const list=a=>a.map(num).join(', ');
+const drawTrip=()=>{
+  $('#mine').innerHTML=load('odcTickets',[]).slice(-5).reverse().map(b=>`<a href="#ticket-${e(b.id)}-${e(b.key)}"><span>${t('သင့်လက်မှတ်')} – ${t('ခုံ')} ${list(b.seats)}</span><span aria-hidden="true">→</span></a>`).join('');
+  if(!trip)return;
+  $('#tfacts').innerHTML=[t(trip.title),e(trip.when),e(trip.place)].filter(Boolean).map((v,i)=>`<span>${i?v:'<strong>'+(TEST?v:e(trip.title))+'</strong>'}</span>`).join('')+(trip.price?`<span>${t('ခုံတစ်ခု')} <b>${won(trip.price)}</b></span>`:'');
+  let n=1,h='';const seat=()=>{const s=taken[n],on=pick.includes(n),l=t(s==='s'?'ရောင်းပြီး':s?'ငွေစစ်ဆေးဆဲ':on?'သင်ရွေးထားသည်':'လွတ်');return`<button type="button" class="seat ${s||''}" data-n="${n}" aria-pressed="${on}" aria-label="${t('ခုံ')} ${num(n)} – ${l}"${s||!trip.open?' disabled':''}>${n++}</button>`};
+  while(n<=trip.seats){const left=trip.seats-n+1;h+=left===5?`<div class="sr last">${seat()+seat()+seat()+seat()+seat()}</div>`:`<div class="sr">${[0,1,2,3].map(i=>(i===2?'<span></span>':'')+(n<=trip.seats?seat():'<span></span>')).join('')}</div>`}
+  $('#seats').innerHTML=h;
+  $('#picked').innerHTML=!trip.open?`<p>${t('လက်မှတ် မရောင်းသေးပါ။ မကြာမီ ကြေညာပါမည်။')}</p>`:pick.length?`<p>${t('သင်ရွေးထားသော ခုံ')}</p><b>${list(pick)}</b><p>${t('ပေးရန် စုစုပေါင်း')}</p><b>${won(pick.length*trip.price)}</b>`:`<p>${t('ဘတ်စ်ကားပုံထဲမှ လွတ်သောခုံကို နှိပ်ပါ။ တစ်ကြိမ်လျှင် ၆ ခုံအထိ ရွေးနိုင်ပါသည်။')}</p>`;
+  $('#bform').hidden=!pick.length;
+  $('#bank').innerHTML=`<p>${t('ဤအကောင့်သို့ ငွေလွှဲပြီး စလစ်ကို ပို့ပါ')}</p>`+(TEST?`<p><strong>${t('စမ်းသပ်ဆဲဖြစ်၍ အကောင့်နံပါတ် မပြသေးပါ။ မည်သည့်ပုံကိုမဆို စလစ်အဖြစ် ထည့်စမ်းနိုင်ပါသည်။')}</strong></p>`:`<b>${e(trip.acc)}</b><p>${e(trip.holder)}</p>`)};
+$('#seats').onclick=ev=>{const b=ev.target.closest('.seat');if(!b)return;const n=+b.dataset.n;
+  if(pick.includes(n))pick=pick.filter(x=>x!==n);else if(pick.length>=trip.max){toast(t('တစ်ကြိမ်လျှင် ၆ ခုံအထိသာ ရွေးနိုင်ပါသည်။'));return}else pick=[...pick,n].sort((a,b)=>a-b);
+  bid='';drawTrip();$(`.seat[data-n="${n}"]`).focus({preventScroll:true})};
+const getSeats=async()=>{try{const a=await api('seats');if(!a.ok)throw 0;trip=a.trip;taken=a.taken;pick=pick.filter(n=>!taken[n]);drawTrip()}catch{if(!trip)$('#seats').innerHTML=err(NET)}};
+const say=k=>$('#bmsg').textContent=k?t(k):'';
+const noPic=()=>{pic='';$('#bimg').hidden=true;$('#bimg').removeAttribute('src');$('#blab').hidden=false};
+$('#bfile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;say('');const p=job=shrinkPic(f).then(d=>{if(job!==p)return;pic=d;$('#bimg').src=d;$('#bimg').hidden=false;$('#blab').hidden=true},()=>{if(job===p){noPic();ev.target.value='';say('ဤပုံကို ဖွင့်၍မရပါ။ အခြားပုံ (JPG, PNG) ရွေးပါ။')}})};
+$('#bform').addEventListener('input',ev=>ev.target.removeAttribute('aria-invalid'));
+$('#bform').addEventListener('submit',async ev=>{ev.preventDefault();const btn=$('#bsend');if(btn.disabled)return;btn.disabled=true;await job;const v=i=>$(i).value.trim();
+  const bad=[['#bfile',!pic,'ငွေလွှဲ စလစ် ရွေးပါ။'],['#bname',!v('#bname'),'အမည် ဖြည့်ပါ။'],['#bphone',v('#bphone').replace(/\D/g,'').length<7,'ဖုန်းနံပါတ် မှန်အောင် ဖြည့်ပါ။'],['#bmail',v('#bmail')&&!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v('#bmail')),'Email မှန်အောင် ဖြည့်ပါ။'],['#bok',!$('#bok').checked,'သဘောတူကြောင်း အမှန်ခြစ်ပါ။']].find(x=>x[1]);
+  if(bad){btn.disabled=false;say(bad[2]);$(bad[0]).setAttribute('aria-invalid','true');$(bad[0]).focus();return}
+  say('');btn.textContent=t('ပို့နေသည်…');bid=bid||rnd(14);bkey=bkey||rnd(26);const seats=[...pick];
+  try{const small=TEST?await tiny(pic):'';const a=await api('book',{id:bid,key:bkey,seats,name:v('#bname'),phone:v('#bphone'),email:v('#bmail'),website:$('#bweb').value,image:pic.split(',')[1],small});
+    if(a.ok){save('odcTickets',[...load('odcTickets',[]).filter(b=>b.id!==bid),{id:bid,key:bkey,seats}]);const go=`#ticket-${bid}-${bkey}`;pick=[];bid=bkey='';ev.target.reset();noPic();location.hash=go}
+    else if(a.error==='taken'){taken=a.taken;pick=pick.filter(n=>!a.gone.includes(n));bid='';drawTrip();say('ရွေးထားသော ခုံကို အခြားသူ ယူသွားပါပြီ။ အခြားခုံ ရွေးပါ။');toast(t('ရွေးထားသော ခုံကို အခြားသူ ယူသွားပါပြီ။ အခြားခုံ ရွေးပါ။'))}
+    else if(a.error==='closed'){await getSeats()}else throw 0}
+  catch{say('မပို့နိုင်ပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်ပို့ပါ။ ဖြည့်ထားသည်များ မပျောက်ပါ။')}
+  finally{btn.disabled=false;btn.textContent=t('လက်မှတ် ဝယ်ယူမည်')}});
+const tiny=src=>new Promise(ok=>{const i=new Image();i.onload=()=>{const k=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.6))};i.src=src});
+
+// ---- လက်မှတ်: QR သည် စက္ကန့် ၃၀ တိုင်း ပြောင်းသည် ----
+let tk=null,tid='',off=0,last=-1,next=0,busy=false;
+const drawTicket=()=>{const box=$('#tbox');if(!tk){box.innerHTML='';return}if(tk.error){box.innerHTML=err(tk.error==='none'?'ဤလက်မှတ်ကို မတွေ့ပါ။ Link ကို ပြန်စစ်ပါ။':NET);return}
+  const s=tk.status,m={p:['ငွေစစ်ဆေးနေပါသည်','ငွေလက်ခံပြီးသည်နှင့် လက်မှတ်သည် ဤနေရာတွင် အလိုအလျောက် ပေါ်လာပါမည်။ ဤစာမျက်နှာ၏ link ကို သိမ်းထားပါ။'],s:['ငွေလက်ခံပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။','ကားပေါ်တက်ချိန်တွင် ဤစာမျက်နှာကို ဖွင့်ပြပါ။ Screenshot ကို အသုံးပြု၍ မရပါ။'],x:['ငွေလွှဲကို အတည်မပြုနိုင်ပါ','မေးမြန်းလိုပါက 010-7553-6807 သို့ ဆက်သွယ်ပါ။']}[s];
+  box.innerHTML=`<div class="st ${s}"><h2>${t(m[0])}</h2><p>${t('ခုံ')} ${list(tk.seats.map(x=>x.n))} · ${e(tk.name)}</p><p>${t(m[1])}</p>${s!=='x'?`<div class="row" style="margin-top:14px"><button class="b o" type="button" id="tcopy">${t('လက်မှတ် link ကူးယူရန်')}</button></div>`:''}</div>`+
+  (s==='s'?`<div class="tks">${tk.seats.map(x=>`<article class="tk${x.used?' used':''}"><header>${e(t(tk.trip.title))}<br>${e(tk.trip.when)}<br>${e(tk.trip.place)}</header><span class="no">${x.n}</span><p>${t('ခုံနံပါတ်')} · ${e(tk.name)}</p><div class="cut"></div>${x.used?`<p class="done">${t('ကားပေါ်တက်ပြီး')} ${time(x.used)}</p>`:`<div data-q="${x.n}"></div><div class="bar2"><i></i></div><small>${t('QR သည် စက္ကန့် ၃၀ တိုင်း ပြောင်းနေပါသည်')}</small>`}</article>`).join('')}</div>`:'');
+  last=-1;tick()};
+const tick=async()=>{if(cur!=='ticket'||!tk||tk.status!=='s')return;const now=Date.now()+off,slot=Math.floor(now/SLOT);$$('#tbox .bar2 i').forEach(i=>i.style.width=100-(now%SLOT)/SLOT*100+'%');
+  if(slot===last)return;last=slot;const id=tid.split('-')[0],me=tk;for(const x of me.seats){if(x.used)continue;const h=[id,x.n,slot.toString(36)].join('.'),s=await hmac(h,x.k),b=$(`#tbox [data-q="${x.n}"]`);if(tk===me&&b)b.innerHTML=qrSvg(`ODC${TEST?0:1}.${h}.${s.slice(0,16)}`)}};
+const getTicket=async()=>{if(busy)return;busy=true;const me=tid,[id,key]=me.split('-');next=Date.now()+(tk&&tk.status==='s'?30000:TEST?3000:15000);
+  try{const a=await api('ticket',{id,key});if(me===tid){if(a.ok)off=a.now-Date.now();const same=JSON.stringify([a.status,a.seats,a.error])===JSON.stringify(tk&&[tk.status,tk.seats,tk.error]);tk=a.ok||a.error==='none'?a:tk||{error:'net'};if(!same)drawTicket()}}catch{if(!tk&&me===tid){tk={error:'net'};drawTicket()}}
+  busy=false;if(me!==tid)getTicket()};
+$('#tbox').onclick=async ev=>{if(ev.target.id!=='tcopy')return;try{await navigator.clipboard.writeText(location.href);toast(t('ကူးယူပြီးပါပြီ'))}catch{toast(t('ကူးမရပါ။ စာကို ဖိနှိပ်၍ ကူးပါ'))}};
+setInterval(()=>{if(document.hidden)return;tick();if(cur==='ticket'&&tid&&Date.now()>next&&!(tk&&(tk.error==='none'||tk.status==='x')))getTicket()},500);
+
+// ---- တာဝန်ခံ: ခွင့်ပြုထားသော ဖုန်းသာ ----
+let staff=load('odcStaff',null),bk=null,slips={},stream=null,ask='';
+const sapi=async(type,d={})=>{const a=await api(type,{token:staff.token,...d});if(a.error==='phone'){stopCam();staff=null;save('odcStaff',null);drawStaff();toast(t('ဤဖုန်းကို ခွင့်မပြုတော့ပါ။'));throw 0}return a};
+const drawStaff=()=>{$('#enr').hidden=!!staff;$('#desk').hidden=!staff;if(!staff)return;$('#who').textContent=staff.who;if(!bk)return;
+  const sold=bk.list.filter(b=>b.status==='s').flatMap(b=>b.seats),wait=bk.list.filter(b=>b.status==='p');
+  $('#cnt').innerHTML=`<span>${t('ရောင်းပြီး')} ${num(sold.length)}</span><span>${t('ငွေစစ်ဆေးဆဲ')} ${num(wait.flatMap(b=>b.seats).length)}</span><span>${t('ကားပေါ်တက်ပြီး')} ${num(sold.filter(s=>s.used).length)}</span>`;
+  $('#stl').innerHTML=[...wait,...bk.list.filter(b=>b.status==='s')].map(b=>`<div class="bk ${b.status}"><h3>${t('ခုံ')} ${list(b.seats.map(s=>s.n))} · ${e(b.name)}</h3><p><a href="tel:${e(b.phone.replace(/[^\d+]/g,''))}">${e(b.phone)}</a> · ${won(b.won)}</p>`+
+    (b.status==='p'?(slips[b.id]?`<img src="data:image/jpeg;base64,${slips[b.id]}" alt="${t('ငွေလွှဲ စလစ်')}">`:'')+`<div class="row">${slips[b.id]?'':`<button class="b o" data-a="slip" data-id="${e(b.id)}">${t('စလစ် ကြည့်ရန်')}</button>`}<button class="b gr" data-a="yes" data-id="${e(b.id)}">${t(ask==='yes'+b.id?'သေချာပါသည်၊ လက်ခံမည်':'ငွေဝင်ပြီး၊ လက်ခံမည်')}</button><button class="b o" data-a="no" data-id="${e(b.id)}">${t(ask==='no'+b.id?'သေချာပါသည်၊ ပယ်ချမည်':'ပယ်ချမည်')}</button></div>`
+    :`<div class="row">${b.seats.map(s=>s.used?`<span>${t('ခုံ')} ${num(s.n)} – ${t('ကားပေါ်တက်ပြီး')} ${time(s.used)}</span>`:`<button class="b o" data-a="board" data-id="${e(b.id)}" data-s="${s.n}">${ask==='board'+b.id+s.n?t('သေချာပါသည်'):`${t('ခုံ')} ${num(s.n)} ${t('တက်ပြီး မှတ်မည်')}`}</button>`).join('')}</div>`)+'</div>').join('')||`<p>${t('ဝယ်ယူသူ မရှိသေးပါ။')}</p>`};
+const getList=async()=>{if(!staff)return;try{const a=await sapi('list');if(!a.ok)throw 0;bk=a;drawStaff()}catch{if(!bk&&staff)$('#stl').innerHTML=err(NET)}};
+$('#enr').addEventListener('submit',async ev=>{ev.preventDefault();const b=$('#enr button');if(b.disabled)return;b.disabled=true;$('#emsg').textContent='';
+  try{const a=await api('enroll',{code:$('#ecode').value,name:$('#ename').value.trim()});if(a.ok){staff={token:a.token,who:a.who};save('odcStaff',staff);ev.target.reset();drawStaff();getList()}else $('#emsg').textContent=t(a.error==='full'?'ဖုန်းအရေအတွက် ပြည့်နေပါပြီ။':'အမည်နှင့် ကုဒ်ကို ပြန်စစ်ပါ။')}catch{$('#emsg').textContent=t(NET)}b.disabled=false});
+$('#stl').onclick=async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const{a,id,s}=b.dataset;
+  if(a!=='slip'&&ask!==a+id+(s||'')){ask=a+id+(s||'');drawStaff();return}
+  b.disabled=true;ask='';try{const r=await sapi(a==='slip'?'slip':a==='board'?'board':'approve',{id,seat:+s,yes:a==='yes'});if(a==='slip'){if(r.ok)slips[id]=r.image;else toast(t(NET));drawStaff()}else{if(r.ok)toast(t('ပြီးပါပြီ'));await getList()}}catch{toast(t(NET));drawStaff()}};
+// QR ဖတ်စက် (iPhone / Samsung နှစ်မျိုးလုံး)
+const engine=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='jsqr.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const read=(src,w,h,max)=>{const k=Math.min(1,max/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);cx.drawImage(src,0,0,cv.width,cv.height);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r&&r.data};
+const stopCam=()=>{if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;$('#cam').hidden=true};
+let audio;const beep=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?120:[120,80,120,80,240]);const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=ok?1150:240;g.gain.value=.2;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+(ok?.18:.6))}catch{}};
+const RES={ok:['အတည်ပြုပြီးပါပြီ','ဤ QR code လက်မှတ် မှန်ကန်ပါသည်။'],used:['အသုံးပြုပြီးသား လက်မှတ်','ဤလက်မှတ်ဖြင့် ကားပေါ်တက်ပြီးသား ဖြစ်ပါသည်။'],old:['QR သက်တမ်းကုန်နေပါသည်','Screenshot ဖြစ်နိုင်ပါသည်။ လက်မှတ်စာမျက်နှာကို တိုက်ရိုက် ဖွင့်ပြခိုင်းပါ။'],unpaid:['ငွေ လက်မခံရသေးပါ','ဤလက်မှတ်ကို အတည်မပြုရသေးပါ။'],trip:['အခြားခရီးစဉ်၏ လက်မှတ်','ဤခရီးစဉ်အတွက် မဟုတ်ပါ။'],fake:['လက်မှတ် မမှန်ကန်ပါ','ဤ QR code သည် ODC မှ ထုတ်ပေးထားခြင်း မဟုတ်ပါ။'],none:['QR မတွေ့ပါ','QR ကို ရှင်းလင်းစွာ ပြန်ရိုက်ပါ။'],net:['မစစ်ရသေးပါ',NET]};
+let shownRes=null;
+const drawRes=()=>{const r=shownRes,box=$('#res');box.hidden=!r;if(!r)return;const m=RES[r.result]||RES.net;box.className=r.result==='none'||r.result==='net'?'wait':r.result;
+  box.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r.result==='ok'?'M4 13l5 5L20 6':'M6 6l12 12M18 6L6 18'}"/></svg><h2>${t(m[0])}</h2><p>${t(m[1])}</p>${r.seat?`<p class="no">${t('ခုံ')} ${r.seat}</p><p>${e(r.name||'')}</p>`:''}${r.at?`<p>${time(r.at)} · ${e(r.by||'')}</p>`:''}<div class="row" style="margin-top:18px"><button class="b y" type="button" id="again">${t('နောက်တစ်စောင် စစ်ရန်')}</button></div>`};
+const verify=async text=>{stopCam();shownRes=null;let r;try{r=await sapi('check',{text});if(!r.result)throw 0}catch{if(!staff)return;r={result:'net'}}shownRes=r;drawRes();beep(r.result==='ok');$('#res').scrollIntoView({block:'center'});$('#res').focus({preventScroll:true});if(r.result==='ok')getList()};
+const startCam=async()=>{shownRes=null;drawRes();stopCam();try{audio=audio||new(window.AudioContext||webkitAudioContext)();audio.resume()}catch{}
+  try{await engine();const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});if(cur!=='staff'||!staff){st.getTracks().forEach(x=>x.stop());return}stopCam();stream=st;const v=$('#vid');v.srcObject=st;$('#cam').hidden=false;await v.play();$('#cam').scrollIntoView({block:'center'});
+    const loop=()=>{if(stream!==st)return;const c=v.readyState>1&&v.videoWidth&&read(v,v.videoWidth,v.videoHeight,800);if(c)verify(c);else setTimeout(loop,120)};loop()}
+  catch{stopCam();toast(t('ကင်မရာ မပွင့်ပါ။ Chrome / Safari တွင် ဖွင့်ပြီး ကင်မရာကို ခွင့်ပြုပါ။'))}};
+$('#scan').onclick=startCam;$('#res').onclick=ev=>{if(ev.target.id==='again')startCam()};
+$('#shot').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.src=u;let c='';try{await engine();await i.decode();c=read(i,i.naturalWidth,i.naturalHeight,1400)||read(i,i.naturalWidth,i.naturalHeight,700)}catch{}URL.revokeObjectURL(u);if(c)verify(c);else{shownRes={result:'none'};drawRes()}};
+
+// ---- စာမျက်နှာ ပြောင်းခြင်း / ဘာသာစကား ----
+const enter=()=>{if(cur!=='staff')stopCam();if(cur==='trip'){drawTrip();getSeats()}if(cur==='staff'){drawStaff();getList()}
+  if(cur==='ticket'){const id=location.hash.slice(8);if(id!==tid){tid=id;tk=null;drawTicket()}getTicket()}};
+window.busDraw=()=>{drawTrip();if(cur==='ticket')drawTicket();drawStaff();drawRes()};
+addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip')getSeats();if(cur==='staff'&&!stream&&!ask)getList()},TEST?5000:30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();else if(cur==='ticket')getTicket()});
+enter();
+}

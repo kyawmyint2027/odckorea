@@ -327,12 +327,14 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="view" id="contact">
 <style>
 .con>div{border-top:3px solid var(--n);padding-top:18px}.con .num{display:block;font-size:clamp(26px,3vw,36px);line-height:1.6;font-weight:800;text-decoration:none;white-space:nowrap}.con .num.s{font-size:clamp(18px,2vw,23px)}.con .row{margin-top:14px}
+.tgo{display:flex;align-items:center;gap:22px;max-width:680px;padding:20px 26px;border:3px solid var(--n);border-radius:16px;background:var(--yb);text-decoration:none;box-shadow:0 5px 0 var(--n)}.tgo:hover{background:var(--y)}.tgo svg{flex:none}.tgo b{display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.6}@media(max-width:480px){.tgo{padding:16px;gap:14px}.tgo svg{width:66px}}
 </style>
 <section class="yel sc seoul tp"><div class="w top"><h1>ဆက်သွယ်ရန်</h1><p>နံပါတ်ကို နှိပ်လိုက်ရုံဖြင့် ခေါ်နိုင်၊ ကူးယူနိုင်ပါသည်။</p></div></section>
 <section class="band"><div class="w g con">
 <div><h3>ဖုန်းနှင့် Viber</h3><a class="num" href="tel:+821075536807">010-7553-6807</a><p>ဂုဏ်ပြုလွှာ တာဝန်ခံ</p><div class="row"><a class="b" href="tel:+821075536807">ဖုန်းခေါ်ရန်</a><a class="b v" href="viber://chat?number=%2B821075536807">Viber</a><button class="b o" type="button" data-copy="010-7553-6807">ကူးယူရန်</button></div></div>
 <div><h3>Website နှင့် Facebook</h3><a class="num s" href="https://odckorea.org" target="_blank" rel="noopener">odckorea.org</a><a class="num s" href="https://www.facebook.com/JDCKOR" target="_blank" rel="noopener">facebook.com/JDCKOR</a><div class="row"><a class="b" href="https://odckorea.org" target="_blank" rel="noopener">Website ဖွင့်ရန်</a><a class="b o" href="https://m.me/JDCKOR" target="_blank" rel="noopener">Messenger</a></div></div>
 </div></section>
+<section class="band" style="padding-top:0"><div class="w"><a class="tgo" href="#trip"><svg viewBox="0 0 64 44" width="92" height="63" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h47q6 0 7 7l2 12v11H3V10q0-4 2-4z" fill="#ffe06b"/><path d="M8 12h10v9H8zM22 12h10v9H22zM36 12h10v9H36zM50 12h4l2 9h-6z" fill="#fff"/><circle cx="16" cy="36" r="5" fill="#fff"/><circle cx="48" cy="36" r="5" fill="#fff"/></svg><span><b>ခရီးသွား ရန်ပုံငွေ</b>ဘတ်စ်ကား ခုံရွေးပြီး လက်မှတ် ဝယ်ယူရန်</span></a></div></section>
 <section class="navy band sc night" id="donate"><div class="w split"><div><h2>တိုက်ရိုက် လှူဒါန်းရန်</h2><p>လစဉ်မဟုတ်ဘဲ တစ်ကြိမ်တည်း ထောက်ပံ့လိုပါက အောက်ပါ ဘဏ်အကောင့်သို့ လွှဲနိုင်ပါသည်။ မလွှဲမီ အကောင့်အမည်ကို စစ်ပါ- <span style="white-space:nowrap">미얀마 네트워크</span></p></div>
 <div class="tot"><span>우리은행 (Woori Bank)</span><b style="font-size:clamp(25px,3.4vw,42px);white-space:nowrap">1005-204-159474</b><p style="margin-bottom:16px">미얀마 네트워크</p><div class="row"><button class="b" type="button" data-copy="1005-204-159474">အကောင့်နံပါတ် ကူးယူရန်</button><a class="b o" href="#receipt" data-for="ODC">ငွေလွှဲ SS ပို့ရန်</a></div></div></div><div class="w g acc" id="acc"></div></section>
 <section class="band"><div class="w split"><div><h2>ရုံးတည်နေရာ</h2><p>ကိုရီးယား NUG ကိုယ်စားလှယ်ရုံး၊ အင်ချွန်း ဘူဖျောင်းဘူတာအနီး။ တနင်္ဂနွေနေ့တိုင်း မနက် ၁၀ နာရီမှ ညနေ ၅ နာရီ။</p><div class="row" style="margin-top:20px"><a class="b o" href="https://www.google.com/maps/search/?api=1&query=Bupyeong+Station+Incheon" target="_blank" rel="noopener">ဘူဖျောင်းဘူတာ မြေပုံ</a></div></div><img src="img/jackets.jpg" alt="အဖွဲ့ဝင်များ လမ်းဘေးတွင် စုပေါင်းရပ်နေပုံ" loading="lazy"></div></section>
@@ -365,6 +367,77 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div id="rok" role="status" tabindex="-1" hidden><h2 style="font-size:28px">လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။</h2><p>သင့်အမှတ်စဉ်</p><b id="rref"></b><p>မေးမြန်းလိုပါက ဤအမှတ်စဉ်ကို ပြောပါ- <a href="tel:+821075536807">010-7553-6807</a></p><div class="row" style="margin-top:18px"><button class="b o" type="button" id="ragain">နောက်တစ်ခု ပို့ရန်</button></div></div>
 </div></div></section>
 </div>
+<!-- ခရီးသွား ရန်ပုံငွေ: ခုံရွေး၊ လက်မှတ်၊ တာဝန်ခံ -->
+<div class="view" id="trip">
+<style>
+.tbar{background:var(--r);color:#fff;font-weight:700;padding:12px 0}.tbar p{margin:0;color:#fff}
+.tfacts{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:28px;padding:16px 22px;background:var(--yb);border-left:8px solid var(--y);border-radius:0 12px 12px 0;font-size:19px}.tfacts:empty{display:none}.tfacts b{color:var(--r)}
+.tg{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.coach{position:relative;margin:0 14px;padding:0 16px 20px;background:#fff;border:3px solid var(--n);border-radius:54px 54px 22px 22px;box-shadow:0 10px 26px #0a2c4426}
+.coach:before,.coach:after{content:"";position:absolute;top:44px;width:12px;height:42px;background:var(--n);border-radius:5px}.coach:before{left:-15px}.coach:after{right:-15px}
+.glass{height:46px;margin:12px 0 12px;border-radius:38px 38px 10px 10px;background:linear-gradient(#bfe0f0,#e8f5fb);border:2px solid var(--n);display:grid;place-items:center;font-weight:700;font-size:15px}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:0 4px 12px;margin-bottom:14px;border-bottom:3px dashed var(--line);font-size:14px;font-weight:700}.cab span{display:flex;align-items:center;gap:8px}.cab .dr{border:2px solid var(--n);border-right-width:7px;border-radius:6px;padding:4px 10px}
+.sr{display:grid;grid-template-columns:1fr 1fr .62fr 1fr 1fr;gap:8px;margin-bottom:10px}.sr.last{grid-template-columns:repeat(5,1fr)}
+.seat{position:relative;min-width:0;height:50px;padding:7px 0 0;border:2px solid var(--n);border-radius:12px 12px 8px 8px;background:#fff;color:var(--n);font:inherit;font-weight:800;font-size:18px;line-height:1;cursor:pointer;touch-action:manipulation}.seat:before{content:"";position:absolute;left:18%;right:18%;top:4px;height:6px;border-radius:4px;background:currentColor;opacity:.3}
+.seat:hover{background:var(--yb)}.seat[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}.seat:disabled{cursor:not-allowed}.seat.s{background:var(--n);color:#ffffffa8}.seat.p{background:repeating-linear-gradient(135deg,var(--y) 0 6px,#fff3bd 6px 12px)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 14px 0;font-size:15px}.key span{display:flex;align-items:center;gap:8px}.key i{width:26px;height:24px;border:2px solid var(--n);border-radius:6px;background:#fff}.key .m{background:var(--r);border-color:var(--r)}.key .s{background:var(--n)}.key .p{background:repeating-linear-gradient(135deg,var(--y) 0 5px,#fff3bd 5px 10px)}
+.picked{border-top:6px solid var(--y);background:var(--soft);border-radius:0 0 12px 12px;padding:20px 24px;margin-bottom:24px}.picked b{display:block;font-size:30px;line-height:1.6;font-weight:800}.picked b+b{color:var(--r)}
+.bank{border:2px solid var(--n);border-radius:12px;padding:16px 20px;margin:0}.bank b{display:block;font-size:22px;overflow-wrap:anywhere}
+.mine{display:grid;gap:10px;margin-bottom:28px}.mine a{display:flex;justify-content:space-between;gap:14px;padding:12px 18px;border:2px solid var(--n);border-radius:10px;font-weight:700;text-decoration:none}.mine:empty{display:none}
+#bmsg{font-weight:700;color:var(--r)}#bmsg:empty{display:none}#bsend[disabled]{opacity:.6}#bimg{max-height:300px;width:auto}#trip [hidden],#staff [hidden],#ticket [hidden]{display:none!important}#trip .f small{font-size:15px;font-weight:400;line-height:1.7}#trip .f [aria-invalid=true]{border-color:var(--r)}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}.coach{max-width:410px;width:calc(100% - 28px);margin-inline:auto}.key{max-width:410px}}
+</style>
+<div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
+<section class="yel sc seoul"><div class="w top"><h1>ခရီးသွား ရန်ပုံငွေ</h1><p>ခုံကို နှိပ်၍ ရွေးပါ။ လက်မှတ်ရောင်းရငွေကို တော်လှန်ရေး ရန်ပုံငွေအဖြစ် လှူဒါန်းပါမည်။</p></div></section>
+<section class="band"><div class="w"><div class="tfacts" id="tfacts"></div><div class="mine" id="mine"></div><div class="tg">
+<div><div class="coach"><div class="glass">ကားရှေ့</div><div class="cab"><span class="dr">ယာဉ်မောင်း</span><span>တက်ရန် တံခါး →</span></div><div id="seats"></div></div>
+<div class="key"><span><i></i>လွတ်</span><span><i class="m"></i>သင်ရွေးထားသည်</span><span><i class="p"></i>ငွေစစ်ဆေးဆဲ</span><span><i class="s"></i>ရောင်းပြီး</span></div></div>
+<div><div class="picked" aria-live="polite" id="picked"></div>
+<form class="f" id="bform" novalidate hidden>
+<div class="bank" id="bank"></div>
+<div><label class="up" for="bfile"><img id="bimg" alt="" hidden><span id="blab">ငွေလွှဲ စလစ် ရွေးရန်</span><small>ဖုန်းထဲက ပုံကို ရွေးပါ။ လက်ကျန်ငွေကို ဖုံးထားနိုင်ပါသည်။</small><input id="bfile" type="file" accept="image/*"></label></div>
+<label>အမည်<input id="bname" autocomplete="name" maxlength="100"></label>
+<label>ဖုန်းနံပါတ်<input id="bphone" type="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="30"></label>
+<label>Email<input id="bmail" type="email" autocomplete="email" maxlength="120"><small>ဖြည့်ထားလျှင် ငွေလက်ခံပြီးသည်နှင့် လက်မှတ်ကို အလိုအလျောက် ပို့ပေးပါမည်။</small></label>
+<div class="hp" aria-hidden="true"><input id="bweb" tabindex="-1" autocomplete="off"></div>
+<label class="ck"><input id="bok" type="checkbox"><span>ဤအချက်အလက်များကို လက်မှတ် စစ်ဆေးရန်အတွက် ODC က သိမ်းဆည်း၊ အသုံးပြုခြင်းကို သဘောတူပါသည်။</span></label>
+<p id="bmsg" role="alert"></p>
+<div class="row"><button class="b" id="bsend">လက်မှတ် ဝယ်ယူမည်</button></div>
+</form></div></div>
+<p style="margin-top:44px"><a href="#staff">တာဝန်ခံများ ဝင်ရန်</a></p></div></section>
+</div>
+
+<div class="view" id="ticket">
+<style>
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px;margin-top:24px}
+.tk{position:relative;background:#fff;border:2px solid var(--n);border-radius:18px;overflow:hidden;text-align:center;max-width:420px}.tk header{all:unset;display:block;background:var(--n);color:#fff;padding:14px 18px;font-weight:700}.tk .no{display:block;letter-spacing:0;font-size:64px;line-height:1.15;font-weight:800;color:var(--r);margin-top:12px}
+.tk .cut{border-top:3px dashed var(--line);margin:14px 18px}.tk .qr{display:block;width:min(270px,84%);margin:0 auto}.tk p{padding:0 18px;margin:4px 0}.tk .bar2{height:8px;margin:10px 32px 6px;border-radius:4px;background:var(--line);overflow:hidden}.tk .bar2 i{display:block;height:100%;background:var(--r)}.tk small{display:block;padding:0 18px 18px;font-size:15px;line-height:1.7}
+.tk.used .qr{display:none}.tk .done{font-size:23px;font-weight:800;color:#0b6b3a;padding:34px 18px}
+.st{border-left:8px solid var(--y);background:var(--soft);padding:18px 22px;border-radius:0 12px 12px 0}.st.s{border-color:#0b6b3a}.st.x{border-color:var(--r)}
+</style>
+<div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
+<section class="yel"><div class="w top"><h1>သင့်လက်မှတ်</h1></div></section>
+<section class="band"><div class="w" id="tbox"></div></section>
+</div>
+
+<div class="view" id="staff">
+<style>
+.pan{max-width:680px}.cam{position:relative;background:#04131f;border-radius:16px;overflow:hidden;aspect-ratio:1;max-width:460px;margin-top:18px}.cam video{width:100%;height:100%;object-fit:cover}.cam:after{content:"";position:absolute;inset:17%;border:5px solid var(--y);border-radius:18px;pointer-events:none}
+#res{padding:26px;border-radius:16px;color:#fff;margin-top:18px;max-width:460px;background:var(--r)}#res h2{font-size:28px;color:#fff;margin:6px 0}#res p{color:#fff}#res .no{font-size:62px;font-weight:800;line-height:1.2}#res svg{width:74px;height:74px}#res.ok{background:#0b6b3a}#res.used,#res.old,#res.wait{background:#8a4b00}
+#stl{display:grid;gap:14px;margin-top:20px}.bk{border:2px solid var(--line);border-left:8px solid var(--y);border-radius:12px;padding:16px 20px;display:grid;gap:10px}.bk.s{border-left-color:#0b6b3a}.bk h3{margin:0}.bk p{margin:0}.bk .b{min-height:46px;padding:4px 18px;font-size:16px}.bk img{max-width:min(100%,340px);border-radius:8px}.cnt{display:flex;flex-wrap:wrap;gap:8px 30px;font-weight:700;margin-top:34px}.b.gr{background:#0b6b3a;border-color:#0b6b3a}
+#emsg{font-weight:700;color:var(--r)}#emsg:empty{display:none}
+</style>
+<div class="tbar" data-test hidden><div class="w"><p>စမ်းသပ်ဆဲ ဖြစ်ပါသည်။ ငွေ အမှန်တကယ် မလွှဲပါနှင့်။</p></div></div>
+<section class="yel"><div class="w top"><h1>လက်မှတ် စစ်ဆေးရန်</h1><p>ခွင့်ပြုထားသော တာဝန်ခံဖုန်းများဖြင့်သာ စစ်နိုင်ပါသည်။</p></div></section>
+<section class="band"><div class="w">
+<form class="f pan" id="enr" novalidate hidden><h2>ဤဖုန်းကို ခွင့်မပြုရသေးပါ</h2><p>Google Sheets ရှိ “ODC လက်မှတ်” menu မှ ထုတ်ပေးသော တစ်ခါသုံးကုဒ်ကို ထည့်ပါ။</p><p data-test hidden>စမ်းသပ်ရန် ကုဒ်- <b>1234</b></p>
+<label>စစ်ဆေးသူ အမည်<input id="ename" maxlength="40" autocomplete="name"></label><label>ကုဒ်<input id="ecode" maxlength="20" autocomplete="off" autocapitalize="characters"></label><p id="emsg" role="alert"></p><div class="row"><button class="b">ဤဖုန်းကို ဖွင့်ရန်</button></div></form>
+<div id="desk" hidden><p>စစ်ဆေးသူ- <b id="who"></b></p>
+<div class="row"><button class="b" type="button" id="scan">QR စစ်ရန်</button><label class="b o" for="shot" style="position:relative">QR ပုံဖြင့် စစ်ရန်<input id="shot" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
+<div class="cam" id="cam" hidden><video id="vid" playsinline muted></video></div><div id="res" role="alert" tabindex="-1" hidden></div>
+<div class="cnt" id="cnt"></div><div id="stl"></div></div>
+</div></section>
+</div>
 </main>
 
 <style>
@@ -388,8 +461,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <script src="events.js"></script>
 <script src="lang.js"></script>
 <script src="config.js"></script>
+<script src="qr.js"></script>
 <script>
-{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const my=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]);
 const star='<svg viewBox="0 0 24 24" STY><path d="M12 1.5l3.1 7 7.6.7-5.7 5 1.7 7.500L12 17.800l-6.700 3.900 1.700-7.500-5.700-5 7.600-.7z"/></svg>';
@@ -446,7 +519,7 @@ const setLang=l=>{lang=l;try{localStorage.odcLang=l}catch{}
   nodes.forEach(([n,o])=>{const k=o.trim();n.data=o.replace(k,()=>t(k))});
   attrs.forEach(([e,a,o])=>e.setAttribute(a,t(o)));
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  drawEvents();drawAlbum();if(shown)drawEvent(shown);drawChips();calc();msg()};
+  drawEvents();drawAlbum();if(shown)drawEvent(shown);drawChips();calc();msg();if(window.busDraw)busDraw()};
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 const views=$$('.view'),old={request_form:'join',congratulation:'events',gallery:'album',nug_recommendation:'milestones',certificate_honor:'certificate'};
@@ -464,11 +537,11 @@ addEventListener('scroll',()=>{if(cur==='events')listY=scrollY;if(cur==='album')
 const show=first=>{
   const from=cur,keep=listY,ka=albY;if(dlg.open)dlg.close();
   let id=location.hash.slice(1)||old[location.pathname.split('/').pop()]||'home';
-  id=old[id]||id;const ev=EVENTS.find(e=>'e'+e.id===id);if(ev)drawEvent(ev);
+  if(id.startsWith('ticket-'))id='ticket';id=old[id]||id;const ev=EVENTS.find(e=>'e'+e.id===id);if(ev)drawEvent(ev);
   let t=document.getElementById(ev?'event-page':id),v=t&&t.closest('.view');
   if(!v){v=$('#home');t=v}
   views.forEach(x=>x.hidden=x!==v);
-  $$('#menu a').forEach(a=>a.getAttribute('href')==='#'+(ev?'events':v.id==='receipt'?'contact':v.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $$('#menu a').forEach(a=>a.getAttribute('href')==='#'+(ev?'events':['receipt','trip','ticket','staff'].includes(v.id)?'contact':v.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   close();
   cur=v.id;
   if(from==='event-page'&&cur==='events'){scrollTo(0,keep);return}if(from==='event-page'&&cur==='album'){scrollTo(0,ka);return}
@@ -515,6 +588,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
 const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);no()};
   i.onload=()=>{const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};i.src=u});
+window.shrinkPic=shrink;
 const reset=()=>{pic='';$('#rimg').hidden=true;$('#rimg').removeAttribute('src');$('#rlab').hidden=false};
 $('#rfile').onchange=e=>{const f=e.target.files[0];if(!f)return;say('');
   const p=job=shrink(f).then(d=>{if(job!==p)return;pic=d;$('#rimg').src=d;$('#rimg').hidden=false;$('#rlab').hidden=true;$('#rfile').removeAttribute('aria-invalid')},()=>{if(job===p){reset();e.target.value='';say('ဤပုံကို ဖွင့်၍မရပါ။ အခြားပုံ (JPG, PNG) ရွေးပါ။')}})};
@@ -549,7 +623,7 @@ $('#vc').onclick=e=>{if(e.target.closest('a'))dlg.close()};
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key==='ArrowRight')flip(at+1)});
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
-}
 </script>
+<script src="bus.js"></script>
 </body>
 </html>
