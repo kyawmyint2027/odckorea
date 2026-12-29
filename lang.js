@@ -340,6 +340,7 @@ const T = {
 "လက်မှတ်ပုံကို ဖုန်းထဲ သိမ်းထားပြီး ကားပေါ်တက်ချိန်တွင် ပြပါ။ QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။ ပုံကို အခြားသူအား မပေးပါနှင့်။":["Save the ticket picture to your phone and show it when you board. Each QR code works only once. Do not give the picture to anyone else.", "승차권 이미지를 휴대폰에 저장해 두고 탑승할 때 보여 주세요. QR 코드는 한 번만 사용할 수 있습니다. 이미지를 다른 사람에게 주지 마세요."],
 "လက်မှတ်ပုံ ဖုန်းထဲ သိမ်းရန်":["Save ticket picture", "승차권 이미지 저장"],
 "ခလုတ် မရပါက ပုံကို ဖိထားပြီး သိမ်းပါ။":["If the button does not work, press and hold the picture to save it.", "버튼이 안 되면 이미지를 길게 눌러 저장하세요."],
-"QR တစ်ခုကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်":["Each QR code works only once", "QR 코드는 한 번만 사용할 수 있습니다"],
-"လက်မှတ်ပုံကို သိမ်းနေပါသည်":["Saving the ticket picture", "승차권 이미지를 저장하고 있습니다"]
+"လက်မှတ်ပုံကို သိမ်းနေပါသည်":["Saving the ticket picture", "승차권 이미지를 저장하고 있습니다"],
+"ဒီခုံလေးတစ်ခုံက တော်လှန်ရေးအတွက် ခွန်အားတစ်ခုပါ။":["Your seat gives strength to the revolution.", "당신의 한 자리가 혁명의 힘이 됩니다."],
+"ခရီးအတူ လျှောက်ပေးတဲ့အတွက် ရင်ထဲကနေ ကျေးဇူးတင်ပါတယ်။":["Thank you from our hearts for walking this road with us.", "이 길을 함께 걸어 주셔서 진심으로 감사합니다."]
 };
