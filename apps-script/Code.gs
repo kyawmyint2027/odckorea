@@ -217,7 +217,7 @@ function newPhone() {
 }
 
 function trip_(d) {
-  const open = { seats: seats_, book: book_, ticket: ticket_, enroll: enroll_ };
+  const open = { seats: seats_, book: book_, ticket: ticket_, enroll: enroll_, visit: visit_ };
   const scan = { me: () => ({}), list: counts_, check: check_ };   // QR စစ်ရန်သာ: ဝယ်သူစာရင်း၊ ဖုန်း၊ စလစ် မမြင်ရ
   const full = { me: () => ({}), list: list_, approve: approve_, slip: slip_, check: check_, board: board_ };
   try {
@@ -413,3 +413,16 @@ function b64_(bytes) { return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/
 function hmac_(text, key) { return b64_(Utilities.computeHmacSha256Signature(text, key)); }
 function hash_(v) { return b64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v)); }
 function seatKey_(r) { return hmac_(r.trip + '|' + r.id + '|' + r.seat, secret_()); }
+
+
+/* ===================== ဝင်ကြည့်သူ အရေအတွက် (website ထိပ်ရှိ မျက်လုံးပုံ) =====================
+ * စုစုပေါင်းနှင့် ယနေ့ အရေအတွက်သာ သိမ်းသည်။ Sheet ထဲ မမှတ်ပါ၊ မည်သူဝင်ကြည့်သည်ကိုလည်း မမှတ်ပါ။
+ */
+function visit_(d) {
+  const p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), lock = LockService.getScriptLock();
+  const read = () => { const v = JSON.parse(p.getProperty('visits') || '{"total":0}'); return { total: v.total, today: v.day === day ? v.today : 0, day: day }; };
+  if (d.fresh === true && lock.tryLock(8000)) {
+    try { const v = read(); v.total++; v.today++; p.setProperty('visits', JSON.stringify(v)); } finally { lock.releaseLock(); }
+  }
+  const v = read(); return { ok: true, total: v.total, today: v.today };
+}
