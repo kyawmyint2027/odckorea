@@ -152,8 +152,16 @@ $('#shot').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(
 // ---- စာမျက်နှာ ပြောင်းခြင်း / ဘာသာစကား ----
 const enter=()=>{if(cur!=='staff')stopCam();if(cur==='trip'){drawTrip();getSeats();checkMine()}if(cur==='contact'){$('#tgo').hidden=!load('odcSale',false);getSeats()}if(cur==='staff'){drawStaff();getList()}
   if(cur==='ticket'){const id=location.hash.slice(8);if(id!==tid){tid=id;tk=null;drawTicket()}getTicket()}};
-window.busDraw=()=>{drawTrip();if(cur==='ticket')drawTicket();drawStaff();drawRes()};
+window.busDraw=()=>{drawTrip();if(cur==='ticket')drawTicket();drawStaff();drawRes();drawEye()};
 addEventListener('hashchange',enter);setInterval(()=>{if(document.hidden)return;if(cur==='trip'||cur==='contact')getSeats();if(cur==='trip'&&Date.now()-checked>(TEST?4000:60000))checkMine();if(cur==='staff'&&!ask)getList()},TEST?5000:30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(cur==='ticket')getTicket();if(stream&&stream.getTracks().some(x=>x.readyState==='ended'))startCam()});
 enter();
+
+// ---- ဝင်ကြည့်သူ အရေအတွက် (မျက်လုံးပုံ): အရေအတွက်သာ၊ မည်သူဟု မမှတ်ပါ။ တစ်ယောက်ကို မိနစ် ၃၀ လျှင် တစ်ကြိမ် ရေတွက်သည် ----
+const fmt=n=>num(Number(n).toLocaleString('en-US'));
+const drawEye=()=>{const v=load('odcEye',null);if(!v)return;$('#eyeall').textContent=fmt(v.total);$('#eyeday').textContent=v.today?`${t('ယနေ့')} ${fmt(v.today)}`:''};
+const visit=async()=>{const old=load('odcSeenAt',0),fresh=Date.now()-old>1800000;if(fresh)save('odcSeenAt',Date.now());
+  if(TEST){const v=load('odcEye',{total:0,today:0});if(fresh){v.total++;v.today++}save('odcEye',v);drawEye();return}
+  try{const a=await api('visit',{fresh});if(!a.ok)throw 0;save('odcEye',{total:a.total,today:a.today});drawEye()}catch{if(fresh)save('odcSeenAt',old)}};
+drawEye();visit();
 }
