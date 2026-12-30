@@ -158,8 +158,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(c
 enter();
 
 // ---- ဝင်ကြည့်သူ အရေအတွက် (မျက်လုံးပုံ): အရေအတွက်သာ၊ မည်သူဟု မမှတ်ပါ။ တစ်ယောက်ကို မိနစ် ၃၀ လျှင် တစ်ကြိမ် ရေတွက်သည် ----
-const fmt=n=>num(Number(n).toLocaleString('en-US'));
-const drawEye=()=>{const v=load('odcEye',null);if(!v)return;$('#eyeall').textContent=fmt(v.total)};
+const drawEye=()=>{const v=load('odcEye',null);if(!v)return;$('#eyeall').textContent=Number(v.total).toLocaleString('en-US');$('#eye').hidden=false};
 const visit=async()=>{const old=load('odcSeenAt',0),fresh=Date.now()-old>1800000;if(fresh)save('odcSeenAt',Date.now());
   if(TEST){const v=load('odcEye',{total:0,today:0});if(fresh){v.total++;v.today++}save('odcEye',v);drawEye();return}
   try{const a=await api('visit',{fresh});if(!a.ok)throw 0;save('odcEye',{total:a.total,today:a.today});drawEye()}catch{if(fresh)save('odcSeenAt',old)}};
