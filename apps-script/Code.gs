@@ -96,7 +96,7 @@ const FULL = 'ငွေလက်ခံ + QR စစ်', SCAN = 'QR စစ်ရ�
 const MAX_PHONES = 900, MAX_SEATS = 20;
 const WAIT = 'စစ်ဆေးဆဲ', PAID = 'လက်ခံပြီး', NO = 'ပယ်ချ';
 const T_HEAD = ['ရက်စွဲ အချိန်', 'လက်မှတ်အမှတ်', 'ကား-ခုံ', 'အမည်', 'ဖုန်းနံပါတ်', 'Email', 'ငွေ (₩)', 'ငွေလွှဲ စလစ်', 'အခြေအနေ', 'QR စစ်ဆေးမှု', 'ကားပေါ်တက်ချိန်', 'စစ်ပေးသူ', 'လက်မှတ် ပို့ပြီးချိန်', 'ခရီးစဉ်အမှတ်', 'လျှို့ဝှက်ကုဒ် (မပြရ)'];
-const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ် = website တွင် ခလုတ်ပေါ်၊ ဖြုတ် = ပျောက်)', false], ['Website လိပ်စာ', 'https://kyawmyint2027.github.io/odckorea/'], ['ကား အရေအတွက် (၁ မှ ၉)', 5]];
+const TRIP_ROWS = [['ခရီးစဉ်အမှတ် (ခရီးအသစ်တိုင်း ပြောင်းပါ)', 'T1'], ['ခေါင်းစဉ်', ''], ['ထွက်မည့် ရက်နှင့် အချိန်', ''], ['ထွက်မည့် နေရာ', ''], ['ခုံတစ်ခု ဈေး (₩)', ''], ['ခုံ အရေအတွက်', 45], ['ငွေလွှဲရန် ဘဏ်နှင့် အကောင့်နံပါတ်', ''], ['အကောင့်အမည်', ''], ['ရောင်းမည် (အမှန်ခြစ် = website တွင် ခလုတ်ပေါ်၊ ဖြုတ် = ပျောက်)', false], ['Website လိပ်စာ', 'https://odckorea.org/'], ['ကား အရေအတွက် (၁ မှ ၉)', 5]];
 const BUS_ROW = 13;   // ၁၃ = အလိုအလျောက်၊ ၁၄ မှစ၍ ကား ၁၊ ၂၊ ၃ …
 
 function onOpen() {
@@ -216,8 +216,21 @@ function newPhone() {
   ui.alert('ဖုန်းထည့်ရန် ကုဒ်', code + '\n\nWebsite → ဆက်သွယ်ရန် → ခရီးသွား ရန်ပုံငွေ → တာဝန်ခံများ ဝင်ရန် တွင် ဤကုဒ်ကို ထည့်ပါ။\nမိနစ် ၃၀ အတွင်း ဖုန်းတစ်လုံးသာ သုံးနိုင်သည်။\nနောက်တစ်ယောက်အတွက် menu ကို ထပ်နှိပ်ပြီး ကုဒ်အသစ် ထုတ်ပါ။\n\nဖုန်းဝင်ပြီးလျှင် "' + PHONE_TAB + '" tab ၏ "ခွင့်ပြုချက်" တွင် ရွေးပါ။ မရွေးလျှင် "' + SCAN + '" ဖြစ်သည်။', ui.ButtonSet.OK);
 }
 
+// ODC ကျေးဇူးတင်လွှာ: "ဂုဏ်ပြုလွှာ ပို့ပြီး" ကို အမှန်ခြစ်ထားမှ၊ အမှတ်စဉ်နှင့် ဖုန်းနံပါတ် ကိုက်မှ နာမည်ကို ပေးသည်
+function thanks_(d) {
+  const ref = clean_(d.ref, 20), tail = v => String(v == null ? '' : v).replace(/\D/g, '').replace(/^(00)?82/, '').replace(/^0+/, ''), phone = tail(clean_(d.phone, 30));
+  if (!/^\d{6}-\d{3,}$/.test(ref) || phone.length < 6) return { ok: false, error: 'none' };
+  const cache = CacheService.getScriptCache(), key = 'thx:' + ref, bad = Number(cache.get(key) || 0);
+  if (bad >= 10) return { ok: false, error: 'many' };   // ဖုန်းနံပါတ်ကို ခန့်မှန်း စမ်းခြင်းမှ ကာကွယ်ရန်
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME), n = s.getLastRow() - 1;
+  const r = n > 0 && s.getRange(2, 1, n, 11).getValues().find(x => String(x[1]).trim() === ref && tail(x[3]) === phone);
+  if (!r) { cache.put(key, String(bad + 1), 3600); return { ok: false, error: 'none' }; }
+  if (r[8] !== true) return { ok: true, ready: false };
+  return { ok: true, ready: true, name: String(r[5] || r[2]).trim(), purpose: r[10] === 'PVC' ? 'PVC' : 'ODC', date: '20' + ref.slice(0, 2) + '-' + ref.slice(2, 4) + '-' + ref.slice(4, 6) };
+}
+
 function trip_(d) {
-  const open = { seats: seats_, book: book_, ticket: ticket_, enroll: enroll_, visit: visit_ };
+  const open = { seats: seats_, book: book_, ticket: ticket_, enroll: enroll_, visit: visit_, thanks: thanks_ };
   const scan = { me: () => ({}), list: counts_, check: check_ };   // QR စစ်ရန်သာ: ဝယ်သူစာရင်း၊ ဖုန်း၊ စလစ် မမြင်ရ
   const full = { me: () => ({}), list: list_, approve: approve_, slip: slip_, check: check_, board: board_ };
   try {
