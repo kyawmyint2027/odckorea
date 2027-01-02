@@ -1,3 +1,5 @@
 # အလှူရှင်စာရင်း ပုံများကို ရှာဖွေရေးစနစ်များတွင် မပေါ်စေရန်
 User-agent: *
 Disallow: /img/s/
+
+Sitemap: https://odckorea.org/sitemap.xml
