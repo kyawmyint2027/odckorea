@@ -32,7 +32,7 @@ $('#accounts').addEventListener('click',e=>{const d=(e.target.closest('button')|
 const detail=a=>{open=a;const src=i=>`img/s/${a.id}-${i+1}.webp`;
   $('#sp').innerHTML=`<a class="back" href="#accounts">← ${t('ငွေစာရင်းများသို့ ပြန်ထွက်ရန်')}</a><h1>${name(a)}</h1><p class="sm">${a.a?`<b>${won(a.a)}</b>`:''}<span>${t('တင်ခဲ့သည့်ရက်')} – ${date(a.d)}</span><span>${pages(a.n)}</span></p>
 <div class="pg">${Array.from({length:a.n},(_,i)=>`<button type="button" data-p="${i}" aria-label="${pages(i+1)}"><img src="${src(i)}" alt="${name(a)} – ${num(i+1)}" loading="lazy"><span>${num(i+1)} / ${num(a.n)}</span></button>`).join('')}</div>
-<div class="row" style="margin-top:30px"><a class="b o" href="#accounts">← ${t('ငွေစာရင်းများသို့ ပြန်ထွက်ရန်')}</a></div>`};
+<div style="margin-top:30px"><a class="back" href="#accounts">← ${t('ငွေစာရင်းများသို့ ပြန်ထွက်ရန်')}</a></div>`};
 $('#sp').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)view(Array.from({length:open.n},(_,i)=>({src:`img/s/${open.id}-${i+1}.webp`,alt:name(open)+' – '+num(i+1),cap:`<b>${name(open)}</b>`})),+b.dataset.p)});
 window.filesOpen=id=>{const a=REPORTS.find(x=>'s'+x.id===id);if(a)detail(a);return !!a};
 window.filesDraw=()=>{honors();accounts();if(open)detail(open)};
