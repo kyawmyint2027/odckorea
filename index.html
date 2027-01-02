@@ -55,6 +55,7 @@ html:not([lang=my]) body{line-height:1.65}html:not([lang=my]) h1,html:not([lang=
 <style>
 .eye{display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}.eye[hidden]{display:none}.eye svg{flex:none}@media(max-width:560px){.eye{flex-direction:column;gap:0;font-size:13px}.eye svg{width:20px;height:17px}}
 header{position:sticky;top:0;z-index:20;background:var(--yb);border-bottom:2px solid var(--n);transition:transform .32s cubic-bezier(.3,.7,.3,1)}header.gone{transform:translateY(-102%)}header.gone~* .yrs{top:0}
+.bkb{position:sticky;top:78px;z-index:15;background:var(--yb);border-bottom:1px solid #0a2c4433;transition:top .32s cubic-bezier(.3,.7,.3,1)}.bkb .w{padding-block:8px}.bkb[hidden]{display:none}header.gone~.bkb{top:0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .bar>a img{width:180px;height:auto}.end{display:flex;align-items:center;gap:18px}.lang{flex:none;display:flex;border:2px solid var(--n);border-radius:8px;overflow:hidden}.lang button{font:inherit;font-size:14px;font-weight:700;line-height:1.5;min-height:42px;min-width:44px;padding:4px 9px;border:0;background:transparent;color:var(--n);cursor:pointer;white-space:nowrap}.lang button+button{border-left:1px solid #0a2c4455}.lang button[aria-pressed=true]{background:var(--n);color:#fff}
 .menu{display:flex;align-items:center;gap:6px 14px;font-size:16px;font-weight:700}
@@ -72,6 +73,7 @@ header{position:sticky;top:0;z-index:20;background:var(--yb);border-bottom:2px s
 <div class="end"><span class="eye" id="eye" hidden role="img" aria-label="ဝင်ကြည့်သူ" title="ဝင်ကြည့်သူ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 12S5.5 4.8 12 4.8 22.5 12 22.5 12 18.5 19.2 12 19.2 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg><span id="eyeall"></span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="my" lang="my">မြန်မာ</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ko" lang="ko">한국어</button></div>
 <button class="b o" id="mb" type="button" aria-expanded="false" aria-controls="menu"><svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg><span>Menu</span></button></div>
 </div></header>
+<div class="bkb" id="bk" hidden><div class="w"><a class="back" href="#home"></a></div></div>
 
 <main>
 <!-- ပင်မစာမျက်နှာ -->
@@ -312,8 +314,8 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 <!-- လှုပ်ရှားမှု အမျိုးအစားတစ်ခုချင်း -->
 <div class="view" id="act-page">
 <style>.af.ca{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}.ca img{width:104px;object-position:50% 30%}.ca b{font-size:clamp(18px,1.6vw,22px);line-height:1.6}@media(max-width:1000px){.af.ca{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.af.ca{grid-template-columns:minmax(0,1fr)}}
-.go{display:inline-block;margin-top:6px;font-size:15px;color:var(--r);text-decoration:underline;text-underline-offset:4px}.ph{font-size:clamp(22px,2.3vw,30px);margin:44px 0 16px}#actl{padding-top:30px}</style>
-<section class="yel"><div class="w top"><a class="back" href="#milestones">← လှုပ်ရှားမှုများသို့ ပြန်ထွက်ရန်</a><h1 id="acth"></h1><p id="actp"></p></div></section>
+.go{display:inline-block;margin-top:6px;font-size:15px;color:var(--r);text-decoration:underline;text-underline-offset:4px}.oph{font-size:clamp(22px,2.3vw,30px);margin:44px 0 16px}#actl{padding-top:30px}</style>
+<section class="yel"><div class="w top"><h1 id="acth"></h1><p id="actp"></p></div></section>
 <div class="w lst"><div class="ch" id="acty" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div><div id="actl"></div></div>
 </div>
 
@@ -328,13 +330,13 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;padding:0;mar
 .sm{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}.sm b{font-size:24px;color:var(--r);line-height:1.4}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:24px;align-items:start}.pg button{display:block;padding:0;border:1px solid #0a2c4433;border-radius:8px;overflow:hidden;background:#fff;color:inherit;font:inherit;font-size:14px;cursor:zoom-in}.pg img{display:block;width:100%;height:auto;min-height:120px}.pg span{display:block;padding:4px}
 @media(max-width:820px){.af{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.af img{width:92px;height:72px}.ch{gap:8px}.ch button{padding:2px 13px;font-size:15px}}
-a.back{display:inline-flex;align-items:center;min-height:52px;padding:6px 24px;margin-bottom:18px;border:2px solid var(--r);border-radius:10px;background:var(--r);color:#fff;font-size:18px;font-weight:700;line-height:1.6;text-decoration:none;box-shadow:0 3px 10px #0a2c4440}a.back:hover{background:var(--n);border-color:var(--n);color:#fff}@media(max-width:560px){a.back{padding:6px 14px;font-size:16px;gap:6px}}
+a.back{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;margin:0;border:2px solid var(--r);border-radius:10px;background:var(--r);color:#fff;font-size:18px;font-weight:700;line-height:1.6;text-decoration:none;box-shadow:0 3px 10px #0a2c4440}a.back:hover{background:var(--n);border-color:var(--n);color:#fff}@media(max-width:560px){a.back{padding:6px 14px;font-size:16px;gap:6px}}
 </style>
-<section class="yel"><div class="w top"><a class="back" href="#album">← ဓာတ်ပုံအယ်လ်ဘမ်သို့ ပြန်ထွက်ရန်</a><h1>ဂုဏ်ပြုလွှာများ</h1><p>စစ်အာဏာသိမ်းမှု ဆန့်ကျင်ရေး ကော်မတီ (ကိုရီးယား) သို့ ပေးအပ်ခဲ့သော ဂုဏ်ပြုလွှာများကို Facebook တွင် တင်ခဲ့သည့် နေ့ရက်အလိုက် ကြည့်ပါ။</p></div></section>
+<section class="yel"><div class="w top"><h1>ဂုဏ်ပြုလွှာများ</h1><p>စစ်အာဏာသိမ်းမှု ဆန့်ကျင်ရေး ကော်မတီ (ကိုရီးယား) သို့ ပေးအပ်ခဲ့သော ဂုဏ်ပြုလွှာများကို Facebook တွင် တင်ခဲ့သည့် နေ့ရက်အလိုက် ကြည့်ပါ။</p></div></section>
 <div class="w lst"><div class="ch" id="hy" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div><div class="ch" id="hg" role="group" aria-label="အမျိုးအစား ရွေးရန်"></div><div id="hl"></div></div>
 </div>
 <div class="view" id="accounts">
-<section class="yel"><div class="w top"><a class="back" href="#album">← ဓာတ်ပုံအယ်လ်ဘမ်သို့ ပြန်ထွက်ရန်</a><h1>ငွေစာရင်း ရှင်းတမ်းများ</h1><p>ရရှိငွေ၊ ပေးပို့လှူဒါန်းငွေနှင့် ကုန်ကျငွေ စာရင်းများကို နှစ်၊ လအလိုက် ကြည့်ပါ။ စာရင်းကို နှိပ်လျှင် စာမျက်နှာအားလုံး ပေါ်ပါမည်။</p></div></section>
+<section class="yel"><div class="w top"><h1>ငွေစာရင်း ရှင်းတမ်းများ</h1><p>ရရှိငွေ၊ ပေးပို့လှူဒါန်းငွေနှင့် ကုန်ကျငွေ စာရင်းများကို နှစ်၊ လအလိုက် ကြည့်ပါ။ စာရင်းကို နှိပ်လျှင် စာမျက်နှာအားလုံး ပေါ်ပါမည်။</p></div></section>
 <div class="w lst"><div class="ch" id="ay" role="group" aria-label="နှစ်အလိုက် ကြည့်ရန်"></div><div class="ch" id="ak" role="group" aria-label="အမျိုးအစား ရွေးရန်"></div><div id="al"></div></div>
 </div>
 <div class="view" id="account-page"><article class="w ep" id="sp"></article></div>
@@ -516,8 +518,8 @@ dialog.one .nv,dialog.one #dn{display:none}dialog.one .vt{justify-content:flex-e
 <div class="vc" id="vc"></div></div></dialog>
 
 <script src="events.js"></script>
-<script src="lang.js?20"></script>
-<script src="config.js?20"></script>
+<script src="lang.js?21"></script>
+<script src="config.js?21"></script>
 <script src="qr.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -561,22 +563,22 @@ const drawAlbum=()=>{
 $('#cov').onclick=e=>{const b=e.target.closest('button');if(!b)return;ay=b.dataset.ay;drawAlbum();$(`[data-ay="${ay}"]`).focus({preventScroll:true});const y=$('#alb').getBoundingClientRect().top+scrollY-96;if(innerWidth<821||scrollY>y)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 let shown=null;
 const drawEvent=e=>{shown=e;const i=EVENTS.indexOf(e),nx=EVENTS[i-1],pv=EVENTS[i+1];
-  $('#ep').innerHTML=`<a class="back" href="#events">← ${t('ပွဲအားလုံးသို့ ပြန်သွားရန်')}</a><time datetime="${e.d}">${date(e.d)}</time><h1>${L(e.t)}</h1>
+  $('#ep').innerHTML=`<time datetime="${e.d}">${date(e.d)}</time><h1>${L(e.t)}</h1>
 <div class="eg"><div class="shots">${e.img.map(x=>`<button type="button" data-big="img/e/${x}.jpg" aria-label="${t('ပုံကြီး ကြည့်ရန်')}"><img src="img/e/${x}.jpg" alt="${L(e.t)}"></button>`).join('')}</div>
 <div><dl><dt>${t('ဘာအတွက် လုပ်ခဲ့တာလဲ')}</dt><dd>${L(e.w)}</dd><dt>${t('ဘာတွေ လုပ်ခဲ့လဲ')}</dt><dd>${L(e.b)}</dd><dt>${t('နေရာ')}</dt><dd>${L(e.p)}</dd>${e.c?`<dt>${t('ပါဝင်သူ')}</dt><dd>${L(e.c)}</dd>`:''}</dl>
-${e.a?`<p class="note">${t('ဤအချက်အလက်များကို ပွဲမတိုင်မီ ထုတ်ပြန်သော ဖိတ်စာမှ ယူထားပါသည်။')}</p>`:''}${e.fb?`<a class="b o" href="${POSTS[e.id]?fbUrl(POSTS[e.id]):'https://www.facebook.com/photo/?fbid='+e.fb}" target="_blank" rel="noopener">${t('Facebook ပို့စ်အပြည့် ကြည့်ရန်')}</a>`:''}</div></div>
+${e.a?`<p class="note">${t('ဤအချက်အလက်များကို ပွဲမတိုင်မီ ထုတ်ပြန်သော ဖိတ်စာမှ ယူထားပါသည်။')}</p>`:''}${e.fb?`<a class="b o" href="${POSTS[e.id]?fbUrl(POSTS[e.id]):'https://www.facebook.com/photo/?fbid='+e.fb}" rel="noopener">${t('Facebook ပို့စ်အပြည့် ကြည့်ရန်')}</a>`:''}</div></div>
 <nav class="pn" aria-label="${t('ပွဲများ')}">${pv?`<a href="#e${pv.id}"><span>← ${t('ယခင်ပွဲ')}</span><b>${L(pv.t)}</b></a>`:''}${nx?`<a href="#e${nx.id}"><span>${t('နောက်ပွဲ')} →</span><b>${L(nx.t)}</b></a>`:''}</nav>`};
 
 // ဘာသာစကား ပြောင်းခြင်း (မြန်မာစာသားအတိုင်း lang.js တွင် ရှာသည်)
 const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-while(w.nextNode()){const n=w.currentNode;if(/[\u1000-\u109f]/.test(n.data)&&!n.parentElement.closest('style,script,.lang,#cal,#recent,#pvcev,#yrs,#all,#cov,#alb,#ep,#cats,#acth,#actp,#acty,#actl,#vc,#amt,#mon'))nodes.push([n,n.data])}
+while(w.nextNode()){const n=w.currentNode;if(/[\u1000-\u109f]/.test(n.data)&&!n.parentElement.closest('style,script,.lang,#cal,#recent,#pvcev,#yrs,#all,#cov,#alb,#ep,#bk,#cats,#acth,#actp,#acty,#actl,#vc,#amt,#mon'))nodes.push([n,n.data])}
 const attrs=[];$$('[aria-label],[placeholder],[alt]').forEach(e=>['aria-label','placeholder','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&/[\u1000-\u109f]/.test(v)&&!e.closest('#ep'))attrs.push([e,a,v])}));
 const setLang=l=>{lang=l;try{localStorage.odcLang=l}catch{}
   document.documentElement.lang=l;
   nodes.forEach(([n,o])=>{const k=o.trim();n.data=o.replace(k,()=>t(k))});
   attrs.forEach(([e,a,o])=>e.setAttribute(a,t(o)));
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  drawEvents();drawAlbum();if(shown)drawEvent(shown);drawChips();calc();msg();if(window.busDraw)busDraw();if(window.thanksDraw)thanksDraw();if(window.filesDraw)filesDraw();if(window.actsDraw)actsDraw()};
+  drawEvents();drawAlbum();if(shown)drawEvent(shown);drawChips();calc();msg();if(window.busDraw)busDraw();if(window.thanksDraw)thanksDraw();if(window.filesDraw)filesDraw();if(window.actsDraw)actsDraw();setBack()};
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 const views=$$('.view'),old={request_form:'join',congratulation:'events',gallery:'album',nug_recommendation:'milestones',certificate_honor:'certificate'};
@@ -591,6 +593,11 @@ bar.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))showBar
 const close=()=>{menu.classList.remove('on');mb.setAttribute('aria-expanded','false')};
 let listY=0,albY=0,accY=0,cur='';
 addEventListener('scroll',()=>{if(cur==='events')listY=scrollY;if(cur==='album')albY=scrollY;if(cur==='accounts')accY=scrollY},{passive:true});
+// ပြန်ထွက်ရန် ခလုတ် – အောက်ဆွဲလည်း အမြဲမြင်ရသည်
+const BACK={'act-page':['#milestones','လှုပ်ရှားမှုများသို့ ပြန်ထွက်ရန်'],honors:['#album','ဓာတ်ပုံအယ်လ်ဘမ်သို့ ပြန်ထွက်ရန်'],accounts:['#album','ဓာတ်ပုံအယ်လ်ဘမ်သို့ ပြန်ထွက်ရန်'],'account-page':['#accounts','ငွေစာရင်းများသို့ ပြန်ထွက်ရန်'],'event-page':['#events','ပွဲအားလုံးသို့ ပြန်သွားရန်']};
+let evBack=null,actHash='#milestones';
+const setBack=from=>{if(from!==undefined){if(cur==='act-page')actHash=location.hash;if(cur==='event-page'&&from!=='event-page')evBack=from==='act-page'?[actHash,BACK['act-page'][1]]:from==='album'?['#album',BACK.honors[1]]:null}
+  const b=cur==='event-page'&&evBack||BACK[cur],k=$('#bk');k.hidden=!b;if(b){const a=k.querySelector('a');a.href=b[0];a.textContent='← '+t(b[1])}};
 const show=first=>{
   const from=cur,keep=listY,ka=albY,kc=accY;if(dlg.open)dlg.close();
   let id=location.hash.slice(1)||old[location.pathname.split('/').pop()]||'home';
@@ -601,7 +608,7 @@ const show=first=>{
   views.forEach(x=>x.hidden=x!==v);
   $$('#menu a').forEach(a=>a.getAttribute('href')==='#'+(ev?'events':['receipt','trip','ticket','staff'].includes(v.id)?'contact':v.id==='thanks'?'certificate':['honors','accounts','account-page'].includes(v.id)?'album':v.id==='act-page'?'milestones':v.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   close();
-  cur=v.id;
+  cur=v.id;setBack(from);
   if(from==='event-page'&&cur==='events'){scrollTo(0,keep);return}if(from==='account-page'&&cur==='accounts'){scrollTo(0,kc);return}if(['event-page','honors','accounts'].includes(from)&&cur==='album'){scrollTo(0,ka);return}
   if(t!==v)t.scrollIntoView();else if(!first)scrollTo(0,0);
 };
@@ -682,10 +689,10 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip(at-1);if(e.key===
 {let x0=null,y0;const v=$('#vs');v.addEventListener('pointerdown',e=>{x0=e.isPrimary?e.clientX:null;y0=e.clientY});v.addEventListener('pointerup',e=>{if(x0===null||(window.visualViewport&&visualViewport.scale>1.05)){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)flip(at+(dx<0?1:-1))})}
 setLang(lang);show(true);
 </script>
-<script src="bus.js?20"></script>
-<script src="thanks.js?20"></script>
-<script src="records.js?20"></script>
-<script src="files.js?20"></script>
-<script src="acts.js?20"></script>
+<script src="bus.js?21"></script>
+<script src="thanks.js?21"></script>
+<script src="records.js?21"></script>
+<script src="files.js?21"></script>
+<script src="acts.js?21"></script>
 </body>
 </html>

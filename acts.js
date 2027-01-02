@@ -84,18 +84,19 @@ const C=[['odc','o','One Day Challenge လှုပ်ရှားမှုမ�
 const img=i=>{const e=EVENTS.find(e=>e.id===i)||EVENTS[0];return `img/e/${e.img[0]}.jpg`};
 const evs=k=>EVENTS.filter(e=>CATS[e.id]?CATS[e.id].includes(k):0);
 const total=c=>evs(c[1]).length+(c[0]==='odc'?ODCP.length:0);
-const fb=(u,h)=>`<a href="${u}" target="_blank" rel="noopener">${h}</a>`;
+// tab အသစ် မဖွင့်ပါ – browser ၏ နောက်ပြန် (←) ဖြင့် ပြန်လာနိုင်ရန်
+const fb=(u,h)=>`<a href="${u}" rel="noopener">${h}</a>`;
 const ttl=([d,k,v])=>k==='t'?L(v):k==='k'?{my:`NUG သို့ ဒေါ်လာ တစ်သိန်း (${my(v)}) ကြိမ်မြောက် ပေးပို့ပြီး`,en:`US$100,000 sent to the NUG, transfer no. ${v}`,ko:`NUG에 10만 달러 전달 (${v}번째)`}[lang]:k==='g'?{my:`၂၀၂၅ ခုနှစ် (${my(v)}) ကြိမ်မြောက် ODC ကမ်ပိန်း`,en:`ODC campaign no. ${v} of 2025`,ko:`2025년 ${v}번째 ODC 캠페인`}[lang]:{my:`စစ်ဘေးရှောင်ပြည်သူများအတွက် ဝမ် ${my(v)} သိန်း ထောက်ပံ့`,en:`₩${v/10} million for displaced people`,ko:`피란민을 위해 ${v*10}만 원 지원`}[lang];
 const fcard=e=>{const h=`<div class="im"><img src="img/e/${e.img[0]}.jpg" alt="" loading="lazy"></div><time datetime="${e.d}">${date(e.d)}</time><h3>${L(e.t)}</h3><p>${L(e.p)}</p>`;
   return POSTS[e.id]?fb(fbUrl(POSTS[e.id]),h+`<b class="go">${t('Facebook ပို့စ်အပြည့် ကြည့်ရန်')} ↗</b>`):`<a href="#e${e.id}">${h}<b class="go">${t('အသေးစိတ် ကြည့်ရန်')}</b></a>`};
-let now=null,yr={};
+let now=null,yr={};try{yr=JSON.parse(sessionStorage.odcYr)||{}}catch{}
 const draw=()=>{const E=evs(now[1]),P=now[0]==='odc'?ODCP:[],ys=[...new Set([...E.map(e=>e.d),...P.map(p=>p[0])].map(d=>d.slice(0,4)))].sort().reverse();
   const y=ys.includes(yr[now[0]])?yr[now[0]]:yr[now[0]]=ys[0],cnt=y=>E.filter(e=>e.d.startsWith(y)).length+P.filter(p=>p[0].startsWith(y)).length;
   $('#acth').textContent=t(now[2]);$('#actp').textContent=t(now[4]);
   $('#acty').innerHTML=ys.map(v=>`<button type="button" data-y="${v}" aria-pressed="${v===y}">${num(v)} <small>${num(cnt(v))}</small></button>`).join('');
   const e=E.filter(e=>e.d.startsWith(y)),p=P.filter(p=>p[0].startsWith(y));
-  $('#actl').innerHTML=(e.length?`<div class="evs">${e.map(fcard).join('')}</div>`:'')+(p.length?`<h2 class="ph">${t('ODC ပို့စ်များနှင့် ထုတ်ပြန်ချက်များ')}</h2><div class="ac">${p.map(x=>fb(fbUrl(x[3]),`<b>${ttl(x)}</b><span>${date(x[0])} ↗</span>`)).join('')}</div>`:'')};
-$('#acty').addEventListener('click',e=>{const b=e.target.closest('button');if(b){yr[now[0]]=b.dataset.y;draw();$(`#acty [data-y="${b.dataset.y}"]`).focus({preventScroll:true})}});
+  $('#actl').innerHTML=(e.length?`<div class="evs">${e.map(fcard).join('')}</div>`:'')+(p.length?`<h2 class="oph">${t('ODC ပို့စ်များနှင့် ထုတ်ပြန်ချက်များ')}</h2><div class="ac">${p.map(x=>fb(fbUrl(x[3]),`<b>${ttl(x)}</b><span>${date(x[0])} ↗</span>`)).join('')}</div>`:'')};
+$('#acty').addEventListener('click',e=>{const b=e.target.closest('button');if(b){yr[now[0]]=b.dataset.y;try{sessionStorage.odcYr=JSON.stringify(yr)}catch{}draw();$(`#acty [data-y="${b.dataset.y}"]`).focus({preventScroll:true})}});
 window.actsOpen=id=>{const c=C.find(c=>'a-'+c[0]===id);if(c){now=c;draw()}return !!c};
 window.actsDraw=()=>{$('#cats').innerHTML=C.map(c=>`<a href="#a-${c[0]}"><img src="${img(c[3])}" alt="" loading="lazy"><span><b>${t(c[2])}</b>${{my:`မှတ်တမ်း ${my(total(c))} ခု`,en:`${total(c)} records`,ko:`기록 ${total(c)}건`}[lang]}</span></a>`).join('');if(now)draw()};
 actsDraw();if(/^#a-/.test(location.hash))show(true);
