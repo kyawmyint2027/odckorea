@@ -6,13 +6,13 @@ const day=d=>{const[,m,n]=d.split('-').map(Number);return lang==='my'?M[m-1]+' '
 const chip=(on,a,v,l,n)=>`<button type="button" ${a}="${v}" aria-pressed="${on}">${l}${n===undefined?'':` <small>${num(n)}</small>`}</button>`;
 const by=(L,f)=>{const o=new Map();for(const x of L){const k=f(x);o.has(k)?o.get(k).push(x):o.set(k,[x])}return o};
 // ဂုဏ်ပြုလွှာများ
-const G=['NUG နှင့် ဝန်ကြီးဌာနများ','CRPH – CDM Supporting Team','အခြား အဖွဲ့အစည်းများ'];
+const G=['NUG နှင့် ဝန်ကြီးဌာနများ','အခြား အဖွဲ့အစည်းများ'];
 let hy=HONORS[0][0].slice(0,4),hg='all',hl=[];
-const honors=()=>{const f=HONORS.filter(h=>hg==='all'||h[2]==hg),ys=[...new Set(HONORS.map(h=>h[0].slice(0,4)))];
+const honors=()=>{const f=HONORS.filter(h=>hg==='all'||h[2]==hg),ys=[...new Set(f.map(h=>h[0].slice(0,4)))];if(!ys.includes(hy))hy=ys[0];
   hl=f.filter(h=>h[0].startsWith(hy)).map(h=>({src:`img/h/${h[1]}.webp`,alt:t(G[h[2]])+' – '+date(h[0]),cap:`<time datetime="${h[0]}">${date(h[0])}</time><b>${t(G[h[2]])}</b>`,h}));
   $('#hy').innerHTML=ys.map(y=>chip(y===hy,'data-hy',y,num(y),f.filter(h=>h[0].startsWith(y)).length)).join('');
   $('#hg').innerHTML=chip(hg==='all','data-hg','all',t('အားလုံး'))+G.map((g,i)=>chip(hg==i,'data-hg',i,t(g))).join('');
-  let i=0;$('#hl').innerHTML=hl.length?[...by(hl,p=>+p.h[0].slice(5,7))].map(([m,L])=>`<section class="mo"><h3>${mo(m)}</h3><div class="th hc">${L.map(p=>`<button type="button" data-h="${i++}"><img src="img/h/${p.h[1]}t.webp" alt="${p.alt}" loading="lazy">${day(p.h[0])}</button>`).join('')}</div></section>`).join(''):`<p style="padding-top:26px">${t('ဤနှစ်တွင် မရှိပါ။')}</p>`};
+  let i=0;$('#hl').innerHTML=[...by(hl,p=>+p.h[0].slice(5,7))].map(([m,L])=>`<section class="mo"><h3>${mo(m)}</h3><div class="th hc">${L.map(p=>`<button type="button" data-h="${i++}"><img src="img/h/${p.h[1]}t.webp" alt="${p.alt}" loading="lazy">${day(p.h[0])}</button>`).join('')}</div></section>`).join('')};
 $('#honors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.h)view(hl,+d.h);else if(d.hy||d.hg){if(d.hy)hy=d.hy;else hg=d.hg;honors();$(d.hy?`[data-hy="${hy}"]`:`[data-hg="${hg}"]`).focus({preventScroll:true})}});
 // ငွေစာရင်းများ
@@ -23,10 +23,10 @@ const won=n=>'₩'+(lang==='my'?my(n.toLocaleString('en-US')):n.toLocaleString('
 const AS=[...REPORTS].sort((a,b)=>per(b).localeCompare(per(a))||Object.keys(K).indexOf(a.k)-Object.keys(K).indexOf(b.k)||b.d.localeCompare(a.d));
 let ay2=per(AS[0]).slice(0,4),ak='all',open=null;
 const pages=n=>lang==='en'?`${n} ${n>1?'pages':'page'}`:lang==='ko'?n+'쪽':'စာမျက်နှာ '+my(n);
-const accounts=()=>{const f=AS.filter(a=>ak==='all'||a.k===ak),ys=[...new Set(AS.map(a=>per(a).slice(0,4)))],L=f.filter(a=>per(a).startsWith(ay2));
+const accounts=()=>{const f=AS.filter(a=>ak==='all'||a.k===ak),ys=[...new Set(f.map(a=>per(a).slice(0,4)))];if(!ys.includes(ay2))ay2=ys[0];const L=f.filter(a=>per(a).startsWith(ay2));
   $('#ay').innerHTML=ys.map(y=>chip(y===ay2,'data-y',y,num(y),f.filter(a=>per(a).startsWith(y)).length)).join('');
   $('#ak').innerHTML=chip(ak==='all','data-k','all',t('အားလုံး'))+Object.keys(K).map(k=>chip(ak===k,'data-k',k,t(K[k]))).join('');
-  $('#al').innerHTML=L.length?[...by(L,a=>+per(a).slice(5))].map(([m,X])=>`<section class="mo"><h3>${mo(m)}</h3><div class="ac">${X.map(a=>`<a href="#s${a.id}"><b>${name(a)}</b><span>${a.a?`<i>${won(a.a)}</i>`:''}${pages(a.n)} · ${day(a.d)}</span></a>`).join('')}</div></section>`).join(''):`<p style="padding-top:26px">${t('ဤနှစ်တွင် မရှိပါ။')}</p>`};
+  $('#al').innerHTML=[...by(L,a=>+per(a).slice(5))].map(([m,X])=>`<section class="mo"><h3>${mo(m)}</h3><div class="ac">${X.map(a=>`<a href="#s${a.id}"><b>${name(a)}</b><span>${a.a?`<i>${won(a.a)}</i>`:''}${pages(a.n)} · ${day(a.d)}</span></a>`).join('')}</div></section>`).join('')};
 $('#accounts').addEventListener('click',e=>{const d=(e.target.closest('button')||{dataset:{}}).dataset;
   if(d.y||d.k){if(d.y)ay2=d.y;else ak=d.k;accounts();$(d.y?`#ay [data-y="${ay2}"]`:`#ak [data-k="${ak}"]`).focus({preventScroll:true})}});
 const detail=a=>{open=a;const src=i=>`img/s/${a.id}-${i+1}.webp`;
